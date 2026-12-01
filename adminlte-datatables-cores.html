@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplos de DataTables — AdminLTE Colors Plus (83 Cores)</title>
+  <link rel="stylesheet" href="static/bs/css/bootstrap.min.css">
+  <link rel="stylesheet" href="static/bs-5.3.8-lr/adminlte-colors-plus.css">
+  <style>
+    body {
+      padding-bottom: 4rem;
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 0.375rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .x-small {
+      font-size: 0.72rem;
+    }
+
+    /* AdminLTE 4 Card integration */
+    .card[class*="card-"]:not(.card-outline) > .card-header {
+      background-color: var(--lte-card-variant-bg);
+      color: var(--lte-card-variant-color);
+      border-bottom-color: rgba(0, 0, 0, 0.12);
+    }
+    .card.card-outline {
+      border-top: 3px solid var(--lte-card-variant-bg, var(--bs-primary));
+    }
+
+    /* DataTables 2 + Bootstrap 5 visual polish */
+    .dt-bootstrap5 th.dt-sortable {
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      position: relative;
+      padding-right: 1.5rem;
+    }
+    .dt-bootstrap5 th.dt-sortable::after {
+      content: "⇅";
+      position: absolute;
+      right: 0.45rem;
+      opacity: 0.38;
+      font-size: 0.75em;
+    }
+    .dt-bootstrap5 th.dt-sortable.dt-asc::after {
+      content: "▲";
+      opacity: 0.95;
+    }
+    .dt-bootstrap5 th.dt-sortable.dt-desc::after {
+      content: "▼";
+      opacity: 0.95;
+    }
+    .dt-bootstrap5 thead[class*="text-bg-"] th,
+    .dt-bootstrap5 thead[class*="bg-gradient-"] th {
+      background-color: transparent !important;
+      color: inherit !important;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .dt-bootstrap5 .pagination {
+      margin-bottom: 0;
+    }
+
+    .code-box {
+      background: var(--bs-tertiary-bg);
+      border: 1px solid var(--bs-border-color);
+      font-family: var(--bs-font-monospace);
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-feedback {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1090;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .copy-feedback.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="py-4 border-bottom bg-body-tertiary mb-4">
+    <div class="container-xxl">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <h1 class="h3 fw-bold mb-1">DataTables com AdminLTE Colors Plus (83 Cores)</h1>
+          <p class="mb-0 text-body-secondary small">
+            Tabelas interativas no padrão <strong>DataTables + Bootstrap 5 / AdminLTE 4</strong> com ordenação, busca, paginação, seleção de linhas, exportação CSV/JSON e tematização via <code>data-lte-primary</code> e <code>.table-*</code>.
+          </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="adminlte-colors-plus.html" class="btn btn-outline-primary btn-sm">Catálogo</a>
+          <a href="adminlte-tabelas-cores.html" class="btn btn-outline-secondary btn-sm">Tabelas</a>
+          <a href="adminlte-pagination-cores.html" class="btn btn-outline-secondary btn-sm">Pagination</a>
+          <a href="adminlte-cards-v4-cores.html" class="btn btn-outline-secondary btn-sm">Cards v4</a>
+          <a href="adminlte-small-box-cores.html" class="btn btn-outline-secondary btn-sm">Small Box</a>
+          <a href="adminlte-info-box-cores.html" class="btn btn-outline-secondary btn-sm">Info Box</a>
+          <button type="button" id="toggleTheme" class="btn btn-dark btn-sm">Alternar Tema Escuro</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-xxl d-flex flex-column gap-5">
+
+    <!-- =========================================================
+         1. DATATABLE INTERATIVA COM TEMA CONFIGURÁVEL
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-teal">1</span>
+        <h2 class="h4 fw-bold mb-0">DataTable Interativa com Tema Dinâmico (69 cores <code>data-lte-primary</code>)</h2>
+      </div>
+
+      <!-- Theme Controls -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-body py-3">
+          <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-4">
+              <label for="dtThemeColor" class="form-label small fw-bold mb-1">Cor do Tema (<code>data-lte-primary</code>)</label>
+              <select id="dtThemeColor" class="form-select form-select-sm"><optgroup label="AdminLTE v4 (14)">
+              <option value="orange">Orange (#c84e10)</option>
+              <option value="amber">Amber (#a56710)</option>
+              <option value="olive">Olive (#5f7f0f)</option>
+              <option value="teal" selected>Teal (#12827d)</option>
+              <option value="sky">Sky (#127caf)</option>
+              <option value="indigo">Indigo (#6f60ea)</option>
+              <option value="violet">Violet (#9553db)</option>
+              <option value="fuchsia">Fuchsia (#b347be)</option>
+              <option value="pink">Pink (#cd388d)</option>
+              <option value="navy">Navy (#1d2d4c)</option>
+              <option value="steel">Steel (#3a4860)</option>
+              <option value="slate">Slate (#566577)</option>
+              <option value="graphite">Graphite (#32363c)</option>
+              <option value="midnight">Midnight (#1e1d2d)</option>
+              </optgroup>
+              <optgroup label="Plus — Vermelhos (6)">
+              <option value="coral-vibrante">Coral Vibrante (#ff7851)</option>
+              <option value="coral-rosado">Coral Rosado (#eb6864)</option>
+              <option value="vermelho-tomate">Vermelho Tomate (#ff4136)</option>
+              <option value="carmesim-classico">Carmesim Clássico (#dc3545)</option>
+              <option value="vermelho-cinabrio">Vermelho Cinábrio (#df382c)</option>
+              <option value="vermelho-sangue">Vermelho Sangue (#cc0000)</option>
+              </optgroup>
+              <optgroup label="Plus — Laranjas (6)">
+              <option value="damasco-dourado">Damasco Dourado (#f0ad4e)</option>
+              <option value="laranja-vibrante">Laranja Vibrante (#fd7e14)</option>
+              <option value="laranja-chama">Laranja Chama (#e95420)</option>
+              <option value="laranja-ambar">Laranja Âmbar (#ff9800)</option>
+              <option value="laranja-terracota">Laranja Terracota (#df6919)</option>
+              <option value="laranja-ocre">Laranja Ocre (#d9831f)</option>
+              </optgroup>
+              <optgroup label="Plus — Amarelos (3)">
+              <option value="amarelo-limao">Amarelo Limão (#f5e625)</option>
+              <option value="amarelo-ambar">Amarelo Âmbar (#ffc107)</option>
+              <option value="amarelo-mostarda">Amarelo Mostarda (#b58900)</option>
+              </optgroup>
+              <optgroup label="Plus — Verdes (7)">
+              <option value="verde-menta-neon">Verde Menta Neon (#3cf281)</option>
+              <option value="verde-pistache">Verde Pistache (#93c54b)</option>
+              <option value="verde-primavera">Verde Primavera (#4bbf73)</option>
+              <option value="verde-maca">Verde Maçã (#73a839)</option>
+              <option value="verde-floresta-claro">Verde Floresta Claro (#28a745)</option>
+              <option value="verde-lima-vivo">Verde Lima Vivo (#3fb618)</option>
+              <option value="verde-musgo">Verde Musgo (#469408)</option>
+              </optgroup>
+              <optgroup label="Plus — Verde-água / Teal (3)">
+              <option value="turquesa-neon">Turquesa Neon (#32fbe2)</option>
+              <option value="verde-agua-classico">Verde-água Clássico (#20c997)</option>
+              <option value="verde-mar">Verde-mar (#2aa198)</option>
+              </optgroup>
+              <optgroup label="Plus — Cianos (4)">
+              <option value="azul-ceu-claro">Azul Céu Claro (#75caeb)</option>
+              <option value="azul-celeste">Azul Celeste (#29abe0)</option>
+              <option value="ciano-petroleo-claro">Ciano Petróleo Claro (#17a2b8)</option>
+              <option value="azul-ceruleo-escuro">Azul Cerúleo Escuro (#008cba)</option>
+              </optgroup>
+              <optgroup label="Plus — Azuis (8)">
+              <option value="azul-pervinca">Azul Pervinca (#686dc3)</option>
+              <option value="azul-royal-vivo">Azul Royal Vivo (#3459e6)</option>
+              <option value="azul-material">Azul Material (#2196f3)</option>
+              <option value="azul-eletrico">Azul Elétrico (#007bff)</option>
+              <option value="azul-jeans">Azul Jeans (#446e9b)</option>
+              <option value="azul-cadete">Azul Cadete (#375a7f)</option>
+              <option value="azul-meia-noite">Azul Meia-noite (#2c3e50)</option>
+              <option value="azul-marinho-profundo">Azul Marinho Profundo (#033c73)</option>
+              </optgroup>
+              <optgroup label="Plus — Índigos e Roxos (6)">
+              <option value="roxo-ametista">Roxo Ametista (#9954bb)</option>
+              <option value="indigo-classico">Índigo Clássico (#6f42c1)</option>
+              <option value="violeta-eletrico">Violeta Elétrico (#6610f2)</option>
+              <option value="roxo-purpura">Roxo Púrpura (#9c27b0)</option>
+              <option value="roxo-real">Roxo Real (#593196)</option>
+              <option value="roxo-berinjela">Roxo Berinjela (#613d7c)</option>
+              </optgroup>
+              <optgroup label="Plus — Rosas e Magentas (4)">
+              <option value="rosa-morango">Rosa Morango (#fc346f)</option>
+              <option value="rosa-choque">Rosa Choque (#e83e8c)</option>
+              <option value="magenta-neon">Magenta Neon (#ea39b8)</option>
+              <option value="vinho-borgonha">Vinho Borgonha (#772953)</option>
+              </optgroup>
+              <optgroup label="Plus — Neutros / Escala de Cinza (8)">
+              <option value="branco">Branco (#ffffff)</option>
+              <option value="cinza-nevoa">Cinza Névoa (#dee2e6)</option>
+              <option value="cinza-prata">Cinza Prata (#b4bcc2)</option>
+              <option value="cinza-concreto">Cinza Concreto (#95a5a6)</option>
+              <option value="cinza-chumbo-claro">Cinza Chumbo Claro (#7b8a8b)</option>
+              <option value="cinza-grafite">Cinza Grafite (#343a40)</option>
+              <option value="cinza-onix">Cinza Ônix (#212529)</option>
+              <option value="preto">Preto (#000000)</option>
+              </optgroup></select>
+            </div>
+            <div class="col-6 col-md-3">
+              <label for="dtHeadStyle" class="form-label small fw-bold mb-1">Estilo do Cabeçalho</label>
+              <select id="dtHeadStyle" class="form-select form-select-sm">
+                <option value="solid" selected>Sólido (.text-bg-*)</option>
+                <option value="soft">Suave (.table-*)</option>
+                <option value="gradient">Gradiente (.bg-gradient-*)</option>
+                <option value="dark">Escuro (.table-dark)</option>
+                <option value="light">Claro (.table-light)</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-2">
+              <label for="dtCardStyle" class="form-label small fw-bold mb-1">Card AdminLTE 4</label>
+              <select id="dtCardStyle" class="form-select form-select-sm">
+                <option value="outline" selected>Outline (.card-outline)</option>
+                <option value="header">Cabeçalho (.card-*)</option>
+                <option value="plain">Padrão</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-3 d-flex flex-wrap gap-3 pb-1">
+              <div class="form-check form-check-inline m-0">
+                <input class="form-check-input" type="checkbox" id="optStriped" checked>
+                <label class="form-check-label small" for="optStriped">Striped</label>
+              </div>
+              <div class="form-check form-check-inline m-0">
+                <input class="form-check-input" type="checkbox" id="optBordered">
+                <label class="form-check-label small" for="optBordered">Bordered</label>
+              </div>
+              <div class="form-check form-check-inline m-0">
+                <input class="form-check-input" type="checkbox" id="optCompact">
+                <label class="form-check-label small" for="optCompact">Compacta</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main DataTable Card -->
+      <div id="mainDtCard" class="card card-outline card-teal shadow-sm" data-lte-primary="teal">
+        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div class="d-flex align-items-center gap-2">
+            <h3 class="h6 fw-bold mb-0">Carteira de Projetos &amp; Entregas</h3>
+            <span id="mainSelBadge" class="badge text-bg-secondary d-none">0 selecionados</span>
+          </div>
+          <div class="dt-buttons btn-group btn-group-sm" role="group">
+            <button type="button" id="btnExportCopy" class="btn btn-outline-secondary">Copiar</button>
+            <button type="button" id="btnExportCsv" class="btn btn-outline-secondary">CSV</button>
+            <button type="button" id="btnExportJson" class="btn btn-outline-secondary">JSON</button>
+            <button type="button" id="btnExportPrint" class="btn btn-outline-secondary">Imprimir</button>
+          </div>
+        </div>
+
+        <div class="card-body dt-container dt-bootstrap5">
+          <!-- Top Bar: Length + Status Filter + Search -->
+          <div class="row g-2 align-items-center mb-3">
+            <div class="col-6 col-md-3 dt-length d-flex align-items-center gap-2 small">
+              <label for="mainLength" class="text-nowrap mb-0">Mostrar</label>
+              <select id="mainLength" class="form-select form-select-sm w-auto">
+                <option value="5">5</option>
+                <option value="8" selected>8</option>
+                <option value="12">12</option>
+                <option value="24">24</option>
+              </select>
+              <span class="text-body-secondary d-none d-sm-inline">registros</span>
+            </div>
+            <div class="col-6 col-md-4">
+              <select id="mainStatusFilter" class="form-select form-select-sm">
+                <option value="all" selected>Status: Todos</option>
+                <option value="Concluído">Concluído</option>
+                <option value="Em Progresso">Em Progresso</option>
+                <option value="Revisão">Revisão</option>
+                <option value="Planejado">Planejado</option>
+                <option value="Atrasado">Atrasado</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-5 dt-search">
+              <div class="input-group input-group-sm">
+                <span class="input-group-text">Buscar</span>
+                <input type="search" id="mainSearch" class="form-control" placeholder="Projeto, responsável, categoria, status...">
+              </div>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="table-responsive">
+            <table id="mainDtTable" class="table table-striped table-hover align-middle mb-0">
+              <thead id="mainDtHead" class="text-bg-teal">
+                <tr>
+                  <th style="width: 36px;"><input class="form-check-input" type="checkbox" id="mainSelectAll" title="Selecionar página"></th>
+                  <th class="dt-sortable dt-asc" data-sort="id">ID</th>
+                  <th class="dt-sortable" data-sort="projeto">Projeto</th>
+                  <th class="dt-sortable" data-sort="resp">Responsável</th>
+                  <th class="dt-sortable" data-sort="cat">Área</th>
+                  <th class="dt-sortable" data-sort="status">Status</th>
+                  <th class="dt-sortable" data-sort="prog" style="min-width: 130px;">Progresso</th>
+                  <th class="dt-sortable text-end" data-sort="valor">Orçamento</th>
+                  <th class="dt-sortable" data-sort="data">Entrega</th>
+                </tr>
+              </thead>
+              <tbody id="mainDtBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Bottom Bar: Info + Pagination -->
+          <div class="row g-2 align-items-center mt-3">
+            <div class="col-12 col-md-5 small text-body-secondary dt-info" id="mainDtInfo"></div>
+            <div class="col-12 col-md-7 d-flex justify-content-md-end dt-paging">
+              <nav aria-label="Paginação DataTable">
+                <ul class="pagination pagination-sm" id="mainDtPaging"></ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Integration Code Snippet -->
+      <div class="card shadow-sm mt-3">
+        <div class="card-body py-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="small fw-bold text-body-secondary">Snippet de integração (DataTables 2 + Bootstrap 5 + AdminLTE Colors Plus)</span>
+            <button type="button" id="copyMainCode" class="btn btn-sm btn-outline-secondary py-0">Copiar Snippet</button>
+          </div>
+          <pre id="mainSnippet" class="code-box p-3 rounded-1 mb-0"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. VARIAÇÕES TEMÁTICAS LADO A LADO
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-indigo">2</span>
+        <h2 class="h4 fw-bold mb-0">Variações Temáticas: Destaques Contextuais &amp; Compacta</h2>
+      </div>
+
+      <div class="row g-4">
+        <!-- Servers Monitoring Table (Indigo + Contextual Rows) -->
+        <div class="col-12 col-lg-6">
+          <div class="card card-outline card-indigo shadow-sm h-100" data-lte-primary="indigo">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h3 class="h6 fw-bold mb-0">Cluster de Servidores (<code>indigo</code> + linhas contextuais)</h3>
+              <span class="badge text-bg-indigo">Tempo Real</span>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover table-sm align-middle mb-0 small">
+                  <thead class="table-indigo">
+                    <tr>
+                      <th class="ps-3">Instância</th>
+                      <th>Região</th>
+                      <th>CPU</th>
+                      <th>Latência</th>
+                      <th class="pe-3 text-end">Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="table-verde-floresta-claro">
+                      <td class="ps-3 fw-semibold">api-prod-01</td>
+                      <td>sa-east-1</td>
+                      <td>24%</td>
+                      <td>14ms</td>
+                      <td class="pe-3 text-end"><span class="badge text-bg-verde-floresta-claro">Saudável</span></td>
+                    </tr>
+                    <tr>
+                      <td class="ps-3 fw-semibold">api-prod-02</td>
+                      <td>sa-east-1</td>
+                      <td>38%</td>
+                      <td>19ms</td>
+                      <td class="pe-3 text-end"><span class="badge text-bg-teal">Normal</span></td>
+                    </tr>
+                    <tr class="table-amarelo-ambar">
+                      <td class="ps-3 fw-semibold">worker-etl-04</td>
+                      <td>us-east-1</td>
+                      <td>84%</td>
+                      <td>67ms</td>
+                      <td class="pe-3 text-end"><span class="badge text-bg-amarelo-ambar">Alerta</span></td>
+                    </tr>
+                    <tr class="table-carmesim-classico">
+                      <td class="ps-3 fw-semibold">db-replica-02</td>
+                      <td>eu-west-1</td>
+                      <td>97%</td>
+                      <td>340ms</td>
+                      <td class="pe-3 text-end"><span class="badge text-bg-carmesim-classico">Crítico</span></td>
+                    </tr>
+                    <tr>
+                      <td class="ps-3 fw-semibold">cache-redis-01</td>
+                      <td>sa-east-1</td>
+                      <td>19%</td>
+                      <td>3ms</td>
+                      <td class="pe-3 text-end"><span class="badge text-bg-sky">Estável</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card-footer d-flex justify-content-between align-items-center small text-body-secondary">
+              <span>5 instâncias monitoradas</span>
+              <ul class="pagination pagination-sm mb-0">
+                <li class="page-item active"><a class="page-link" href="#" onclick="return false;">1</a></li>
+                <li class="page-item"><a class="page-link" href="#" onclick="return false;">2</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Financial Pipeline (Verde-mar Header + Progress) -->
+        <div class="col-12 col-lg-6">
+          <div class="card card-verde-mar shadow-sm h-100" data-lte-primary="verde-mar">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h3 class="h6 fw-bold mb-0">Faturas Recentes (<code>card-verde-mar</code>)</h3>
+              <span class="badge bg-white text-verde-mar">Q4 2026</span>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-striped table-hover table-sm align-middle mb-0 small">
+                  <thead class="table-verde-mar">
+                    <tr>
+                      <th class="ps-3">Fatura</th>
+                      <th>Cliente</th>
+                      <th>Valor</th>
+                      <th class="pe-3 text-end">Situação</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="ps-3 font-monospace">#INV-9041</td>
+                      <td>Horizonte Tech</td>
+                      <td class="fw-semibold">R$ 14.500,00</td>
+                      <td class="pe-3 text-end"><span class="badge text-bg-verde-mar">Pago</span></td>
+                    </tr>
+                    <tr>
+                      <td class="ps-3 font-monospace">#INV-9042</td>
+                      <td>Atlas Logística</td>
+                      <td class="fw-semibold">R$ 8.920,00</td>
+                      <td class="pe-3 text-end"><span class="badge text-bg-azul-royal-vivo">Processando</span></td>
+                    </tr>
+                    <tr>
+                      <td class="ps-3 font-monospace">#INV-9043</td>
+                      <td>Norte Varejo</td>
+                      <td class="fw-semibold">R$ 22.100,00</td>
+                      <td class="pe-3 text-end"><span class="badge text-bg-laranja-chama">Pendente</span></td>
+                    </tr>
+                    <tr>
+                      <td class="ps-3 font-monospace">#INV-9044</td>
+                      <td>Solis Energia</td>
+                      <td class="fw-semibold">R$ 31.800,00</td>
+                      <td class="pe-3 text-end"><span class="badge text-bg-verde-mar">Pago</span></td>
+                    </tr>
+                    <tr>
+                      <td class="ps-3 font-monospace">#INV-9045</td>
+                      <td>Vértice Saúde</td>
+                      <td class="fw-semibold">R$ 6.450,00</td>
+                      <td class="pe-3 text-end"><span class="badge text-bg-roxo-ametista">Agendado</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card-footer d-flex justify-content-between align-items-center small text-body-secondary">
+              <span>Total exibido: <strong>R$ 83.770,00</strong></span>
+              <ul class="pagination pagination-sm mb-0">
+                <li class="page-item active"><a class="page-link" href="#" onclick="return false;">1</a></li>
+                <li class="page-item"><a class="page-link" href="#" onclick="return false;">2</a></li>
+                <li class="page-item"><a class="page-link" href="#" onclick="return false;">3</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. DATATABLE COMPLETA DAS 83 CORES
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-violet">3</span>
+        <h2 class="h4 fw-bold mb-0">DataTable Completa das 83 Cores (<code>.table-*</code> &amp; <code>data-lte-primary</code>)</h2>
+      </div>
+
+      <div id="catalogDtCard" class="card card-outline card-violet shadow-sm" data-lte-primary="violet">
+        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <h3 class="h6 fw-bold mb-0">Catálogo Pesquisável e Ordenável das 83 Cores</h3>
+          <div class="btn-group btn-group-sm" role="group" id="catFilterBtns">
+            <button type="button" class="btn btn-primary active" data-cat="all">Todas (83)</button>
+            <button type="button" class="btn btn-outline-secondary" data-cat="lte4">v4 (14)</button>
+            <button type="button" class="btn btn-outline-secondary" data-cat="lte3">v3 (14)</button>
+            <button type="button" class="btn btn-outline-secondary" data-cat="plus">Plus (55)</button>
+          </div>
+        </div>
+
+        <div class="card-body dt-container dt-bootstrap5">
+          <div class="row g-2 align-items-center mb-3">
+            <div class="col-6 col-md-4 d-flex align-items-center gap-2 small">
+              <label for="catLength" class="text-nowrap mb-0">Exibir</label>
+              <select id="catLength" class="form-select form-select-sm w-auto">
+                <option value="10">10</option>
+                <option value="25" selected>25</option>
+                <option value="50">50</option>
+                <option value="83">83 (Todas)</option>
+              </select>
+              <span class="text-body-secondary d-none d-sm-inline">cores</span>
+            </div>
+            <div class="col-6 col-md-8">
+              <div class="input-group input-group-sm">
+                <span class="input-group-text">Filtrar</span>
+                <input type="search" id="catSearch" class="form-control" placeholder="Buscar por nome, família, slug ou hex...">
+              </div>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="catalogDtTable">
+              <thead class="table-violet">
+                <tr>
+                  <th class="dt-sortable dt-asc" data-cat-sort="idx" style="width: 56px;">#</th>
+                  <th style="width: 56px;">Cor</th>
+                  <th class="dt-sortable" data-cat-sort="name">Nome</th>
+                  <th class="dt-sortable" data-cat-sort="family">Família</th>
+                  <th class="dt-sortable" data-cat-sort="cat">Coleção</th>
+                  <th class="dt-sortable" data-cat-sort="hex">HEX</th>
+                  <th>Prévia (<code>.table-*</code>)</th>
+                  <th class="text-center"><code>data-lte-primary</code></th>
+                  <th class="text-end">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="catalogDtBody">
+                <tr class="dt-color-row" data-idx="1" data-name="orange" data-family="adminlte v4" data-cat="lte4" data-hex="#c84e10" data-slug="orange" data-search="orange orange #c84e10 adminlte v4 adminlte v4">
+                  <td class="text-body-secondary small font-monospace">01</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-orange" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Orange</td>
+                  <td class="small text-body-secondary">AdminLTE v4</td>
+                  <td class="small">AdminLTE v4</td>
+                  <td class="font-monospace small">#c84e10</td>
+                  <td class="table-orange small fw-semibold"><code>.table-orange</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="orange" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="orange">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="2" data-name="amber" data-family="adminlte v4" data-cat="lte4" data-hex="#a56710" data-slug="amber" data-search="amber amber #a56710 adminlte v4 adminlte v4">
+                  <td class="text-body-secondary small font-monospace">02</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-amber" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Amber</td>
+                  <td class="small text-body-secondary">AdminLTE v4</td>
+                  <td class="small">AdminLTE v4</td>
+                  <td class="font-monospace small">#a56710</td>
+                  <td class="table-amber small fw-semibold"><code>.table-amber</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="amber" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="amber">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="3" data-name="olive" data-family="adminlte v4" data-cat="lte4" data-hex="#5f7f0f" data-slug="olive" data-search="olive olive #5f7f0f adminlte v4 adminlte v4">
+                  <td class="text-body-secondary small font-monospace">03</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-olive" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Olive</td>
+                  <td class="small text-body-secondary">AdminLTE v4</td>
+                  <td class="small">AdminLTE v4</td>
+                  <td class="font-monospace small">#5f7f0f</td>
+                  <td class="table-olive small fw-semibold"><code>.table-olive</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="olive" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="olive">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="4" data-name="teal" data-family="adminlte v4" data-cat="lte4" data-hex="#12827d" data-slug="teal" data-search="teal teal #12827d adminlte v4 adminlte v4">
+                  <td class="text-body-secondary small font-monospace">04</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-teal" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Teal</td>
+                  <td class="small text-body-secondary">AdminLTE v4</td>
+                  <td class="small">AdminLTE v4</td>
+                  <td class="font-monospace small">#12827d</td>
+                  <td class="table-teal small fw-semibold"><code>.table-teal</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="teal" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="teal">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="5" data-name="sky" data-family="adminlte v4" data-cat="lte4" data-hex="#127caf" data-slug="sky" data-search="sky sky #127caf adminlte v4 adminlte v4">
+                  <td class="text-body-secondary small font-monospace">05</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-sky" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Sky</td>
+                  <td class="small text-body-secondary">AdminLTE v4</td>
+                  <td class="small">AdminLTE v4</td>
+                  <td class="font-monospace small">#127caf</td>
+                  <td class="table-sky small fw-semibold"><code>.table-sky</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="sky" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="sky">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="6" data-name="indigo" data-family="adminlte v4" data-cat="lte4" data-hex="#6f60ea" data-slug="indigo" data-search="indigo indigo #6f60ea adminlte v4 adminlte v4">
+                  <td class="text-body-secondary small font-monospace">06</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-indigo" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Indigo</td>
+                  <td class="small text-body-secondary">AdminLTE v4</td>
+                  <td class="small">AdminLTE v4</td>
+                  <td class="font-monospace small">#6f60ea</td>
+                  <td class="table-indigo small fw-semibold"><code>.table-indigo</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="indigo" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="indigo">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="7" data-name="violet" data-family="adminlte v4" data-cat="lte4" data-hex="#9553db" data-slug="violet" data-search="violet violet #9553db adminlte v4 adminlte v4">
+                  <td class="text-body-secondary small font-monospace">07</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-violet" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Violet</td>
+                  <td class="small text-body-secondary">AdminLTE v4</td>
+                  <td class="small">AdminLTE v4</td>
+                  <td class="font-monospace small">#9553db</td>
+                  <td class="table-violet small fw-semibold"><code>.table-violet</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="violet" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="violet">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="8" data-name="fuchsia" data-family="adminlte v4" data-cat="lte4" data-hex="#b347be" data-slug="fuchsia" data-search="fuchsia fuchsia #b347be adminlte v4 adminlte v4">
+                  <td class="text-body-secondary small font-monospace">08</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-fuchsia" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Fuchsia</td>
+                  <td class="small text-body-secondary">AdminLTE v4</td>
+                  <td class="small">AdminLTE v4</td>
+                  <td class="font-monospace small">#b347be</td>
+                  <td class="table-fuchsia small fw-semibold"><code>.table-fuchsia</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="fuchsia" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="fuchsia">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="9" data-name="pink" data-family="adminlte v4" data-cat="lte4" data-hex="#cd388d" data-slug="pink" data-search="pink pink #cd388d adminlte v4 adminlte v4">
+                  <td class="text-body-secondary small font-monospace">09</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-pink" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Pink</td>
+                  <td class="small text-body-secondary">AdminLTE v4</td>
+                  <td class="small">AdminLTE v4</td>
+                  <td class="font-monospace small">#cd388d</td>
+                  <td class="table-pink small fw-semibold"><code>.table-pink</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="pink" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="pink">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="10" data-name="navy" data-family="adminlte v4" data-cat="lte4" data-hex="#1d2d4c" data-slug="navy" data-search="navy navy #1d2d4c adminlte v4 adminlte v4">
+                  <td class="text-body-secondary small font-monospace">10</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-navy" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Navy</td>
+                  <td class="small text-body-secondary">AdminLTE v4</td>
+                  <td class="small">AdminLTE v4</td>
+                  <td class="font-monospace small">#1d2d4c</td>
+                  <td class="table-navy small fw-semibold"><code>.table-navy</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="navy" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="navy">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="11" data-name="steel" data-family="adminlte v4" data-cat="lte4" data-hex="#3a4860" data-slug="steel" data-search="steel steel #3a4860 adminlte v4 adminlte v4">
+                  <td class="text-body-secondary small font-monospace">11</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-steel" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Steel</td>
+                  <td class="small text-body-secondary">AdminLTE v4</td>
+                  <td class="small">AdminLTE v4</td>
+                  <td class="font-monospace small">#3a4860</td>
+                  <td class="table-steel small fw-semibold"><code>.table-steel</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="steel" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="steel">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="12" data-name="slate" data-family="adminlte v4" data-cat="lte4" data-hex="#566577" data-slug="slate" data-search="slate slate #566577 adminlte v4 adminlte v4">
+                  <td class="text-body-secondary small font-monospace">12</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-slate" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Slate</td>
+                  <td class="small text-body-secondary">AdminLTE v4</td>
+                  <td class="small">AdminLTE v4</td>
+                  <td class="font-monospace small">#566577</td>
+                  <td class="table-slate small fw-semibold"><code>.table-slate</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="slate" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="slate">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="13" data-name="graphite" data-family="adminlte v4" data-cat="lte4" data-hex="#32363c" data-slug="graphite" data-search="graphite graphite #32363c adminlte v4 adminlte v4">
+                  <td class="text-body-secondary small font-monospace">13</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-graphite" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Graphite</td>
+                  <td class="small text-body-secondary">AdminLTE v4</td>
+                  <td class="small">AdminLTE v4</td>
+                  <td class="font-monospace small">#32363c</td>
+                  <td class="table-graphite small fw-semibold"><code>.table-graphite</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="graphite" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="graphite">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="14" data-name="midnight" data-family="adminlte v4" data-cat="lte4" data-hex="#1e1d2d" data-slug="midnight" data-search="midnight midnight #1e1d2d adminlte v4 adminlte v4">
+                  <td class="text-body-secondary small font-monospace">14</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-midnight" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Midnight</td>
+                  <td class="small text-body-secondary">AdminLTE v4</td>
+                  <td class="small">AdminLTE v4</td>
+                  <td class="font-monospace small">#1e1d2d</td>
+                  <td class="table-midnight small fw-semibold"><code>.table-midnight</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="midnight" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="midnight">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="15" data-name="lightblue" data-family="adminlte 3 compat" data-cat="lte3" data-hex="#3c8dbc" data-slug="lightblue" data-search="lightblue lightblue #3c8dbc adminlte 3 compat adminlte 3 compat">
+                  <td class="text-body-secondary small font-monospace">15</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-lightblue" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Lightblue</td>
+                  <td class="small text-body-secondary">AdminLTE 3 Compat</td>
+                  <td class="small">AdminLTE 3 Compat</td>
+                  <td class="font-monospace small">#3c8dbc</td>
+                  <td class="table-lightblue small fw-semibold"><code>.table-lightblue</code></td>
+                  <td class="text-center"><span class="badge text-bg-secondary">Compat</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="lightblue">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="16" data-name="lime" data-family="adminlte 3 compat" data-cat="lte3" data-hex="#01ff70" data-slug="lime" data-search="lime lime #01ff70 adminlte 3 compat adminlte 3 compat">
+                  <td class="text-body-secondary small font-monospace">16</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-lime" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Lime</td>
+                  <td class="small text-body-secondary">AdminLTE 3 Compat</td>
+                  <td class="small">AdminLTE 3 Compat</td>
+                  <td class="font-monospace small">#01ff70</td>
+                  <td class="table-lime small fw-semibold"><code>.table-lime</code></td>
+                  <td class="text-center"><span class="badge text-bg-secondary">Compat</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="lime">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="17" data-name="maroon" data-family="adminlte 3 compat" data-cat="lte3" data-hex="#d81b60" data-slug="maroon" data-search="maroon maroon #d81b60 adminlte 3 compat adminlte 3 compat">
+                  <td class="text-body-secondary small font-monospace">17</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-maroon" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Maroon</td>
+                  <td class="small text-body-secondary">AdminLTE 3 Compat</td>
+                  <td class="small">AdminLTE 3 Compat</td>
+                  <td class="font-monospace small">#d81b60</td>
+                  <td class="table-maroon small fw-semibold"><code>.table-maroon</code></td>
+                  <td class="text-center"><span class="badge text-bg-secondary">Compat</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="maroon">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="18" data-name="blue" data-family="adminlte 3 compat" data-cat="lte3" data-hex="#007bff" data-slug="blue" data-search="blue blue #007bff adminlte 3 compat adminlte 3 compat">
+                  <td class="text-body-secondary small font-monospace">18</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-blue" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Blue</td>
+                  <td class="small text-body-secondary">AdminLTE 3 Compat</td>
+                  <td class="small">AdminLTE 3 Compat</td>
+                  <td class="font-monospace small">#007bff</td>
+                  <td class="table-blue small fw-semibold"><code>.table-blue</code></td>
+                  <td class="text-center"><span class="badge text-bg-secondary">Compat</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="blue">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="19" data-name="purple" data-family="adminlte 3 compat" data-cat="lte3" data-hex="#6f42c1" data-slug="purple" data-search="purple purple #6f42c1 adminlte 3 compat adminlte 3 compat">
+                  <td class="text-body-secondary small font-monospace">19</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-purple" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Purple</td>
+                  <td class="small text-body-secondary">AdminLTE 3 Compat</td>
+                  <td class="small">AdminLTE 3 Compat</td>
+                  <td class="font-monospace small">#6f42c1</td>
+                  <td class="table-purple small fw-semibold"><code>.table-purple</code></td>
+                  <td class="text-center"><span class="badge text-bg-secondary">Compat</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="purple">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="20" data-name="red" data-family="adminlte 3 compat" data-cat="lte3" data-hex="#dc3545" data-slug="red" data-search="red red #dc3545 adminlte 3 compat adminlte 3 compat">
+                  <td class="text-body-secondary small font-monospace">20</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-red" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Red</td>
+                  <td class="small text-body-secondary">AdminLTE 3 Compat</td>
+                  <td class="small">AdminLTE 3 Compat</td>
+                  <td class="font-monospace small">#dc3545</td>
+                  <td class="table-red small fw-semibold"><code>.table-red</code></td>
+                  <td class="text-center"><span class="badge text-bg-secondary">Compat</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="red">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="21" data-name="yellow" data-family="adminlte 3 compat" data-cat="lte3" data-hex="#ffc107" data-slug="yellow" data-search="yellow yellow #ffc107 adminlte 3 compat adminlte 3 compat">
+                  <td class="text-body-secondary small font-monospace">21</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-yellow" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Yellow</td>
+                  <td class="small text-body-secondary">AdminLTE 3 Compat</td>
+                  <td class="small">AdminLTE 3 Compat</td>
+                  <td class="font-monospace small">#ffc107</td>
+                  <td class="table-yellow small fw-semibold"><code>.table-yellow</code></td>
+                  <td class="text-center"><span class="badge text-bg-secondary">Compat</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="yellow">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="22" data-name="green" data-family="adminlte 3 compat" data-cat="lte3" data-hex="#28a745" data-slug="green" data-search="green green #28a745 adminlte 3 compat adminlte 3 compat">
+                  <td class="text-body-secondary small font-monospace">22</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-green" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Green</td>
+                  <td class="small text-body-secondary">AdminLTE 3 Compat</td>
+                  <td class="small">AdminLTE 3 Compat</td>
+                  <td class="font-monospace small">#28a745</td>
+                  <td class="table-green small fw-semibold"><code>.table-green</code></td>
+                  <td class="text-center"><span class="badge text-bg-secondary">Compat</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="green">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="23" data-name="cyan" data-family="adminlte 3 compat" data-cat="lte3" data-hex="#17a2b8" data-slug="cyan" data-search="cyan cyan #17a2b8 adminlte 3 compat adminlte 3 compat">
+                  <td class="text-body-secondary small font-monospace">23</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-cyan" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Cyan</td>
+                  <td class="small text-body-secondary">AdminLTE 3 Compat</td>
+                  <td class="small">AdminLTE 3 Compat</td>
+                  <td class="font-monospace small">#17a2b8</td>
+                  <td class="table-cyan small fw-semibold"><code>.table-cyan</code></td>
+                  <td class="text-center"><span class="badge text-bg-secondary">Compat</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="cyan">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="24" data-name="gray" data-family="adminlte 3 compat" data-cat="lte3" data-hex="#6c757d" data-slug="gray" data-search="gray gray #6c757d adminlte 3 compat adminlte 3 compat">
+                  <td class="text-body-secondary small font-monospace">24</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-gray" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Gray</td>
+                  <td class="small text-body-secondary">AdminLTE 3 Compat</td>
+                  <td class="small">AdminLTE 3 Compat</td>
+                  <td class="font-monospace small">#6c757d</td>
+                  <td class="table-gray small fw-semibold"><code>.table-gray</code></td>
+                  <td class="text-center"><span class="badge text-bg-secondary">Compat</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="gray">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="25" data-name="gray dark" data-family="adminlte 3 compat" data-cat="lte3" data-hex="#343a40" data-slug="gray-dark" data-search="gray dark gray-dark #343a40 adminlte 3 compat adminlte 3 compat">
+                  <td class="text-body-secondary small font-monospace">25</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-gray-dark" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Gray Dark</td>
+                  <td class="small text-body-secondary">AdminLTE 3 Compat</td>
+                  <td class="small">AdminLTE 3 Compat</td>
+                  <td class="font-monospace small">#343a40</td>
+                  <td class="table-gray-dark small fw-semibold"><code>.table-gray-dark</code></td>
+                  <td class="text-center"><span class="badge text-bg-secondary">Compat</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="gray-dark">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="26" data-name="gray light" data-family="adminlte 3 compat" data-cat="lte3" data-hex="#f2f4f5" data-slug="gray-light" data-search="gray light gray-light #f2f4f5 adminlte 3 compat adminlte 3 compat">
+                  <td class="text-body-secondary small font-monospace">26</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-gray-light border" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Gray Light</td>
+                  <td class="small text-body-secondary">AdminLTE 3 Compat</td>
+                  <td class="small">AdminLTE 3 Compat</td>
+                  <td class="font-monospace small">#f2f4f5</td>
+                  <td class="table-gray-light small fw-semibold"><code>.table-gray-light</code></td>
+                  <td class="text-center"><span class="badge text-bg-secondary">Compat</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="gray-light">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="27" data-name="white" data-family="adminlte 3 compat" data-cat="lte3" data-hex="#ffffff" data-slug="white" data-search="white white #ffffff adminlte 3 compat adminlte 3 compat">
+                  <td class="text-body-secondary small font-monospace">27</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-white border" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">White</td>
+                  <td class="small text-body-secondary">AdminLTE 3 Compat</td>
+                  <td class="small">AdminLTE 3 Compat</td>
+                  <td class="font-monospace small">#ffffff</td>
+                  <td class="table-white small fw-semibold"><code>.table-white</code></td>
+                  <td class="text-center"><span class="badge text-bg-secondary">Compat</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="white">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="28" data-name="black" data-family="adminlte 3 compat" data-cat="lte3" data-hex="#000000" data-slug="black" data-search="black black #000000 adminlte 3 compat adminlte 3 compat">
+                  <td class="text-body-secondary small font-monospace">28</td>
+                  <td><span class="d-inline-block rounded-2 bg-black text-white" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Black</td>
+                  <td class="small text-body-secondary">AdminLTE 3 Compat</td>
+                  <td class="small">AdminLTE 3 Compat</td>
+                  <td class="font-monospace small">#000000</td>
+                  <td class="table-black small fw-semibold"><code>.table-black</code></td>
+                  <td class="text-center"><span class="badge text-bg-secondary">Compat</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="black">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="29" data-name="coral vibrante" data-family="vermelhos" data-cat="plus" data-hex="#ff7851" data-slug="coral-vibrante" data-search="coral vibrante coral-vibrante #ff7851 vermelhos plus 55">
+                  <td class="text-body-secondary small font-monospace">29</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-coral-vibrante" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Coral Vibrante</td>
+                  <td class="small text-body-secondary">Vermelhos</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#ff7851</td>
+                  <td class="table-coral-vibrante small fw-semibold"><code>.table-coral-vibrante</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="coral-vibrante" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="coral-vibrante">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="30" data-name="coral rosado" data-family="vermelhos" data-cat="plus" data-hex="#eb6864" data-slug="coral-rosado" data-search="coral rosado coral-rosado #eb6864 vermelhos plus 55">
+                  <td class="text-body-secondary small font-monospace">30</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-coral-rosado" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Coral Rosado</td>
+                  <td class="small text-body-secondary">Vermelhos</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#eb6864</td>
+                  <td class="table-coral-rosado small fw-semibold"><code>.table-coral-rosado</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="coral-rosado" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="coral-rosado">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="31" data-name="vermelho tomate" data-family="vermelhos" data-cat="plus" data-hex="#ff4136" data-slug="vermelho-tomate" data-search="vermelho tomate vermelho-tomate #ff4136 vermelhos plus 55">
+                  <td class="text-body-secondary small font-monospace">31</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-vermelho-tomate" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Vermelho Tomate</td>
+                  <td class="small text-body-secondary">Vermelhos</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#ff4136</td>
+                  <td class="table-vermelho-tomate small fw-semibold"><code>.table-vermelho-tomate</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="vermelho-tomate" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="vermelho-tomate">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="32" data-name="carmesim clássico" data-family="vermelhos" data-cat="plus" data-hex="#dc3545" data-slug="carmesim-classico" data-search="carmesim clássico carmesim-classico #dc3545 vermelhos plus 55">
+                  <td class="text-body-secondary small font-monospace">32</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-carmesim-classico" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Carmesim Clássico</td>
+                  <td class="small text-body-secondary">Vermelhos</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#dc3545</td>
+                  <td class="table-carmesim-classico small fw-semibold"><code>.table-carmesim-classico</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="carmesim-classico" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="carmesim-classico">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="33" data-name="vermelho cinábrio" data-family="vermelhos" data-cat="plus" data-hex="#df382c" data-slug="vermelho-cinabrio" data-search="vermelho cinábrio vermelho-cinabrio #df382c vermelhos plus 55">
+                  <td class="text-body-secondary small font-monospace">33</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-vermelho-cinabrio" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Vermelho Cinábrio</td>
+                  <td class="small text-body-secondary">Vermelhos</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#df382c</td>
+                  <td class="table-vermelho-cinabrio small fw-semibold"><code>.table-vermelho-cinabrio</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="vermelho-cinabrio" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="vermelho-cinabrio">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="34" data-name="vermelho sangue" data-family="vermelhos" data-cat="plus" data-hex="#cc0000" data-slug="vermelho-sangue" data-search="vermelho sangue vermelho-sangue #cc0000 vermelhos plus 55">
+                  <td class="text-body-secondary small font-monospace">34</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-vermelho-sangue" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Vermelho Sangue</td>
+                  <td class="small text-body-secondary">Vermelhos</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#cc0000</td>
+                  <td class="table-vermelho-sangue small fw-semibold"><code>.table-vermelho-sangue</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="vermelho-sangue" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="vermelho-sangue">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="35" data-name="damasco dourado" data-family="laranjas" data-cat="plus" data-hex="#f0ad4e" data-slug="damasco-dourado" data-search="damasco dourado damasco-dourado #f0ad4e laranjas plus 55">
+                  <td class="text-body-secondary small font-monospace">35</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-damasco-dourado" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Damasco Dourado</td>
+                  <td class="small text-body-secondary">Laranjas</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#f0ad4e</td>
+                  <td class="table-damasco-dourado small fw-semibold"><code>.table-damasco-dourado</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="damasco-dourado" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="damasco-dourado">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="36" data-name="laranja vibrante" data-family="laranjas" data-cat="plus" data-hex="#fd7e14" data-slug="laranja-vibrante" data-search="laranja vibrante laranja-vibrante #fd7e14 laranjas plus 55">
+                  <td class="text-body-secondary small font-monospace">36</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-laranja-vibrante" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Laranja Vibrante</td>
+                  <td class="small text-body-secondary">Laranjas</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#fd7e14</td>
+                  <td class="table-laranja-vibrante small fw-semibold"><code>.table-laranja-vibrante</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="laranja-vibrante" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="laranja-vibrante">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="37" data-name="laranja chama" data-family="laranjas" data-cat="plus" data-hex="#e95420" data-slug="laranja-chama" data-search="laranja chama laranja-chama #e95420 laranjas plus 55">
+                  <td class="text-body-secondary small font-monospace">37</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-laranja-chama" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Laranja Chama</td>
+                  <td class="small text-body-secondary">Laranjas</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#e95420</td>
+                  <td class="table-laranja-chama small fw-semibold"><code>.table-laranja-chama</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="laranja-chama" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="laranja-chama">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="38" data-name="laranja âmbar" data-family="laranjas" data-cat="plus" data-hex="#ff9800" data-slug="laranja-ambar" data-search="laranja âmbar laranja-ambar #ff9800 laranjas plus 55">
+                  <td class="text-body-secondary small font-monospace">38</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-laranja-ambar" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Laranja Âmbar</td>
+                  <td class="small text-body-secondary">Laranjas</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#ff9800</td>
+                  <td class="table-laranja-ambar small fw-semibold"><code>.table-laranja-ambar</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="laranja-ambar" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="laranja-ambar">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="39" data-name="laranja terracota" data-family="laranjas" data-cat="plus" data-hex="#df6919" data-slug="laranja-terracota" data-search="laranja terracota laranja-terracota #df6919 laranjas plus 55">
+                  <td class="text-body-secondary small font-monospace">39</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-laranja-terracota" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Laranja Terracota</td>
+                  <td class="small text-body-secondary">Laranjas</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#df6919</td>
+                  <td class="table-laranja-terracota small fw-semibold"><code>.table-laranja-terracota</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="laranja-terracota" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="laranja-terracota">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="40" data-name="laranja ocre" data-family="laranjas" data-cat="plus" data-hex="#d9831f" data-slug="laranja-ocre" data-search="laranja ocre laranja-ocre #d9831f laranjas plus 55">
+                  <td class="text-body-secondary small font-monospace">40</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-laranja-ocre" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Laranja Ocre</td>
+                  <td class="small text-body-secondary">Laranjas</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#d9831f</td>
+                  <td class="table-laranja-ocre small fw-semibold"><code>.table-laranja-ocre</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="laranja-ocre" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="laranja-ocre">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="41" data-name="amarelo limão" data-family="amarelos" data-cat="plus" data-hex="#f5e625" data-slug="amarelo-limao" data-search="amarelo limão amarelo-limao #f5e625 amarelos plus 55">
+                  <td class="text-body-secondary small font-monospace">41</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-amarelo-limao" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Amarelo Limão</td>
+                  <td class="small text-body-secondary">Amarelos</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#f5e625</td>
+                  <td class="table-amarelo-limao small fw-semibold"><code>.table-amarelo-limao</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="amarelo-limao" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="amarelo-limao">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="42" data-name="amarelo âmbar" data-family="amarelos" data-cat="plus" data-hex="#ffc107" data-slug="amarelo-ambar" data-search="amarelo âmbar amarelo-ambar #ffc107 amarelos plus 55">
+                  <td class="text-body-secondary small font-monospace">42</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-amarelo-ambar" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Amarelo Âmbar</td>
+                  <td class="small text-body-secondary">Amarelos</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#ffc107</td>
+                  <td class="table-amarelo-ambar small fw-semibold"><code>.table-amarelo-ambar</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="amarelo-ambar" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="amarelo-ambar">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="43" data-name="amarelo mostarda" data-family="amarelos" data-cat="plus" data-hex="#b58900" data-slug="amarelo-mostarda" data-search="amarelo mostarda amarelo-mostarda #b58900 amarelos plus 55">
+                  <td class="text-body-secondary small font-monospace">43</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-amarelo-mostarda" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Amarelo Mostarda</td>
+                  <td class="small text-body-secondary">Amarelos</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#b58900</td>
+                  <td class="table-amarelo-mostarda small fw-semibold"><code>.table-amarelo-mostarda</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="amarelo-mostarda" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="amarelo-mostarda">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="44" data-name="verde menta neon" data-family="verdes" data-cat="plus" data-hex="#3cf281" data-slug="verde-menta-neon" data-search="verde menta neon verde-menta-neon #3cf281 verdes plus 55">
+                  <td class="text-body-secondary small font-monospace">44</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-verde-menta-neon" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Verde Menta Neon</td>
+                  <td class="small text-body-secondary">Verdes</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#3cf281</td>
+                  <td class="table-verde-menta-neon small fw-semibold"><code>.table-verde-menta-neon</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="verde-menta-neon" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="verde-menta-neon">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="45" data-name="verde pistache" data-family="verdes" data-cat="plus" data-hex="#93c54b" data-slug="verde-pistache" data-search="verde pistache verde-pistache #93c54b verdes plus 55">
+                  <td class="text-body-secondary small font-monospace">45</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-verde-pistache" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Verde Pistache</td>
+                  <td class="small text-body-secondary">Verdes</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#93c54b</td>
+                  <td class="table-verde-pistache small fw-semibold"><code>.table-verde-pistache</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="verde-pistache" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="verde-pistache">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="46" data-name="verde primavera" data-family="verdes" data-cat="plus" data-hex="#4bbf73" data-slug="verde-primavera" data-search="verde primavera verde-primavera #4bbf73 verdes plus 55">
+                  <td class="text-body-secondary small font-monospace">46</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-verde-primavera" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Verde Primavera</td>
+                  <td class="small text-body-secondary">Verdes</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#4bbf73</td>
+                  <td class="table-verde-primavera small fw-semibold"><code>.table-verde-primavera</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="verde-primavera" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="verde-primavera">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="47" data-name="verde maçã" data-family="verdes" data-cat="plus" data-hex="#73a839" data-slug="verde-maca" data-search="verde maçã verde-maca #73a839 verdes plus 55">
+                  <td class="text-body-secondary small font-monospace">47</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-verde-maca" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Verde Maçã</td>
+                  <td class="small text-body-secondary">Verdes</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#73a839</td>
+                  <td class="table-verde-maca small fw-semibold"><code>.table-verde-maca</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="verde-maca" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="verde-maca">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="48" data-name="verde floresta claro" data-family="verdes" data-cat="plus" data-hex="#28a745" data-slug="verde-floresta-claro" data-search="verde floresta claro verde-floresta-claro #28a745 verdes plus 55">
+                  <td class="text-body-secondary small font-monospace">48</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-verde-floresta-claro" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Verde Floresta Claro</td>
+                  <td class="small text-body-secondary">Verdes</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#28a745</td>
+                  <td class="table-verde-floresta-claro small fw-semibold"><code>.table-verde-floresta-claro</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="verde-floresta-claro" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="verde-floresta-claro">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="49" data-name="verde lima vivo" data-family="verdes" data-cat="plus" data-hex="#3fb618" data-slug="verde-lima-vivo" data-search="verde lima vivo verde-lima-vivo #3fb618 verdes plus 55">
+                  <td class="text-body-secondary small font-monospace">49</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-verde-lima-vivo" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Verde Lima Vivo</td>
+                  <td class="small text-body-secondary">Verdes</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#3fb618</td>
+                  <td class="table-verde-lima-vivo small fw-semibold"><code>.table-verde-lima-vivo</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="verde-lima-vivo" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="verde-lima-vivo">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="50" data-name="verde musgo" data-family="verdes" data-cat="plus" data-hex="#469408" data-slug="verde-musgo" data-search="verde musgo verde-musgo #469408 verdes plus 55">
+                  <td class="text-body-secondary small font-monospace">50</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-verde-musgo" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Verde Musgo</td>
+                  <td class="small text-body-secondary">Verdes</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#469408</td>
+                  <td class="table-verde-musgo small fw-semibold"><code>.table-verde-musgo</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="verde-musgo" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="verde-musgo">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="51" data-name="turquesa neon" data-family="verde-água / teal" data-cat="plus" data-hex="#32fbe2" data-slug="turquesa-neon" data-search="turquesa neon turquesa-neon #32fbe2 verde-água / teal plus 55">
+                  <td class="text-body-secondary small font-monospace">51</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-turquesa-neon" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Turquesa Neon</td>
+                  <td class="small text-body-secondary">Verde-água / Teal</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#32fbe2</td>
+                  <td class="table-turquesa-neon small fw-semibold"><code>.table-turquesa-neon</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="turquesa-neon" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="turquesa-neon">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="52" data-name="verde-água clássico" data-family="verde-água / teal" data-cat="plus" data-hex="#20c997" data-slug="verde-agua-classico" data-search="verde-água clássico verde-agua-classico #20c997 verde-água / teal plus 55">
+                  <td class="text-body-secondary small font-monospace">52</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-verde-agua-classico" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Verde-água Clássico</td>
+                  <td class="small text-body-secondary">Verde-água / Teal</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#20c997</td>
+                  <td class="table-verde-agua-classico small fw-semibold"><code>.table-verde-agua-classico</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="verde-agua-classico" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="verde-agua-classico">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="53" data-name="verde-mar" data-family="verde-água / teal" data-cat="plus" data-hex="#2aa198" data-slug="verde-mar" data-search="verde-mar verde-mar #2aa198 verde-água / teal plus 55">
+                  <td class="text-body-secondary small font-monospace">53</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-verde-mar" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Verde-mar</td>
+                  <td class="small text-body-secondary">Verde-água / Teal</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#2aa198</td>
+                  <td class="table-verde-mar small fw-semibold"><code>.table-verde-mar</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="verde-mar" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="verde-mar">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="54" data-name="azul céu claro" data-family="cianos" data-cat="plus" data-hex="#75caeb" data-slug="azul-ceu-claro" data-search="azul céu claro azul-ceu-claro #75caeb cianos plus 55">
+                  <td class="text-body-secondary small font-monospace">54</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-azul-ceu-claro" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Azul Céu Claro</td>
+                  <td class="small text-body-secondary">Cianos</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#75caeb</td>
+                  <td class="table-azul-ceu-claro small fw-semibold"><code>.table-azul-ceu-claro</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="azul-ceu-claro" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="azul-ceu-claro">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="55" data-name="azul celeste" data-family="cianos" data-cat="plus" data-hex="#29abe0" data-slug="azul-celeste" data-search="azul celeste azul-celeste #29abe0 cianos plus 55">
+                  <td class="text-body-secondary small font-monospace">55</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-azul-celeste" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Azul Celeste</td>
+                  <td class="small text-body-secondary">Cianos</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#29abe0</td>
+                  <td class="table-azul-celeste small fw-semibold"><code>.table-azul-celeste</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="azul-celeste" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="azul-celeste">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="56" data-name="ciano petróleo claro" data-family="cianos" data-cat="plus" data-hex="#17a2b8" data-slug="ciano-petroleo-claro" data-search="ciano petróleo claro ciano-petroleo-claro #17a2b8 cianos plus 55">
+                  <td class="text-body-secondary small font-monospace">56</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-ciano-petroleo-claro" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Ciano Petróleo Claro</td>
+                  <td class="small text-body-secondary">Cianos</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#17a2b8</td>
+                  <td class="table-ciano-petroleo-claro small fw-semibold"><code>.table-ciano-petroleo-claro</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="ciano-petroleo-claro" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="ciano-petroleo-claro">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="57" data-name="azul cerúleo escuro" data-family="cianos" data-cat="plus" data-hex="#008cba" data-slug="azul-ceruleo-escuro" data-search="azul cerúleo escuro azul-ceruleo-escuro #008cba cianos plus 55">
+                  <td class="text-body-secondary small font-monospace">57</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-azul-ceruleo-escuro" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Azul Cerúleo Escuro</td>
+                  <td class="small text-body-secondary">Cianos</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#008cba</td>
+                  <td class="table-azul-ceruleo-escuro small fw-semibold"><code>.table-azul-ceruleo-escuro</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="azul-ceruleo-escuro" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="azul-ceruleo-escuro">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="58" data-name="azul pervinca" data-family="azuis" data-cat="plus" data-hex="#686dc3" data-slug="azul-pervinca" data-search="azul pervinca azul-pervinca #686dc3 azuis plus 55">
+                  <td class="text-body-secondary small font-monospace">58</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-azul-pervinca" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Azul Pervinca</td>
+                  <td class="small text-body-secondary">Azuis</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#686dc3</td>
+                  <td class="table-azul-pervinca small fw-semibold"><code>.table-azul-pervinca</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="azul-pervinca" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="azul-pervinca">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="59" data-name="azul royal vivo" data-family="azuis" data-cat="plus" data-hex="#3459e6" data-slug="azul-royal-vivo" data-search="azul royal vivo azul-royal-vivo #3459e6 azuis plus 55">
+                  <td class="text-body-secondary small font-monospace">59</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-azul-royal-vivo" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Azul Royal Vivo</td>
+                  <td class="small text-body-secondary">Azuis</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#3459e6</td>
+                  <td class="table-azul-royal-vivo small fw-semibold"><code>.table-azul-royal-vivo</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="azul-royal-vivo" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="azul-royal-vivo">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="60" data-name="azul material" data-family="azuis" data-cat="plus" data-hex="#2196f3" data-slug="azul-material" data-search="azul material azul-material #2196f3 azuis plus 55">
+                  <td class="text-body-secondary small font-monospace">60</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-azul-material" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Azul Material</td>
+                  <td class="small text-body-secondary">Azuis</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#2196f3</td>
+                  <td class="table-azul-material small fw-semibold"><code>.table-azul-material</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="azul-material" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="azul-material">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="61" data-name="azul elétrico" data-family="azuis" data-cat="plus" data-hex="#007bff" data-slug="azul-eletrico" data-search="azul elétrico azul-eletrico #007bff azuis plus 55">
+                  <td class="text-body-secondary small font-monospace">61</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-azul-eletrico" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Azul Elétrico</td>
+                  <td class="small text-body-secondary">Azuis</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#007bff</td>
+                  <td class="table-azul-eletrico small fw-semibold"><code>.table-azul-eletrico</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="azul-eletrico" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="azul-eletrico">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="62" data-name="azul jeans" data-family="azuis" data-cat="plus" data-hex="#446e9b" data-slug="azul-jeans" data-search="azul jeans azul-jeans #446e9b azuis plus 55">
+                  <td class="text-body-secondary small font-monospace">62</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-azul-jeans" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Azul Jeans</td>
+                  <td class="small text-body-secondary">Azuis</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#446e9b</td>
+                  <td class="table-azul-jeans small fw-semibold"><code>.table-azul-jeans</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="azul-jeans" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="azul-jeans">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="63" data-name="azul cadete" data-family="azuis" data-cat="plus" data-hex="#375a7f" data-slug="azul-cadete" data-search="azul cadete azul-cadete #375a7f azuis plus 55">
+                  <td class="text-body-secondary small font-monospace">63</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-azul-cadete" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Azul Cadete</td>
+                  <td class="small text-body-secondary">Azuis</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#375a7f</td>
+                  <td class="table-azul-cadete small fw-semibold"><code>.table-azul-cadete</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="azul-cadete" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="azul-cadete">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="64" data-name="azul meia-noite" data-family="azuis" data-cat="plus" data-hex="#2c3e50" data-slug="azul-meia-noite" data-search="azul meia-noite azul-meia-noite #2c3e50 azuis plus 55">
+                  <td class="text-body-secondary small font-monospace">64</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-azul-meia-noite" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Azul Meia-noite</td>
+                  <td class="small text-body-secondary">Azuis</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#2c3e50</td>
+                  <td class="table-azul-meia-noite small fw-semibold"><code>.table-azul-meia-noite</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="azul-meia-noite" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="azul-meia-noite">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="65" data-name="azul marinho profundo" data-family="azuis" data-cat="plus" data-hex="#033c73" data-slug="azul-marinho-profundo" data-search="azul marinho profundo azul-marinho-profundo #033c73 azuis plus 55">
+                  <td class="text-body-secondary small font-monospace">65</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-azul-marinho-profundo" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Azul Marinho Profundo</td>
+                  <td class="small text-body-secondary">Azuis</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#033c73</td>
+                  <td class="table-azul-marinho-profundo small fw-semibold"><code>.table-azul-marinho-profundo</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="azul-marinho-profundo" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="azul-marinho-profundo">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="66" data-name="roxo ametista" data-family="índigos e roxos" data-cat="plus" data-hex="#9954bb" data-slug="roxo-ametista" data-search="roxo ametista roxo-ametista #9954bb índigos e roxos plus 55">
+                  <td class="text-body-secondary small font-monospace">66</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-roxo-ametista" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Roxo Ametista</td>
+                  <td class="small text-body-secondary">Índigos e Roxos</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#9954bb</td>
+                  <td class="table-roxo-ametista small fw-semibold"><code>.table-roxo-ametista</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="roxo-ametista" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="roxo-ametista">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="67" data-name="índigo clássico" data-family="índigos e roxos" data-cat="plus" data-hex="#6f42c1" data-slug="indigo-classico" data-search="índigo clássico indigo-classico #6f42c1 índigos e roxos plus 55">
+                  <td class="text-body-secondary small font-monospace">67</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-indigo-classico" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Índigo Clássico</td>
+                  <td class="small text-body-secondary">Índigos e Roxos</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#6f42c1</td>
+                  <td class="table-indigo-classico small fw-semibold"><code>.table-indigo-classico</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="indigo-classico" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="indigo-classico">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="68" data-name="violeta elétrico" data-family="índigos e roxos" data-cat="plus" data-hex="#6610f2" data-slug="violeta-eletrico" data-search="violeta elétrico violeta-eletrico #6610f2 índigos e roxos plus 55">
+                  <td class="text-body-secondary small font-monospace">68</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-violeta-eletrico" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Violeta Elétrico</td>
+                  <td class="small text-body-secondary">Índigos e Roxos</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#6610f2</td>
+                  <td class="table-violeta-eletrico small fw-semibold"><code>.table-violeta-eletrico</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="violeta-eletrico" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="violeta-eletrico">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="69" data-name="roxo púrpura" data-family="índigos e roxos" data-cat="plus" data-hex="#9c27b0" data-slug="roxo-purpura" data-search="roxo púrpura roxo-purpura #9c27b0 índigos e roxos plus 55">
+                  <td class="text-body-secondary small font-monospace">69</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-roxo-purpura" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Roxo Púrpura</td>
+                  <td class="small text-body-secondary">Índigos e Roxos</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#9c27b0</td>
+                  <td class="table-roxo-purpura small fw-semibold"><code>.table-roxo-purpura</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="roxo-purpura" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="roxo-purpura">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="70" data-name="roxo real" data-family="índigos e roxos" data-cat="plus" data-hex="#593196" data-slug="roxo-real" data-search="roxo real roxo-real #593196 índigos e roxos plus 55">
+                  <td class="text-body-secondary small font-monospace">70</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-roxo-real" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Roxo Real</td>
+                  <td class="small text-body-secondary">Índigos e Roxos</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#593196</td>
+                  <td class="table-roxo-real small fw-semibold"><code>.table-roxo-real</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="roxo-real" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="roxo-real">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="71" data-name="roxo berinjela" data-family="índigos e roxos" data-cat="plus" data-hex="#613d7c" data-slug="roxo-berinjela" data-search="roxo berinjela roxo-berinjela #613d7c índigos e roxos plus 55">
+                  <td class="text-body-secondary small font-monospace">71</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-roxo-berinjela" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Roxo Berinjela</td>
+                  <td class="small text-body-secondary">Índigos e Roxos</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#613d7c</td>
+                  <td class="table-roxo-berinjela small fw-semibold"><code>.table-roxo-berinjela</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="roxo-berinjela" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="roxo-berinjela">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="72" data-name="rosa morango" data-family="rosas e magentas" data-cat="plus" data-hex="#fc346f" data-slug="rosa-morango" data-search="rosa morango rosa-morango #fc346f rosas e magentas plus 55">
+                  <td class="text-body-secondary small font-monospace">72</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-rosa-morango" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Rosa Morango</td>
+                  <td class="small text-body-secondary">Rosas e Magentas</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#fc346f</td>
+                  <td class="table-rosa-morango small fw-semibold"><code>.table-rosa-morango</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="rosa-morango" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="rosa-morango">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="73" data-name="rosa choque" data-family="rosas e magentas" data-cat="plus" data-hex="#e83e8c" data-slug="rosa-choque" data-search="rosa choque rosa-choque #e83e8c rosas e magentas plus 55">
+                  <td class="text-body-secondary small font-monospace">73</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-rosa-choque" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Rosa Choque</td>
+                  <td class="small text-body-secondary">Rosas e Magentas</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#e83e8c</td>
+                  <td class="table-rosa-choque small fw-semibold"><code>.table-rosa-choque</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="rosa-choque" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="rosa-choque">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="74" data-name="magenta neon" data-family="rosas e magentas" data-cat="plus" data-hex="#ea39b8" data-slug="magenta-neon" data-search="magenta neon magenta-neon #ea39b8 rosas e magentas plus 55">
+                  <td class="text-body-secondary small font-monospace">74</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-magenta-neon" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Magenta Neon</td>
+                  <td class="small text-body-secondary">Rosas e Magentas</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#ea39b8</td>
+                  <td class="table-magenta-neon small fw-semibold"><code>.table-magenta-neon</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="magenta-neon" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="magenta-neon">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="75" data-name="vinho borgonha" data-family="rosas e magentas" data-cat="plus" data-hex="#772953" data-slug="vinho-borgonha" data-search="vinho borgonha vinho-borgonha #772953 rosas e magentas plus 55">
+                  <td class="text-body-secondary small font-monospace">75</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-vinho-borgonha" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Vinho Borgonha</td>
+                  <td class="small text-body-secondary">Rosas e Magentas</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#772953</td>
+                  <td class="table-vinho-borgonha small fw-semibold"><code>.table-vinho-borgonha</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="vinho-borgonha" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="vinho-borgonha">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="76" data-name="branco" data-family="neutros / escala de cinza" data-cat="plus" data-hex="#ffffff" data-slug="branco" data-search="branco branco #ffffff neutros / escala de cinza plus 55">
+                  <td class="text-body-secondary small font-monospace">76</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-branco border" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Branco</td>
+                  <td class="small text-body-secondary">Neutros / Escala de Cinza</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#ffffff</td>
+                  <td class="table-branco small fw-semibold"><code>.table-branco</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="branco" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="branco">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="77" data-name="cinza névoa" data-family="neutros / escala de cinza" data-cat="plus" data-hex="#dee2e6" data-slug="cinza-nevoa" data-search="cinza névoa cinza-nevoa #dee2e6 neutros / escala de cinza plus 55">
+                  <td class="text-body-secondary small font-monospace">77</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-cinza-nevoa" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Cinza Névoa</td>
+                  <td class="small text-body-secondary">Neutros / Escala de Cinza</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#dee2e6</td>
+                  <td class="table-cinza-nevoa small fw-semibold"><code>.table-cinza-nevoa</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="cinza-nevoa" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="cinza-nevoa">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="78" data-name="cinza prata" data-family="neutros / escala de cinza" data-cat="plus" data-hex="#b4bcc2" data-slug="cinza-prata" data-search="cinza prata cinza-prata #b4bcc2 neutros / escala de cinza plus 55">
+                  <td class="text-body-secondary small font-monospace">78</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-cinza-prata" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Cinza Prata</td>
+                  <td class="small text-body-secondary">Neutros / Escala de Cinza</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#b4bcc2</td>
+                  <td class="table-cinza-prata small fw-semibold"><code>.table-cinza-prata</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="cinza-prata" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="cinza-prata">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="79" data-name="cinza concreto" data-family="neutros / escala de cinza" data-cat="plus" data-hex="#95a5a6" data-slug="cinza-concreto" data-search="cinza concreto cinza-concreto #95a5a6 neutros / escala de cinza plus 55">
+                  <td class="text-body-secondary small font-monospace">79</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-cinza-concreto" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Cinza Concreto</td>
+                  <td class="small text-body-secondary">Neutros / Escala de Cinza</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#95a5a6</td>
+                  <td class="table-cinza-concreto small fw-semibold"><code>.table-cinza-concreto</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="cinza-concreto" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="cinza-concreto">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="80" data-name="cinza chumbo claro" data-family="neutros / escala de cinza" data-cat="plus" data-hex="#7b8a8b" data-slug="cinza-chumbo-claro" data-search="cinza chumbo claro cinza-chumbo-claro #7b8a8b neutros / escala de cinza plus 55">
+                  <td class="text-body-secondary small font-monospace">80</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-cinza-chumbo-claro" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Cinza Chumbo Claro</td>
+                  <td class="small text-body-secondary">Neutros / Escala de Cinza</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#7b8a8b</td>
+                  <td class="table-cinza-chumbo-claro small fw-semibold"><code>.table-cinza-chumbo-claro</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="cinza-chumbo-claro" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="cinza-chumbo-claro">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="81" data-name="cinza grafite" data-family="neutros / escala de cinza" data-cat="plus" data-hex="#343a40" data-slug="cinza-grafite" data-search="cinza grafite cinza-grafite #343a40 neutros / escala de cinza plus 55">
+                  <td class="text-body-secondary small font-monospace">81</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-cinza-grafite" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Cinza Grafite</td>
+                  <td class="small text-body-secondary">Neutros / Escala de Cinza</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#343a40</td>
+                  <td class="table-cinza-grafite small fw-semibold"><code>.table-cinza-grafite</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="cinza-grafite" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="cinza-grafite">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="82" data-name="cinza ônix" data-family="neutros / escala de cinza" data-cat="plus" data-hex="#212529" data-slug="cinza-onix" data-search="cinza ônix cinza-onix #212529 neutros / escala de cinza plus 55">
+                  <td class="text-body-secondary small font-monospace">82</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-cinza-onix" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Cinza Ônix</td>
+                  <td class="small text-body-secondary">Neutros / Escala de Cinza</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#212529</td>
+                  <td class="table-cinza-onix small fw-semibold"><code>.table-cinza-onix</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="cinza-onix" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="cinza-onix">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="dt-color-row" data-idx="83" data-name="preto" data-family="neutros / escala de cinza" data-cat="plus" data-hex="#000000" data-slug="preto" data-search="preto preto #000000 neutros / escala de cinza plus 55">
+                  <td class="text-body-secondary small font-monospace">83</td>
+                  <td><span class="d-inline-block rounded-2 text-bg-preto" style="width:28px;height:20px;vertical-align:middle;"></span></td>
+                  <td class="fw-semibold small">Preto</td>
+                  <td class="small text-body-secondary">Neutros / Escala de Cinza</td>
+                  <td class="small">Plus 55</td>
+                  <td class="font-monospace small">#000000</td>
+                  <td class="table-preto small fw-semibold"><code>.table-preto</code></td>
+                  <td class="text-center"><span class="badge text-bg-verde-floresta-claro">Sim</span></td>
+                  <td class="text-end text-nowrap">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 x-small apply-theme-btn" data-slug="preto" title="Aplicar no DataTable Principal">Tema</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-table-cls-btn" data-slug="preto">Copiar</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="row g-2 align-items-center mt-3">
+            <div class="col-12 col-md-5 small text-body-secondary" id="catDtInfo"></div>
+            <div class="col-12 col-md-7 d-flex justify-content-md-end">
+              <nav aria-label="Paginação catálogo de cores">
+                <ul class="pagination pagination-sm" id="catDtPaging"></ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="copyFeedback" class="copy-feedback badge text-bg-dark px-3 py-2 shadow">Copiado!</div>
+
+  <script src="static/bs/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const COLORS = {"orange": {"name": "Orange", "hex": "#c84e10", "dark": true, "tb": "text-bg-orange", "grad": "bg-gradient-orange", "hasPrimary": true}, "amber": {"name": "Amber", "hex": "#a56710", "dark": true, "tb": "text-bg-amber", "grad": "bg-gradient-amber", "hasPrimary": true}, "olive": {"name": "Olive", "hex": "#5f7f0f", "dark": true, "tb": "text-bg-olive", "grad": "bg-gradient-olive", "hasPrimary": true}, "teal": {"name": "Teal", "hex": "#12827d", "dark": true, "tb": "text-bg-teal", "grad": "bg-gradient-teal", "hasPrimary": true}, "sky": {"name": "Sky", "hex": "#127caf", "dark": true, "tb": "text-bg-sky", "grad": "bg-gradient-sky", "hasPrimary": true}, "indigo": {"name": "Indigo", "hex": "#6f60ea", "dark": true, "tb": "text-bg-indigo", "grad": "bg-gradient-indigo", "hasPrimary": true}, "violet": {"name": "Violet", "hex": "#9553db", "dark": true, "tb": "text-bg-violet", "grad": "bg-gradient-violet", "hasPrimary": true}, "fuchsia": {"name": "Fuchsia", "hex": "#b347be", "dark": true, "tb": "text-bg-fuchsia", "grad": "bg-gradient-fuchsia", "hasPrimary": true}, "pink": {"name": "Pink", "hex": "#cd388d", "dark": true, "tb": "text-bg-pink", "grad": "bg-gradient-pink", "hasPrimary": true}, "navy": {"name": "Navy", "hex": "#1d2d4c", "dark": true, "tb": "text-bg-navy", "grad": "bg-gradient-navy", "hasPrimary": true}, "steel": {"name": "Steel", "hex": "#3a4860", "dark": true, "tb": "text-bg-steel", "grad": "bg-gradient-steel", "hasPrimary": true}, "slate": {"name": "Slate", "hex": "#566577", "dark": true, "tb": "text-bg-slate", "grad": "bg-gradient-slate", "hasPrimary": true}, "graphite": {"name": "Graphite", "hex": "#32363c", "dark": true, "tb": "text-bg-graphite", "grad": "bg-gradient-graphite", "hasPrimary": true}, "midnight": {"name": "Midnight", "hex": "#1e1d2d", "dark": true, "tb": "text-bg-midnight", "grad": "bg-gradient-midnight", "hasPrimary": true}, "lightblue": {"name": "Lightblue", "hex": "#3c8dbc", "dark": true, "tb": "text-bg-lightblue", "grad": "bg-gradient-lightblue", "hasPrimary": false}, "lime": {"name": "Lime", "hex": "#01ff70", "dark": false, "tb": "text-bg-lime", "grad": "bg-gradient-lime", "hasPrimary": false}, "maroon": {"name": "Maroon", "hex": "#d81b60", "dark": true, "tb": "text-bg-maroon", "grad": "bg-gradient-maroon", "hasPrimary": false}, "blue": {"name": "Blue", "hex": "#007bff", "dark": true, "tb": "text-bg-blue", "grad": "bg-gradient-blue", "hasPrimary": false}, "purple": {"name": "Purple", "hex": "#6f42c1", "dark": true, "tb": "text-bg-purple", "grad": "bg-gradient-purple", "hasPrimary": false}, "red": {"name": "Red", "hex": "#dc3545", "dark": true, "tb": "text-bg-red", "grad": "bg-gradient-red", "hasPrimary": false}, "yellow": {"name": "Yellow", "hex": "#ffc107", "dark": false, "tb": "text-bg-yellow", "grad": "bg-gradient-yellow", "hasPrimary": false}, "green": {"name": "Green", "hex": "#28a745", "dark": true, "tb": "text-bg-green", "grad": "bg-gradient-green", "hasPrimary": false}, "cyan": {"name": "Cyan", "hex": "#17a2b8", "dark": true, "tb": "text-bg-cyan", "grad": "bg-gradient-cyan", "hasPrimary": false}, "gray": {"name": "Gray", "hex": "#6c757d", "dark": true, "tb": "text-bg-gray", "grad": "bg-gradient-gray", "hasPrimary": false}, "gray-dark": {"name": "Gray Dark", "hex": "#343a40", "dark": true, "tb": "text-bg-gray-dark", "grad": "bg-gradient-gray-dark", "hasPrimary": false}, "gray-light": {"name": "Gray Light", "hex": "#f2f4f5", "dark": false, "tb": "text-bg-gray-light", "grad": "bg-gradient-gray-light", "hasPrimary": false}, "white": {"name": "White", "hex": "#ffffff", "dark": false, "tb": "text-bg-white", "grad": "bg-gradient-white", "hasPrimary": false}, "black": {"name": "Black", "hex": "#000000", "dark": true, "tb": "bg-black text-white", "grad": "bg-black bg-gradient text-white", "hasPrimary": false}, "coral-vibrante": {"name": "Coral Vibrante", "hex": "#ff7851", "dark": false, "tb": "text-bg-coral-vibrante", "grad": "bg-gradient-coral-vibrante", "hasPrimary": true}, "coral-rosado": {"name": "Coral Rosado", "hex": "#eb6864", "dark": true, "tb": "text-bg-coral-rosado", "grad": "bg-gradient-coral-rosado", "hasPrimary": true}, "vermelho-tomate": {"name": "Vermelho Tomate", "hex": "#ff4136", "dark": true, "tb": "text-bg-vermelho-tomate", "grad": "bg-gradient-vermelho-tomate", "hasPrimary": true}, "carmesim-classico": {"name": "Carmesim Clássico", "hex": "#dc3545", "dark": true, "tb": "text-bg-carmesim-classico", "grad": "bg-gradient-carmesim-classico", "hasPrimary": true}, "vermelho-cinabrio": {"name": "Vermelho Cinábrio", "hex": "#df382c", "dark": true, "tb": "text-bg-vermelho-cinabrio", "grad": "bg-gradient-vermelho-cinabrio", "hasPrimary": true}, "vermelho-sangue": {"name": "Vermelho Sangue", "hex": "#cc0000", "dark": true, "tb": "text-bg-vermelho-sangue", "grad": "bg-gradient-vermelho-sangue", "hasPrimary": true}, "damasco-dourado": {"name": "Damasco Dourado", "hex": "#f0ad4e", "dark": false, "tb": "text-bg-damasco-dourado", "grad": "bg-gradient-damasco-dourado", "hasPrimary": true}, "laranja-vibrante": {"name": "Laranja Vibrante", "hex": "#fd7e14", "dark": false, "tb": "text-bg-laranja-vibrante", "grad": "bg-gradient-laranja-vibrante", "hasPrimary": true}, "laranja-chama": {"name": "Laranja Chama", "hex": "#e95420", "dark": true, "tb": "text-bg-laranja-chama", "grad": "bg-gradient-laranja-chama", "hasPrimary": true}, "laranja-ambar": {"name": "Laranja Âmbar", "hex": "#ff9800", "dark": false, "tb": "text-bg-laranja-ambar", "grad": "bg-gradient-laranja-ambar", "hasPrimary": true}, "laranja-terracota": {"name": "Laranja Terracota", "hex": "#df6919", "dark": true, "tb": "text-bg-laranja-terracota", "grad": "bg-gradient-laranja-terracota", "hasPrimary": true}, "laranja-ocre": {"name": "Laranja Ocre", "hex": "#d9831f", "dark": true, "tb": "text-bg-laranja-ocre", "grad": "bg-gradient-laranja-ocre", "hasPrimary": true}, "amarelo-limao": {"name": "Amarelo Limão", "hex": "#f5e625", "dark": false, "tb": "text-bg-amarelo-limao", "grad": "bg-gradient-amarelo-limao", "hasPrimary": true}, "amarelo-ambar": {"name": "Amarelo Âmbar", "hex": "#ffc107", "dark": false, "tb": "text-bg-amarelo-ambar", "grad": "bg-gradient-amarelo-ambar", "hasPrimary": true}, "amarelo-mostarda": {"name": "Amarelo Mostarda", "hex": "#b58900", "dark": true, "tb": "text-bg-amarelo-mostarda", "grad": "bg-gradient-amarelo-mostarda", "hasPrimary": true}, "verde-menta-neon": {"name": "Verde Menta Neon", "hex": "#3cf281", "dark": false, "tb": "text-bg-verde-menta-neon", "grad": "bg-gradient-verde-menta-neon", "hasPrimary": true}, "verde-pistache": {"name": "Verde Pistache", "hex": "#93c54b", "dark": false, "tb": "text-bg-verde-pistache", "grad": "bg-gradient-verde-pistache", "hasPrimary": true}, "verde-primavera": {"name": "Verde Primavera", "hex": "#4bbf73", "dark": true, "tb": "text-bg-verde-primavera", "grad": "bg-gradient-verde-primavera", "hasPrimary": true}, "verde-maca": {"name": "Verde Maçã", "hex": "#73a839", "dark": true, "tb": "text-bg-verde-maca", "grad": "bg-gradient-verde-maca", "hasPrimary": true}, "verde-floresta-claro": {"name": "Verde Floresta Claro", "hex": "#28a745", "dark": true, "tb": "text-bg-verde-floresta-claro", "grad": "bg-gradient-verde-floresta-claro", "hasPrimary": true}, "verde-lima-vivo": {"name": "Verde Lima Vivo", "hex": "#3fb618", "dark": true, "tb": "text-bg-verde-lima-vivo", "grad": "bg-gradient-verde-lima-vivo", "hasPrimary": true}, "verde-musgo": {"name": "Verde Musgo", "hex": "#469408", "dark": true, "tb": "text-bg-verde-musgo", "grad": "bg-gradient-verde-musgo", "hasPrimary": true}, "turquesa-neon": {"name": "Turquesa Neon", "hex": "#32fbe2", "dark": false, "tb": "text-bg-turquesa-neon", "grad": "bg-gradient-turquesa-neon", "hasPrimary": true}, "verde-agua-classico": {"name": "Verde-água Clássico", "hex": "#20c997", "dark": true, "tb": "text-bg-verde-agua-classico", "grad": "bg-gradient-verde-agua-classico", "hasPrimary": true}, "verde-mar": {"name": "Verde-mar", "hex": "#2aa198", "dark": true, "tb": "text-bg-verde-mar", "grad": "bg-gradient-verde-mar", "hasPrimary": true}, "azul-ceu-claro": {"name": "Azul Céu Claro", "hex": "#75caeb", "dark": false, "tb": "text-bg-azul-ceu-claro", "grad": "bg-gradient-azul-ceu-claro", "hasPrimary": true}, "azul-celeste": {"name": "Azul Celeste", "hex": "#29abe0", "dark": true, "tb": "text-bg-azul-celeste", "grad": "bg-gradient-azul-celeste", "hasPrimary": true}, "ciano-petroleo-claro": {"name": "Ciano Petróleo Claro", "hex": "#17a2b8", "dark": true, "tb": "text-bg-ciano-petroleo-claro", "grad": "bg-gradient-ciano-petroleo-claro", "hasPrimary": true}, "azul-ceruleo-escuro": {"name": "Azul Cerúleo Escuro", "hex": "#008cba", "dark": true, "tb": "text-bg-azul-ceruleo-escuro", "grad": "bg-gradient-azul-ceruleo-escuro", "hasPrimary": true}, "azul-pervinca": {"name": "Azul Pervinca", "hex": "#686dc3", "dark": true, "tb": "text-bg-azul-pervinca", "grad": "bg-gradient-azul-pervinca", "hasPrimary": true}, "azul-royal-vivo": {"name": "Azul Royal Vivo", "hex": "#3459e6", "dark": true, "tb": "text-bg-azul-royal-vivo", "grad": "bg-gradient-azul-royal-vivo", "hasPrimary": true}, "azul-material": {"name": "Azul Material", "hex": "#2196f3", "dark": true, "tb": "text-bg-azul-material", "grad": "bg-gradient-azul-material", "hasPrimary": true}, "azul-eletrico": {"name": "Azul Elétrico", "hex": "#007bff", "dark": true, "tb": "text-bg-azul-eletrico", "grad": "bg-gradient-azul-eletrico", "hasPrimary": true}, "azul-jeans": {"name": "Azul Jeans", "hex": "#446e9b", "dark": true, "tb": "text-bg-azul-jeans", "grad": "bg-gradient-azul-jeans", "hasPrimary": true}, "azul-cadete": {"name": "Azul Cadete", "hex": "#375a7f", "dark": true, "tb": "text-bg-azul-cadete", "grad": "bg-gradient-azul-cadete", "hasPrimary": true}, "azul-meia-noite": {"name": "Azul Meia-noite", "hex": "#2c3e50", "dark": true, "tb": "text-bg-azul-meia-noite", "grad": "bg-gradient-azul-meia-noite", "hasPrimary": true}, "azul-marinho-profundo": {"name": "Azul Marinho Profundo", "hex": "#033c73", "dark": true, "tb": "text-bg-azul-marinho-profundo", "grad": "bg-gradient-azul-marinho-profundo", "hasPrimary": true}, "roxo-ametista": {"name": "Roxo Ametista", "hex": "#9954bb", "dark": true, "tb": "text-bg-roxo-ametista", "grad": "bg-gradient-roxo-ametista", "hasPrimary": true}, "indigo-classico": {"name": "Índigo Clássico", "hex": "#6f42c1", "dark": true, "tb": "text-bg-indigo-classico", "grad": "bg-gradient-indigo-classico", "hasPrimary": true}, "violeta-eletrico": {"name": "Violeta Elétrico", "hex": "#6610f2", "dark": true, "tb": "text-bg-violeta-eletrico", "grad": "bg-gradient-violeta-eletrico", "hasPrimary": true}, "roxo-purpura": {"name": "Roxo Púrpura", "hex": "#9c27b0", "dark": true, "tb": "text-bg-roxo-purpura", "grad": "bg-gradient-roxo-purpura", "hasPrimary": true}, "roxo-real": {"name": "Roxo Real", "hex": "#593196", "dark": true, "tb": "text-bg-roxo-real", "grad": "bg-gradient-roxo-real", "hasPrimary": true}, "roxo-berinjela": {"name": "Roxo Berinjela", "hex": "#613d7c", "dark": true, "tb": "text-bg-roxo-berinjela", "grad": "bg-gradient-roxo-berinjela", "hasPrimary": true}, "rosa-morango": {"name": "Rosa Morango", "hex": "#fc346f", "dark": true, "tb": "text-bg-rosa-morango", "grad": "bg-gradient-rosa-morango", "hasPrimary": true}, "rosa-choque": {"name": "Rosa Choque", "hex": "#e83e8c", "dark": true, "tb": "text-bg-rosa-choque", "grad": "bg-gradient-rosa-choque", "hasPrimary": true}, "magenta-neon": {"name": "Magenta Neon", "hex": "#ea39b8", "dark": true, "tb": "text-bg-magenta-neon", "grad": "bg-gradient-magenta-neon", "hasPrimary": true}, "vinho-borgonha": {"name": "Vinho Borgonha", "hex": "#772953", "dark": true, "tb": "text-bg-vinho-borgonha", "grad": "bg-gradient-vinho-borgonha", "hasPrimary": true}, "branco": {"name": "Branco", "hex": "#ffffff", "dark": false, "tb": "text-bg-branco", "grad": "bg-gradient-branco", "hasPrimary": true}, "cinza-nevoa": {"name": "Cinza Névoa", "hex": "#dee2e6", "dark": false, "tb": "text-bg-cinza-nevoa", "grad": "bg-gradient-cinza-nevoa", "hasPrimary": true}, "cinza-prata": {"name": "Cinza Prata", "hex": "#b4bcc2", "dark": false, "tb": "text-bg-cinza-prata", "grad": "bg-gradient-cinza-prata", "hasPrimary": true}, "cinza-concreto": {"name": "Cinza Concreto", "hex": "#95a5a6", "dark": false, "tb": "text-bg-cinza-concreto", "grad": "bg-gradient-cinza-concreto", "hasPrimary": true}, "cinza-chumbo-claro": {"name": "Cinza Chumbo Claro", "hex": "#7b8a8b", "dark": true, "tb": "text-bg-cinza-chumbo-claro", "grad": "bg-gradient-cinza-chumbo-claro", "hasPrimary": true}, "cinza-grafite": {"name": "Cinza Grafite", "hex": "#343a40", "dark": true, "tb": "text-bg-cinza-grafite", "grad": "bg-gradient-cinza-grafite", "hasPrimary": true}, "cinza-onix": {"name": "Cinza Ônix", "hex": "#212529", "dark": true, "tb": "text-bg-cinza-onix", "grad": "bg-gradient-cinza-onix", "hasPrimary": true}, "preto": {"name": "Preto", "hex": "#000000", "dark": true, "tb": "text-bg-preto", "grad": "bg-gradient-preto", "hasPrimary": true}};
+    const MAIN_RECORDS = [{"id": 1001, "projeto": "Portal E-commerce B2B", "resp": "Ana Costa", "cat": "Web", "catColor": "teal", "status": "Concluído", "statusColor": "verde-floresta-claro", "prog": 100, "valor": 48500.0, "data": "2026-11-24"}, {"id": 1002, "projeto": "Migração Cloud BigQuery", "resp": "Bruno Lima", "cat": "Dados", "catColor": "indigo", "status": "Em Progresso", "statusColor": "azul-royal-vivo", "prog": 72, "valor": 92000.0, "data": "2026-11-22"}, {"id": 1003, "projeto": "App Mobile Entregas", "resp": "Carla Mendes", "cat": "Mobile", "catColor": "orange", "status": "Revisão", "statusColor": "amarelo-ambar", "prog": 88, "valor": 63400.0, "data": "2026-11-21"}, {"id": 1004, "projeto": "Integração ERP Fiscal", "resp": "Diego Alves", "cat": "Backend", "catColor": "roxo-real", "status": "Atrasado", "statusColor": "carmesim-classico", "prog": 40, "valor": 31200.0, "data": "2026-11-19"}, {"id": 1005, "projeto": "Dashboard KPIs Diretoria", "resp": "Eduarda Silva", "cat": "BI", "catColor": "sky", "status": "Concluído", "statusColor": "verde-floresta-claro", "prog": 100, "valor": 27800.0, "data": "2026-11-18"}, {"id": 1006, "projeto": "Automação WhatsApp CRM", "resp": "Felipe Rocha", "cat": "Automação", "catColor": "verde-mar", "status": "Em Progresso", "statusColor": "azul-royal-vivo", "prog": 65, "valor": 19500.0, "data": "2026-11-17"}, {"id": 1007, "projeto": "Auditoria LGPD & IAM", "resp": "Gabriela Dias", "cat": "Segurança", "catColor": "navy", "status": "Planejado", "statusColor": "cinza-chumbo-claro", "prog": 15, "valor": 42000.0, "data": "2026-11-16"}, {"id": 1008, "projeto": "Redesign Design System", "resp": "Henrique Melo", "cat": "UX/UI", "catColor": "rosa-morango", "status": "Em Progresso", "statusColor": "azul-royal-vivo", "prog": 80, "valor": 35600.0, "data": "2026-11-15"}, {"id": 1009, "projeto": "API Gateway Multi-Região", "resp": "Isabela Nunes", "cat": "Infra", "catColor": "azul-eletrico", "status": "Concluído", "statusColor": "verde-floresta-claro", "prog": 100, "valor": 74900.0, "data": "2026-11-14"}, {"id": 1010, "projeto": "Motor de Recomendação IA", "resp": "João Pedro", "cat": "IA / ML", "catColor": "violeta-eletrico", "status": "Em Progresso", "statusColor": "azul-royal-vivo", "prog": 54, "valor": 118000.0, "data": "2026-11-12"}, {"id": 1011, "projeto": "Checkout PIX Instantâneo", "resp": "Karina Souza", "cat": "Fintech", "catColor": "verde-agua-classico", "status": "Concluído", "statusColor": "verde-floresta-claro", "prog": 100, "valor": 52300.0, "data": "2026-11-10"}, {"id": 1012, "projeto": "Monitoramento Observabilidade", "resp": "Lucas Martins", "cat": "DevOps", "catColor": "laranja-chama", "status": "Revisão", "statusColor": "amarelo-ambar", "prog": 91, "valor": 29400.0, "data": "2026-11-09"}, {"id": 1013, "projeto": "Portal do Fornecedor", "resp": "Mariana Reis", "cat": "Web", "catColor": "teal", "status": "Em Progresso", "statusColor": "azul-royal-vivo", "prog": 48, "valor": 38700.0, "data": "2026-11-08"}, {"id": 1014, "projeto": "Data Lakehouse Parquet", "resp": "Nathan Prado", "cat": "Dados", "catColor": "indigo", "status": "Atrasado", "statusColor": "carmesim-classico", "prog": 33, "valor": 86500.0, "data": "2026-11-06"}, {"id": 1015, "projeto": "App Fidelidade Clientes", "resp": "Olívia Gomes", "cat": "Mobile", "catColor": "pink", "status": "Concluído", "statusColor": "verde-floresta-claro", "prog": 100, "valor": 44100.0, "data": "2026-11-05"}, {"id": 1016, "projeto": "SSO Corporativo OAuth2", "resp": "Paulo Vitor", "cat": "Segurança", "catColor": "azul-meia-noite", "status": "Concluído", "statusColor": "verde-floresta-claro", "prog": 100, "valor": 22900.0, "data": "2026-11-04"}, {"id": 1017, "projeto": "BI Comercial Regional", "resp": "Quezia Ramos", "cat": "BI", "catColor": "ciano-petroleo-claro", "status": "Revisão", "statusColor": "amarelo-ambar", "prog": 85, "valor": 31000.0, "data": "2026-11-03"}, {"id": 1018, "projeto": "Chatbot Suporte Nível 1", "resp": "Rafael Teixeira", "cat": "IA / ML", "catColor": "roxo-ametista", "status": "Em Progresso", "statusColor": "azul-royal-vivo", "prog": 61, "valor": 49200.0, "data": "2026-11-01"}, {"id": 1019, "projeto": "Refatoração Microsserviços", "resp": "Sofia Ribeiro", "cat": "Backend", "catColor": "steel", "status": "Planejado", "statusColor": "cinza-chumbo-claro", "prog": 10, "valor": 67000.0, "data": "2026-10-29"}, {"id": 1020, "projeto": "Painel Logística Frota", "resp": "Thiago Azevedo", "cat": "Web", "catColor": "olive", "status": "Concluído", "statusColor": "verde-floresta-claro", "prog": 100, "valor": 55800.0, "data": "2026-10-27"}, {"id": 1021, "projeto": "Pipeline CI/CD GitOps", "resp": "Úrsula Farias", "cat": "DevOps", "catColor": "coral-vibrante", "status": "Em Progresso", "statusColor": "azul-royal-vivo", "prog": 76, "valor": 24600.0, "data": "2026-10-25"}, {"id": 1022, "projeto": "Módulo Conciliação Bancária", "resp": "Vinícius Moura", "cat": "Fintech", "catColor": "amarelo-mostarda", "status": "Atrasado", "statusColor": "carmesim-classico", "prog": 28, "valor": 71400.0, "data": "2026-10-23"}, {"id": 1023, "projeto": "Catálogo Omnichannel", "resp": "Wendy Barros", "cat": "UX/UI", "catColor": "fuchsia", "status": "Revisão", "statusColor": "amarelo-ambar", "prog": 94, "valor": 41200.0, "data": "2026-10-20"}, {"id": 1024, "projeto": "Backup Multi-Cloud S3/GCS", "resp": "Yuri Santana", "cat": "Infra", "catColor": "slate", "status": "Concluído", "statusColor": "verde-floresta-claro", "prog": 100, "valor": 18900.0, "data": "2026-10-18"}];
+
+    // Theme toggle
+    const htmlEl = document.documentElement;
+    const toggleThemeBtn = document.getElementById('toggleTheme');
+    toggleThemeBtn.addEventListener('click', () => {
+      const isDark = htmlEl.getAttribute('data-bs-theme') === 'dark';
+      htmlEl.setAttribute('data-bs-theme', isDark ? 'light' : 'dark');
+      toggleThemeBtn.textContent = isDark ? 'Alternar Tema Escuro' : 'Alternar Tema Claro';
+      toggleThemeBtn.className = isDark ? 'btn btn-dark btn-sm' : 'btn btn-light btn-sm';
+    });
+
+    // Copy feedback helper
+    const copyFeedback = document.getElementById('copyFeedback');
+    let feedbackTimer = null;
+    function showFeedback(msg) {
+      copyFeedback.textContent = msg;
+      copyFeedback.classList.add('show');
+      clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(() => copyFeedback.classList.remove('show'), 1800);
+    }
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showFeedback(label || 'Copiado!');
+      } catch {
+        showFeedback('Não foi possível copiar');
+      }
+    }
+
+    function formatBRL(v) {
+      return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function renderPagination(ulEl, currentPage, totalPages, onSelect) {
+      ulEl.innerHTML = '';
+      const addItem = (label, page, disabled, active) => {
+        const li = document.createElement('li');
+        li.className = `page-item${disabled ? ' disabled' : ''}${active ? ' active' : ''}`;
+        const a = document.createElement('a');
+        a.className = 'page-link';
+        a.href = '#';
+        a.textContent = label;
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (!disabled && page !== currentPage) onSelect(page);
+        });
+        li.appendChild(a);
+        ulEl.appendChild(li);
+      };
+      addItem('Anterior', currentPage - 1, currentPage <= 1, false);
+      for (let p = 1; p <= totalPages; p++) {
+        addItem(String(p), p, false, p === currentPage);
+      }
+      addItem('Próximo', currentPage + 1, currentPage >= totalPages, false);
+    }
+
+    // ============================================================
+    // 1. MAIN INTERACTIVE DATATABLE
+    // ============================================================
+    const dtThemeColor = document.getElementById('dtThemeColor');
+    const dtHeadStyle = document.getElementById('dtHeadStyle');
+    const dtCardStyle = document.getElementById('dtCardStyle');
+    const optStriped = document.getElementById('optStriped');
+    const optBordered = document.getElementById('optBordered');
+    const optCompact = document.getElementById('optCompact');
+    const mainDtCard = document.getElementById('mainDtCard');
+    const mainDtTable = document.getElementById('mainDtTable');
+    const mainDtHead = document.getElementById('mainDtHead');
+    const mainDtBody = document.getElementById('mainDtBody');
+    const mainDtInfo = document.getElementById('mainDtInfo');
+    const mainDtPaging = document.getElementById('mainDtPaging');
+    const mainLength = document.getElementById('mainLength');
+    const mainStatusFilter = document.getElementById('mainStatusFilter');
+    const mainSearch = document.getElementById('mainSearch');
+    const mainSelectAll = document.getElementById('mainSelectAll');
+    const mainSelBadge = document.getElementById('mainSelBadge');
+    const mainSnippet = document.getElementById('mainSnippet');
+
+    const mainState = {
+      page: 1,
+      perPage: 8,
+      sortKey: 'id',
+      sortDir: 'asc',
+      search: '',
+      status: 'all',
+      selected: new Set([1002, 1005]),
+    };
+
+    function getFilteredMainRecords() {
+      const q = mainState.search.trim().toLowerCase();
+      return MAIN_RECORDS.filter(r => {
+        const matchStatus = mainState.status === 'all' || r.status === mainState.status;
+        const hay = `${r.id} ${r.projeto} ${r.resp} ${r.cat} ${r.status} ${r.data}`.toLowerCase();
+        return matchStatus && (!q || hay.includes(q));
+      }).sort((a, b) => {
+        const va = a[mainState.sortKey];
+        const vb = b[mainState.sortKey];
+        const cmp = typeof va === 'number' ? va - vb : String(va).localeCompare(String(vb), 'pt-BR');
+        return mainState.sortDir === 'asc' ? cmp : -cmp;
+      });
+    }
+
+    function updateMainTheme() {
+      const slug = dtThemeColor.value;
+      const info = COLORS[slug];
+      const headMode = dtHeadStyle.value;
+      const cardMode = dtCardStyle.value;
+
+      mainDtCard.setAttribute('data-lte-primary', slug);
+      mainDtCard.className = 'card shadow-sm';
+      if (cardMode === 'outline') mainDtCard.classList.add('card-outline', `card-${slug}`);
+      else if (cardMode === 'header') mainDtCard.classList.add(`card-${slug}`);
+
+      mainDtHead.className = '';
+      let headCls = '';
+      if (headMode === 'solid') headCls = info.tb;
+      else if (headMode === 'soft') headCls = `table-${slug}`;
+      else if (headMode === 'gradient') headCls = info.grad;
+      else if (headMode === 'dark') headCls = 'table-dark';
+      else headCls = 'table-light';
+      if (headCls) mainDtHead.classList.add(...headCls.split(' '));
+
+      mainDtTable.className = 'table table-hover align-middle mb-0';
+      if (optStriped.checked) mainDtTable.classList.add('table-striped');
+      if (optBordered.checked) mainDtTable.classList.add('table-bordered');
+      if (optCompact.checked) mainDtTable.classList.add('table-sm');
+
+      const tblClasses = ['table', 'table-hover', optStriped.checked ? 'table-striped' : '', optBordered.checked ? 'table-bordered' : '', optCompact.checked ? 'table-sm' : ''].filter(Boolean).join(' ');
+      const cardCls = cardMode === 'outline' ? `card card-outline card-${slug}` : cardMode === 'header' ? `card card-${slug}` : 'card';
+
+      mainSnippet.textContent =
+`<div class="${cardCls}" data-lte-primary="${slug}">
+  <div class="card-header"><h3 class="card-title">Minha DataTable</h3></div>
+  <div class="card-body">
+    <table id="minhaTabela" class="${tblClasses}">
+      <thead class="${headCls}">...</thead>
+      <tbody>...</tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  new DataTable('#minhaTabela', {
+    pageLength: ${mainState.perPage},
+    language: { url: 'pt-BR.json' }
+  });
+<\/script>`;
+      renderMainTable();
+    }
+
+    function renderMainTable() {
+      const slug = dtThemeColor.value;
+      const rows = getFilteredMainRecords();
+      const total = rows.length;
+      const totalPages = Math.max(1, Math.ceil(total / mainState.perPage));
+      if (mainState.page > totalPages) mainState.page = totalPages;
+
+      const startIdx = (mainState.page - 1) * mainState.perPage;
+      const pageRows = rows.slice(startIdx, startIdx + mainState.perPage);
+
+      if (pageRows.length === 0) {
+        mainDtBody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-body-secondary">Nenhum registro encontrado para o filtro atual.</td></tr>';
+      } else {
+        mainDtBody.innerHTML = pageRows.map(r => {
+          const checked = mainState.selected.has(r.id);
+          const selCls = checked ? ` class="table-${slug}"` : '';
+          return `<tr${selCls}>
+            <td><input class="form-check-input row-check" type="checkbox" data-id="${r.id}"${checked ? ' checked' : ''}></td>
+            <td class="font-monospace small text-body-secondary">#${r.id}</td>
+            <td class="fw-semibold small">${r.projeto}</td>
+            <td class="small">${r.resp}</td>
+            <td><span class="badge text-bg-${r.catColor}">${r.cat}</span></td>
+            <td><span class="badge text-bg-${r.statusColor}">${r.status}</span></td>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <div class="progress flex-grow-1" style="height: 6px;">
+                  <div class="progress-bar bg-${slug}" style="width: ${r.prog}%;"></div>
+                </div>
+                <span class="x-small font-monospace">${r.prog}%</span>
+              </div>
+            </td>
+            <td class="text-end font-monospace small">${formatBRL(r.valor)}</td>
+            <td class="small text-body-secondary font-monospace">${r.data}</td>
+          </tr>`;
+        }).join('');
+      }
+
+      // Update info text
+      const shownStart = total === 0 ? 0 : startIdx + 1;
+      const shownEnd = Math.min(startIdx + mainState.perPage, total);
+      const filteredSuffix = total < MAIN_RECORDS.length ? ` (filtrado de ${MAIN_RECORDS.length} no total)` : '';
+      mainDtInfo.textContent = `Mostrando ${shownStart} a ${shownEnd} de ${total} registros${filteredSuffix}`;
+
+      // Selection badge & master checkbox
+      const selCount = mainState.selected.size;
+      mainSelBadge.classList.toggle('d-none', selCount === 0);
+      mainSelBadge.textContent = `${selCount} ${selCount === 1 ? 'selecionado' : 'selecionados'}`;
+      mainSelectAll.checked = pageRows.length > 0 && pageRows.every(r => mainState.selected.has(r.id));
+
+      renderPagination(mainDtPaging, mainState.page, totalPages, (p) => {
+        mainState.page = p;
+        renderMainTable();
+      });
+    }
+
+    // Sorting headers
+    mainDtHead.querySelectorAll('th[data-sort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.sort;
+        if (mainState.sortKey === key) {
+          mainState.sortDir = mainState.sortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+          mainState.sortKey = key;
+          mainState.sortDir = 'asc';
+        }
+        mainDtHead.querySelectorAll('th[data-sort]').forEach(h => h.classList.remove('dt-asc', 'dt-desc'));
+        th.classList.add(mainState.sortDir === 'asc' ? 'dt-asc' : 'dt-desc');
+        renderMainTable();
+      });
+    });
+
+    mainDtBody.addEventListener('change', (e) => {
+      const cb = e.target.closest('.row-check');
+      if (!cb) return;
+      const id = Number(cb.dataset.id);
+      if (cb.checked) mainState.selected.add(id);
+      else mainState.selected.delete(id);
+      renderMainTable();
+    });
+
+    mainSelectAll.addEventListener('change', () => {
+      const rows = getFilteredMainRecords().slice((mainState.page - 1) * mainState.perPage, mainState.page * mainState.perPage);
+      rows.forEach(r => mainSelectAll.checked ? mainState.selected.add(r.id) : mainState.selected.delete(r.id));
+      renderMainTable();
+    });
+
+    mainLength.addEventListener('change', () => {
+      mainState.perPage = Number(mainLength.value);
+      mainState.page = 1;
+      updateMainTheme();
+    });
+    mainStatusFilter.addEventListener('change', () => {
+      mainState.status = mainStatusFilter.value;
+      mainState.page = 1;
+      renderMainTable();
+    });
+    mainSearch.addEventListener('input', () => {
+      mainState.search = mainSearch.value;
+      mainState.page = 1;
+      renderMainTable();
+    });
+
+    [dtThemeColor, dtHeadStyle, dtCardStyle, optStriped, optBordered, optCompact].forEach(el => {
+      el.addEventListener('change', updateMainTheme);
+    });
+
+    // Export actions
+    document.getElementById('btnExportCopy').addEventListener('click', () => {
+      const rows = getFilteredMainRecords();
+      const tsv = ['ID\tProjeto\tResponsável\tÁrea\tStatus\tProgresso\tOrçamento\tEntrega']
+        .concat(rows.map(r => `${r.id}\t${r.projeto}\t${r.resp}\t${r.cat}\t${r.status}\t${r.prog}%\t${r.valor}\t${r.data}`))
+        .join('\n');
+      copyText(tsv, `${rows.length} registros copiados (TSV)!`);
+    });
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      const rows = getFilteredMainRecords();
+      const csv = ['ID,Projeto,Responsavel,Area,Status,Progresso,Orcamento,Entrega']
+        .concat(rows.map(r => `${r.id},"${r.projeto}","${r.resp}","${r.cat}","${r.status}",${r.prog},${r.valor},${r.data}`))
+        .join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'datatable-projetos.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showFeedback('Arquivo datatable-projetos.csv exportado!');
+    });
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const rows = getFilteredMainRecords();
+      copyText(JSON.stringify(rows, null, 2), `${rows.length} registros copiados em JSON!`);
+    });
+    document.getElementById('btnExportPrint').addEventListener('click', () => window.print());
+    document.getElementById('copyMainCode').addEventListener('click', () => copyText(mainSnippet.textContent, 'Snippet copiado!'));
+
+    updateMainTheme();
+
+    // ============================================================
+    // 3. 83-COLOR CATALOG DATATABLE
+    // ============================================================
+    const catalogDtBody = document.getElementById('catalogDtBody');
+    const catalogDtTable = document.getElementById('catalogDtTable');
+    const allColorRows = Array.from(catalogDtBody.querySelectorAll('.dt-color-row'));
+    const catLength = document.getElementById('catLength');
+    const catSearch = document.getElementById('catSearch');
+    const catDtInfo = document.getElementById('catDtInfo');
+    const catDtPaging = document.getElementById('catDtPaging');
+
+    const catState = {
+      page: 1,
+      perPage: 25,
+      cat: 'all',
+      search: '',
+      sortKey: 'idx',
+      sortDir: 'asc',
+    };
+
+    function renderCatalogTable() {
+      const q = catState.search.trim().toLowerCase();
+      const filtered = allColorRows.filter(tr => {
+        const matchCat = catState.cat === 'all' || tr.dataset.cat === catState.cat;
+        const matchQ = !q || tr.dataset.search.includes(q);
+        return matchCat && matchQ;
+      });
+
+      filtered.sort((a, b) => {
+        const k = catState.sortKey;
+        let cmp = 0;
+        if (k === 'idx') {
+          cmp = Number(a.dataset.idx) - Number(b.dataset.idx);
+        } else {
+          cmp = a.dataset[k].localeCompare(b.dataset[k], 'pt-BR');
+        }
+        return catState.sortDir === 'asc' ? cmp : -cmp;
+      });
+
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / catState.perPage));
+      if (catState.page > totalPages) catState.page = totalPages;
+
+      const start = (catState.page - 1) * catState.perPage;
+      const visibleSet = new Set(filtered.slice(start, start + catState.perPage));
+
+      // Reorder DOM cleanly for sorted results and toggle visibility
+      const frag = document.createDocumentFragment();
+      filtered.forEach(tr => {
+        tr.classList.toggle('d-none', !visibleSet.has(tr));
+        frag.appendChild(tr);
+      });
+      allColorRows.forEach(tr => {
+        if (!filtered.includes(tr)) {
+          tr.classList.add('d-none');
+          frag.appendChild(tr);
+        }
+      });
+      catalogDtBody.appendChild(frag);
+
+      const shownStart = total === 0 ? 0 : start + 1;
+      const shownEnd = Math.min(start + catState.perPage, total);
+      const suffix = total < allColorRows.length ? ` (filtrado de ${allColorRows.length} cores)` : '';
+      catDtInfo.textContent = `Mostrando ${shownStart} a ${shownEnd} de ${total} cores${suffix}`;
+
+      renderPagination(catDtPaging, catState.page, totalPages, (p) => {
+        catState.page = p;
+        renderCatalogTable();
+      });
+    }
+
+    catalogDtTable.querySelectorAll('th[data-cat-sort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const k = th.dataset.catSort;
+        if (catState.sortKey === k) {
+          catState.sortDir = catState.sortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+          catState.sortKey = k;
+          catState.sortDir = 'asc';
+        }
+        catalogDtTable.querySelectorAll('th[data-cat-sort]').forEach(h => h.classList.remove('dt-asc', 'dt-desc'));
+        th.classList.add(catState.sortDir === 'asc' ? 'dt-asc' : 'dt-desc');
+        renderCatalogTable();
+      });
+    });
+
+    catLength.addEventListener('change', () => {
+      catState.perPage = Number(catLength.value);
+      catState.page = 1;
+      renderCatalogTable();
+    });
+    catSearch.addEventListener('input', () => {
+      catState.search = catSearch.value;
+      catState.page = 1;
+      renderCatalogTable();
+    });
+    document.querySelectorAll('#catFilterBtns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#catFilterBtns button').forEach(b => {
+          b.classList.remove('btn-primary', 'active');
+          b.classList.add('btn-outline-secondary');
+        });
+        btn.classList.remove('btn-outline-secondary');
+        btn.classList.add('btn-primary', 'active');
+        catState.cat = btn.dataset.cat;
+        catState.page = 1;
+        renderCatalogTable();
+      });
+    });
+
+    // Apply color to Section 1 DataTable or copy class
+    catalogDtBody.addEventListener('click', (e) => {
+      const applyBtn = e.target.closest('.apply-theme-btn');
+      if (applyBtn) {
+        const slug = applyBtn.dataset.slug;
+        dtThemeColor.value = slug;
+        updateMainTheme();
+        mainDtCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showFeedback(`Tema "${COLORS[slug].name}" aplicado na DataTable principal!`);
+        return;
+      }
+      const copyBtn = e.target.closest('.copy-table-cls-btn');
+      if (copyBtn) {
+        const slug = copyBtn.dataset.slug;
+        copyText(`table-${slug}`, `Classe copiada: .table-${slug}`);
+      }
+    });
+
+    renderCatalogTable();
+  </script>
+</body>
+</html>

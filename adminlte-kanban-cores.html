@@ -1,0 +1,2693 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quadros Kanban (AdminLTE 4) — AdminLTE Colors Plus (83 Cores)</title>
+  <link rel="stylesheet" href="static/bs/css/bootstrap.min.css">
+  <link rel="stylesheet" href="static/bs-5.3.8-lr/adminlte-colors-plus.css">
+  <style>
+    body {
+      padding-bottom: 4rem;
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 0.375rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .x-small {
+      font-size: 0.72rem;
+    }
+
+    /* ============================================================
+       AdminLTE v4 — Kanban Board Styles (.card-row + .kanban-card)
+       ============================================================ */
+    .card-black {
+      --lte-card-variant-bg: #000000;
+      --lte-card-variant-color: #ffffff;
+    }
+    .card[class*="card-"]:not(.card-outline):not([class*="text-bg-"]) > .card-header {
+      background-color: var(--lte-card-variant-bg);
+      color: var(--lte-card-variant-color);
+      border-bottom-color: rgba(0, 0, 0, 0.12);
+    }
+    .card.card-outline {
+      border-top: 3px solid var(--lte-card-variant-bg, var(--bs-primary));
+    }
+
+    .kanban-board {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      padding-bottom: 0.75rem;
+      align-items: flex-start;
+    }
+    .card-row {
+      flex: 0 0 295px;
+      min-width: 295px;
+      background-color: var(--bs-tertiary-bg);
+    }
+    .card-row > .card-header {
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .card-row > .card-header .card-title {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+    .kanban-dropzone {
+      min-height: 240px;
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: background-color 0.15s ease, outline-color 0.15s ease;
+    }
+    .kanban-dropzone.drag-over {
+      background-color: rgba(var(--bs-primary-rgb), 0.1);
+      outline: 2px dashed var(--bs-primary);
+      outline-offset: -4px;
+      border-radius: 0.25rem;
+    }
+    .kanban-card {
+      cursor: grab;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+    }
+    .kanban-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--bs-box-shadow) !important;
+    }
+    .kanban-card.dragging {
+      opacity: 0.45;
+      cursor: grabbing;
+    }
+    .avatar-xs {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 0.66rem;
+      font-weight: 700;
+    }
+
+    .code-box {
+      background: var(--bs-tertiary-bg);
+      border: 1px solid var(--bs-border-color);
+      font-family: var(--bs-font-monospace);
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-feedback {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1090;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .copy-feedback.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="py-4 border-bottom bg-body-tertiary mb-4">
+    <div class="container-xxl">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Quadros Kanban (AdminLTE 4) — 83 Cores</h1>
+          <p class="mb-0 text-body-secondary small">
+            Quadro ágil no padrão <code>.card-row</code> do AdminLTE 4 com <strong>drag &amp; drop real</strong> entre colunas, checklists, edição de cores e todas as 83 cores de <code>adminlte-colors-plus.css</code>.
+          </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="adminlte-colors-plus.html" class="btn btn-outline-primary btn-sm">Catálogo</a>
+          <a href="adminlte-cards-v4-cores.html" class="btn btn-outline-secondary btn-sm">Cards v4</a>
+          <a href="adminlte-timeline-cores.html" class="btn btn-outline-secondary btn-sm">Timeline</a>
+          <a href="adminlte-fullcalendar-cores.html" class="btn btn-outline-secondary btn-sm">FullCalendar</a>
+          <a href="adminlte-datatables-cores.html" class="btn btn-outline-secondary btn-sm">DataTables</a>
+          <button type="button" id="toggleTheme" class="btn btn-dark btn-sm">Alternar Tema Escuro</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-xxl d-flex flex-column gap-5">
+
+    <!-- =========================================================
+         1. QUADRO KANBAN INTERATIVO (ADMINLTE 4)
+         ========================================================= -->
+    <section>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="section-num text-bg-teal">1</span>
+          <h2 class="h4 fw-bold mb-0">Quadro Kanban Interativo (Arraste &amp; Solte entre Colunas)</h2>
+        </div>
+        <button type="button" id="openNewTaskBtn" class="btn btn-teal btn-sm fw-semibold">+ Nova Tarefa</button>
+      </div>
+
+      <!-- Board Controls -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-body py-2">
+          <div class="row g-2 align-items-center">
+            <div class="col-12 col-md-4">
+              <input type="search" id="boardSearch" class="form-control form-control-sm" placeholder="Filtrar tarefas no quadro (título, tag, responsável)...">
+            </div>
+            <div class="col-6 col-md-4">
+              <div class="input-group input-group-sm">
+                <span class="input-group-text">Estilo Cards</span>
+                <select id="boardCardStyle" class="form-select">
+                  <option value="outline" selected>Outline Superior (.card-outline)</option>
+                  <option value="border">Borda Lateral (.border-start)</option>
+                  <option value="header">Cabeçalho Colorido (.card-*)</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-6 col-md-4">
+              <div class="input-group input-group-sm">
+                <span class="input-group-text">Paleta Colunas</span>
+                <select id="colThemePreset" class="form-select">
+                  <option value="default" selected>Padrão Semântico (Slate / Royal / Chama / Roxo / Verde)</option>
+                  <option value="v4">AdminLTE v4 (Graphite / Sky / Orange / Indigo / Teal)</option>
+                  <option value="ocean">Oceano (Navy / Azul Marinho / Celeste / Verde-mar / Turquesa)</option>
+                  <option value="warm">Quente (Maroon / Carmesim / Laranja / Âmbar / Oliva)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kanban Columns Container -->
+      <div id="kanbanBoard" class="kanban-board">
+        <div class="card card-row card-slate shadow-sm" data-col-card="backlog">
+          <div class="card-header">
+            <h3 class="card-title">Backlog</h3>
+            <span class="badge bg-white text-dark rounded-pill col-count">0</span>
+          </div>
+          <div class="card-body kanban-dropzone" data-col="backlog"></div>
+        </div>
+
+        <div class="card card-row card-azul-royal-vivo shadow-sm" data-col-card="todo">
+          <div class="card-header">
+            <h3 class="card-title">A Fazer (To Do)</h3>
+            <span class="badge bg-white text-dark rounded-pill col-count">0</span>
+          </div>
+          <div class="card-body kanban-dropzone" data-col="todo"></div>
+        </div>
+
+        <div class="card card-row card-laranja-chama shadow-sm" data-col-card="inprogress">
+          <div class="card-header">
+            <h3 class="card-title">Em Progresso</h3>
+            <span class="badge bg-white text-dark rounded-pill col-count">0</span>
+          </div>
+          <div class="card-body kanban-dropzone" data-col="inprogress"></div>
+        </div>
+
+        <div class="card card-row card-roxo-real shadow-sm" data-col-card="review">
+          <div class="card-header">
+            <h3 class="card-title">Revisão</h3>
+            <span class="badge bg-white text-dark rounded-pill col-count">0</span>
+          </div>
+          <div class="card-body kanban-dropzone" data-col="review"></div>
+        </div>
+
+        <div class="card card-row card-verde-floresta-claro shadow-sm" data-col-card="done">
+          <div class="card-header">
+            <h3 class="card-title">Concluído</h3>
+            <span class="badge bg-white text-dark rounded-pill col-count">0</span>
+          </div>
+          <div class="card-body kanban-dropzone" data-col="done"></div>
+        </div>
+      </div>
+
+      <!-- HTML Snippet -->
+      <div class="card shadow-sm mt-3">
+        <div class="card-body py-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="small fw-bold text-body-secondary">Estrutura HTML (Coluna <code>.card-row</code> + Card Kanban AdminLTE 4)</span>
+            <button type="button" id="copyKbSnippet" class="btn btn-sm btn-outline-secondary py-0">Copiar HTML</button>
+          </div>
+          <pre id="kbSnippet" class="code-box p-3 rounded-1 mb-0"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. GALERIA COMPLETA DAS 83 CORES EM CARTÕES KANBAN
+         ========================================================= -->
+    <section>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="section-num text-bg-violet">2</span>
+          <h2 class="h4 fw-bold mb-0">Galeria Completa das 83 Cores em Cartões Kanban</h2>
+        </div>
+        <span id="galleryCounter" class="badge text-bg-dark">83 cores visíveis</span>
+      </div>
+
+      <div class="card shadow-sm mb-4">
+        <div class="card-body py-3">
+          <div class="row g-2 align-items-center">
+            <div class="col-12 col-md-4">
+              <input type="search" id="searchInput" class="form-control form-control-sm" placeholder="Buscar por nome, slug ou hex...">
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="btn-group btn-group-sm w-100" role="group" id="catFilters">
+                <button type="button" class="btn btn-primary active" data-filter="all">Todas (83)</button>
+                <button type="button" class="btn btn-outline-secondary" data-filter="lte4">v4 (14)</button>
+                <button type="button" class="btn btn-outline-secondary" data-filter="lte3">v3 (14)</button>
+                <button type="button" class="btn btn-outline-secondary" data-filter="plus">Plus (55)</button>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="btn-group btn-group-sm w-100" role="group" id="galStyleBtns">
+                <button type="button" class="btn btn-outline-secondary active" data-style="outline">Outline</button>
+                <button type="button" class="btn btn-outline-secondary" data-style="border">Lateral</button>
+                <button type="button" class="btn btn-outline-secondary" data-style="header">Cabeçalho</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="galleryContainer">
+      <div class="kb-family-block mb-4" data-cat="lte4">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">AdminLTE v4</h3>
+          <span class="badge text-bg-secondary kb-fam-count">14</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte4" data-slug="orange" data-search="orange orange #c84e10 adminlte v4">
+            <div class="card card-outline card-orange shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Orange">Orange</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-101</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-orange x-small">Docs</span>
+                  <span class="font-monospace x-small text-body-secondary">#c84e10</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-orange</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-orange btn-sm py-0 px-2 x-small add-board-btn" data-slug="orange" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="orange">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte4" data-slug="amber" data-search="amber amber #a56710 adminlte v4">
+            <div class="card card-outline card-amber shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Amber">Amber</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-102</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-amber x-small">Feature</span>
+                  <span class="font-monospace x-small text-body-secondary">#a56710</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-amber</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-amber btn-sm py-0 px-2 x-small add-board-btn" data-slug="amber" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="amber">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte4" data-slug="olive" data-search="olive olive #5f7f0f adminlte v4">
+            <div class="card card-outline card-olive shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Olive">Olive</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-103</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-olive x-small">Bugfix</span>
+                  <span class="font-monospace x-small text-body-secondary">#5f7f0f</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-olive</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-olive btn-sm py-0 px-2 x-small add-board-btn" data-slug="olive" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="olive">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte4" data-slug="teal" data-search="teal teal #12827d adminlte v4">
+            <div class="card card-outline card-teal shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Teal">Teal</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-104</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-teal x-small">UX/UI</span>
+                  <span class="font-monospace x-small text-body-secondary">#12827d</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-teal</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-teal btn-sm py-0 px-2 x-small add-board-btn" data-slug="teal" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="teal">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte4" data-slug="sky" data-search="sky sky #127caf adminlte v4">
+            <div class="card card-outline card-sky shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Sky">Sky</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-105</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-sky x-small">Backend</span>
+                  <span class="font-monospace x-small text-body-secondary">#127caf</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-sky</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-sky btn-sm py-0 px-2 x-small add-board-btn" data-slug="sky" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="sky">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte4" data-slug="indigo" data-search="indigo indigo #6f60ea adminlte v4">
+            <div class="card card-outline card-indigo shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Indigo">Indigo</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-106</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-indigo x-small">DevOps</span>
+                  <span class="font-monospace x-small text-body-secondary">#6f60ea</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-indigo</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-indigo btn-sm py-0 px-2 x-small add-board-btn" data-slug="indigo" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="indigo">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte4" data-slug="violet" data-search="violet violet #9553db adminlte v4">
+            <div class="card card-outline card-violet shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Violet">Violet</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-107</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-violet x-small">Docs</span>
+                  <span class="font-monospace x-small text-body-secondary">#9553db</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-violet</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-violet btn-sm py-0 px-2 x-small add-board-btn" data-slug="violet" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="violet">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte4" data-slug="fuchsia" data-search="fuchsia fuchsia #b347be adminlte v4">
+            <div class="card card-outline card-fuchsia shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Fuchsia">Fuchsia</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-108</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-fuchsia x-small">Feature</span>
+                  <span class="font-monospace x-small text-body-secondary">#b347be</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-fuchsia</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-fuchsia btn-sm py-0 px-2 x-small add-board-btn" data-slug="fuchsia" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="fuchsia">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte4" data-slug="pink" data-search="pink pink #cd388d adminlte v4">
+            <div class="card card-outline card-pink shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Pink">Pink</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-109</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-pink x-small">Bugfix</span>
+                  <span class="font-monospace x-small text-body-secondary">#cd388d</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-pink</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-pink btn-sm py-0 px-2 x-small add-board-btn" data-slug="pink" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="pink">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte4" data-slug="navy" data-search="navy navy #1d2d4c adminlte v4">
+            <div class="card card-outline card-navy shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Navy">Navy</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-110</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-navy x-small">UX/UI</span>
+                  <span class="font-monospace x-small text-body-secondary">#1d2d4c</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-navy</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-navy btn-sm py-0 px-2 x-small add-board-btn" data-slug="navy" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="navy">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte4" data-slug="steel" data-search="steel steel #3a4860 adminlte v4">
+            <div class="card card-outline card-steel shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Steel">Steel</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-111</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-steel x-small">Backend</span>
+                  <span class="font-monospace x-small text-body-secondary">#3a4860</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-steel</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-steel btn-sm py-0 px-2 x-small add-board-btn" data-slug="steel" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="steel">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte4" data-slug="slate" data-search="slate slate #566577 adminlte v4">
+            <div class="card card-outline card-slate shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Slate">Slate</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-112</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-slate x-small">DevOps</span>
+                  <span class="font-monospace x-small text-body-secondary">#566577</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-slate</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-slate btn-sm py-0 px-2 x-small add-board-btn" data-slug="slate" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="slate">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte4" data-slug="graphite" data-search="graphite graphite #32363c adminlte v4">
+            <div class="card card-outline card-graphite shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Graphite">Graphite</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-113</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-graphite x-small">Docs</span>
+                  <span class="font-monospace x-small text-body-secondary">#32363c</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-graphite</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-graphite btn-sm py-0 px-2 x-small add-board-btn" data-slug="graphite" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="graphite">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte4" data-slug="midnight" data-search="midnight midnight #1e1d2d adminlte v4">
+            <div class="card card-outline card-midnight shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Midnight">Midnight</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-114</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-midnight x-small">Feature</span>
+                  <span class="font-monospace x-small text-body-secondary">#1e1d2d</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-midnight</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-midnight btn-sm py-0 px-2 x-small add-board-btn" data-slug="midnight" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="midnight">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="kb-family-block mb-4" data-cat="lte3">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">AdminLTE 3 Compat</h3>
+          <span class="badge text-bg-secondary kb-fam-count">14</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte3" data-slug="lightblue" data-search="lightblue lightblue #3c8dbc adminlte 3 compat">
+            <div class="card card-outline card-lightblue shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Lightblue">Lightblue</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-115</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-lightblue x-small">Bugfix</span>
+                  <span class="font-monospace x-small text-body-secondary">#3c8dbc</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-lightblue</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-lightblue btn-sm py-0 px-2 x-small add-board-btn" data-slug="lightblue" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="lightblue">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte3" data-slug="lime" data-search="lime lime #01ff70 adminlte 3 compat">
+            <div class="card card-outline card-lime shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Lime">Lime</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-116</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-lime x-small">UX/UI</span>
+                  <span class="font-monospace x-small text-body-secondary">#01ff70</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-lime</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-lime btn-sm py-0 px-2 x-small add-board-btn" data-slug="lime" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="lime">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte3" data-slug="maroon" data-search="maroon maroon #d81b60 adminlte 3 compat">
+            <div class="card card-outline card-maroon shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Maroon">Maroon</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-117</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-maroon x-small">Backend</span>
+                  <span class="font-monospace x-small text-body-secondary">#d81b60</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-maroon</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-maroon btn-sm py-0 px-2 x-small add-board-btn" data-slug="maroon" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="maroon">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte3" data-slug="blue" data-search="blue blue #007bff adminlte 3 compat">
+            <div class="card card-outline card-blue shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Blue">Blue</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-118</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-blue x-small">DevOps</span>
+                  <span class="font-monospace x-small text-body-secondary">#007bff</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-blue</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-blue btn-sm py-0 px-2 x-small add-board-btn" data-slug="blue" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="blue">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte3" data-slug="purple" data-search="purple purple #6f42c1 adminlte 3 compat">
+            <div class="card card-outline card-purple shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Purple">Purple</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-119</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-purple x-small">Docs</span>
+                  <span class="font-monospace x-small text-body-secondary">#6f42c1</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-purple</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-purple btn-sm py-0 px-2 x-small add-board-btn" data-slug="purple" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="purple">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte3" data-slug="red" data-search="red red #dc3545 adminlte 3 compat">
+            <div class="card card-outline card-red shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Red">Red</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-120</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-red x-small">Feature</span>
+                  <span class="font-monospace x-small text-body-secondary">#dc3545</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-red</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-red btn-sm py-0 px-2 x-small add-board-btn" data-slug="red" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="red">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte3" data-slug="yellow" data-search="yellow yellow #ffc107 adminlte 3 compat">
+            <div class="card card-outline card-yellow shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Yellow">Yellow</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-121</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-yellow x-small">Bugfix</span>
+                  <span class="font-monospace x-small text-body-secondary">#ffc107</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-yellow</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-yellow btn-sm py-0 px-2 x-small add-board-btn" data-slug="yellow" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="yellow">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte3" data-slug="green" data-search="green green #28a745 adminlte 3 compat">
+            <div class="card card-outline card-green shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Green">Green</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-122</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-green x-small">UX/UI</span>
+                  <span class="font-monospace x-small text-body-secondary">#28a745</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-green</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-green btn-sm py-0 px-2 x-small add-board-btn" data-slug="green" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="green">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte3" data-slug="cyan" data-search="cyan cyan #17a2b8 adminlte 3 compat">
+            <div class="card card-outline card-cyan shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Cyan">Cyan</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-123</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-cyan x-small">Backend</span>
+                  <span class="font-monospace x-small text-body-secondary">#17a2b8</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-cyan</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-cyan btn-sm py-0 px-2 x-small add-board-btn" data-slug="cyan" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="cyan">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte3" data-slug="gray" data-search="gray gray #6c757d adminlte 3 compat">
+            <div class="card card-outline card-gray shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Gray">Gray</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-124</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-gray x-small">DevOps</span>
+                  <span class="font-monospace x-small text-body-secondary">#6c757d</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-gray</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-gray btn-sm py-0 px-2 x-small add-board-btn" data-slug="gray" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="gray">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte3" data-slug="gray-dark" data-search="gray dark gray-dark #343a40 adminlte 3 compat">
+            <div class="card card-outline card-gray-dark shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Gray Dark">Gray Dark</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-125</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-gray-dark x-small">Docs</span>
+                  <span class="font-monospace x-small text-body-secondary">#343a40</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-gray-dark</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-gray-dark btn-sm py-0 px-2 x-small add-board-btn" data-slug="gray-dark" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="gray-dark">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte3" data-slug="gray-light" data-search="gray light gray-light #f2f4f5 adminlte 3 compat">
+            <div class="card card-outline card-gray-light shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Gray Light">Gray Light</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-126</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-gray-light border x-small">Feature</span>
+                  <span class="font-monospace x-small text-body-secondary">#f2f4f5</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-gray-light</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-gray-light border btn-sm py-0 px-2 x-small add-board-btn" data-slug="gray-light" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="gray-light">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte3" data-slug="white" data-search="white white #ffffff adminlte 3 compat">
+            <div class="card card-outline card-white shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="White">White</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-127</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-white border x-small">Bugfix</span>
+                  <span class="font-monospace x-small text-body-secondary">#ffffff</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-white</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-white border btn-sm py-0 px-2 x-small add-board-btn" data-slug="white" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="white">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="lte3" data-slug="black" data-search="black black #000000 adminlte 3 compat">
+            <div class="card card-outline card-black shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Black">Black</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-128</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge bg-black text-white x-small">UX/UI</span>
+                  <span class="font-monospace x-small text-body-secondary">#000000</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-black</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-black btn-sm py-0 px-2 x-small add-board-btn" data-slug="black" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="black">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="kb-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Vermelhos</h3>
+          <span class="badge text-bg-secondary kb-fam-count">6</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="coral-vibrante" data-search="coral vibrante coral-vibrante #ff7851 plus — vermelhos">
+            <div class="card card-outline card-coral-vibrante shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Coral Vibrante">Coral Vibrante</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-129</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-coral-vibrante x-small">Backend</span>
+                  <span class="font-monospace x-small text-body-secondary">#ff7851</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-coral-vibrante</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-coral-vibrante btn-sm py-0 px-2 x-small add-board-btn" data-slug="coral-vibrante" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="coral-vibrante">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="coral-rosado" data-search="coral rosado coral-rosado #eb6864 plus — vermelhos">
+            <div class="card card-outline card-coral-rosado shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Coral Rosado">Coral Rosado</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-130</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-coral-rosado x-small">DevOps</span>
+                  <span class="font-monospace x-small text-body-secondary">#eb6864</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-coral-rosado</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-coral-rosado btn-sm py-0 px-2 x-small add-board-btn" data-slug="coral-rosado" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="coral-rosado">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="vermelho-tomate" data-search="vermelho tomate vermelho-tomate #ff4136 plus — vermelhos">
+            <div class="card card-outline card-vermelho-tomate shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Vermelho Tomate">Vermelho Tomate</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-131</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-vermelho-tomate x-small">Docs</span>
+                  <span class="font-monospace x-small text-body-secondary">#ff4136</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-vermelho-tomate</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-vermelho-tomate btn-sm py-0 px-2 x-small add-board-btn" data-slug="vermelho-tomate" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="vermelho-tomate">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="carmesim-classico" data-search="carmesim clássico carmesim-classico #dc3545 plus — vermelhos">
+            <div class="card card-outline card-carmesim-classico shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Carmesim Clássico">Carmesim Clássico</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-132</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-carmesim-classico x-small">Feature</span>
+                  <span class="font-monospace x-small text-body-secondary">#dc3545</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-carmesim-classico</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-carmesim-classico btn-sm py-0 px-2 x-small add-board-btn" data-slug="carmesim-classico" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="carmesim-classico">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="vermelho-cinabrio" data-search="vermelho cinábrio vermelho-cinabrio #df382c plus — vermelhos">
+            <div class="card card-outline card-vermelho-cinabrio shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Vermelho Cinábrio">Vermelho Cinábrio</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-133</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-vermelho-cinabrio x-small">Bugfix</span>
+                  <span class="font-monospace x-small text-body-secondary">#df382c</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-vermelho-cinabrio</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-vermelho-cinabrio btn-sm py-0 px-2 x-small add-board-btn" data-slug="vermelho-cinabrio" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="vermelho-cinabrio">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="vermelho-sangue" data-search="vermelho sangue vermelho-sangue #cc0000 plus — vermelhos">
+            <div class="card card-outline card-vermelho-sangue shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Vermelho Sangue">Vermelho Sangue</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-134</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-vermelho-sangue x-small">UX/UI</span>
+                  <span class="font-monospace x-small text-body-secondary">#cc0000</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-vermelho-sangue</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-vermelho-sangue btn-sm py-0 px-2 x-small add-board-btn" data-slug="vermelho-sangue" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="vermelho-sangue">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="kb-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Laranjas</h3>
+          <span class="badge text-bg-secondary kb-fam-count">6</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="damasco-dourado" data-search="damasco dourado damasco-dourado #f0ad4e plus — laranjas">
+            <div class="card card-outline card-damasco-dourado shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Damasco Dourado">Damasco Dourado</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-135</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-damasco-dourado x-small">Backend</span>
+                  <span class="font-monospace x-small text-body-secondary">#f0ad4e</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-damasco-dourado</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-damasco-dourado btn-sm py-0 px-2 x-small add-board-btn" data-slug="damasco-dourado" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="damasco-dourado">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="laranja-vibrante" data-search="laranja vibrante laranja-vibrante #fd7e14 plus — laranjas">
+            <div class="card card-outline card-laranja-vibrante shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Laranja Vibrante">Laranja Vibrante</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-136</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-laranja-vibrante x-small">DevOps</span>
+                  <span class="font-monospace x-small text-body-secondary">#fd7e14</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-laranja-vibrante</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-laranja-vibrante btn-sm py-0 px-2 x-small add-board-btn" data-slug="laranja-vibrante" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="laranja-vibrante">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="laranja-chama" data-search="laranja chama laranja-chama #e95420 plus — laranjas">
+            <div class="card card-outline card-laranja-chama shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Laranja Chama">Laranja Chama</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-137</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-laranja-chama x-small">Docs</span>
+                  <span class="font-monospace x-small text-body-secondary">#e95420</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-laranja-chama</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-laranja-chama btn-sm py-0 px-2 x-small add-board-btn" data-slug="laranja-chama" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="laranja-chama">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="laranja-ambar" data-search="laranja âmbar laranja-ambar #ff9800 plus — laranjas">
+            <div class="card card-outline card-laranja-ambar shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Laranja Âmbar">Laranja Âmbar</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-138</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-laranja-ambar x-small">Feature</span>
+                  <span class="font-monospace x-small text-body-secondary">#ff9800</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-laranja-ambar</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-laranja-ambar btn-sm py-0 px-2 x-small add-board-btn" data-slug="laranja-ambar" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="laranja-ambar">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="laranja-terracota" data-search="laranja terracota laranja-terracota #df6919 plus — laranjas">
+            <div class="card card-outline card-laranja-terracota shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Laranja Terracota">Laranja Terracota</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-139</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-laranja-terracota x-small">Bugfix</span>
+                  <span class="font-monospace x-small text-body-secondary">#df6919</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-laranja-terracota</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-laranja-terracota btn-sm py-0 px-2 x-small add-board-btn" data-slug="laranja-terracota" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="laranja-terracota">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="laranja-ocre" data-search="laranja ocre laranja-ocre #d9831f plus — laranjas">
+            <div class="card card-outline card-laranja-ocre shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Laranja Ocre">Laranja Ocre</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-140</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-laranja-ocre x-small">UX/UI</span>
+                  <span class="font-monospace x-small text-body-secondary">#d9831f</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-laranja-ocre</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-laranja-ocre btn-sm py-0 px-2 x-small add-board-btn" data-slug="laranja-ocre" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="laranja-ocre">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="kb-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Amarelos</h3>
+          <span class="badge text-bg-secondary kb-fam-count">3</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="amarelo-limao" data-search="amarelo limão amarelo-limao #f5e625 plus — amarelos">
+            <div class="card card-outline card-amarelo-limao shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Amarelo Limão">Amarelo Limão</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-141</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-amarelo-limao x-small">Backend</span>
+                  <span class="font-monospace x-small text-body-secondary">#f5e625</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-amarelo-limao</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-amarelo-limao btn-sm py-0 px-2 x-small add-board-btn" data-slug="amarelo-limao" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="amarelo-limao">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="amarelo-ambar" data-search="amarelo âmbar amarelo-ambar #ffc107 plus — amarelos">
+            <div class="card card-outline card-amarelo-ambar shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Amarelo Âmbar">Amarelo Âmbar</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-142</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-amarelo-ambar x-small">DevOps</span>
+                  <span class="font-monospace x-small text-body-secondary">#ffc107</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-amarelo-ambar</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-amarelo-ambar btn-sm py-0 px-2 x-small add-board-btn" data-slug="amarelo-ambar" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="amarelo-ambar">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="amarelo-mostarda" data-search="amarelo mostarda amarelo-mostarda #b58900 plus — amarelos">
+            <div class="card card-outline card-amarelo-mostarda shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Amarelo Mostarda">Amarelo Mostarda</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-143</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-amarelo-mostarda x-small">Docs</span>
+                  <span class="font-monospace x-small text-body-secondary">#b58900</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-amarelo-mostarda</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-amarelo-mostarda btn-sm py-0 px-2 x-small add-board-btn" data-slug="amarelo-mostarda" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="amarelo-mostarda">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="kb-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Verdes</h3>
+          <span class="badge text-bg-secondary kb-fam-count">7</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="verde-menta-neon" data-search="verde menta neon verde-menta-neon #3cf281 plus — verdes">
+            <div class="card card-outline card-verde-menta-neon shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Verde Menta Neon">Verde Menta Neon</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-144</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-verde-menta-neon x-small">Feature</span>
+                  <span class="font-monospace x-small text-body-secondary">#3cf281</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-verde-menta-neon</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-verde-menta-neon btn-sm py-0 px-2 x-small add-board-btn" data-slug="verde-menta-neon" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="verde-menta-neon">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="verde-pistache" data-search="verde pistache verde-pistache #93c54b plus — verdes">
+            <div class="card card-outline card-verde-pistache shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Verde Pistache">Verde Pistache</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-145</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-verde-pistache x-small">Bugfix</span>
+                  <span class="font-monospace x-small text-body-secondary">#93c54b</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-verde-pistache</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-verde-pistache btn-sm py-0 px-2 x-small add-board-btn" data-slug="verde-pistache" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="verde-pistache">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="verde-primavera" data-search="verde primavera verde-primavera #4bbf73 plus — verdes">
+            <div class="card card-outline card-verde-primavera shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Verde Primavera">Verde Primavera</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-146</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-verde-primavera x-small">UX/UI</span>
+                  <span class="font-monospace x-small text-body-secondary">#4bbf73</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-verde-primavera</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-verde-primavera btn-sm py-0 px-2 x-small add-board-btn" data-slug="verde-primavera" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="verde-primavera">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="verde-maca" data-search="verde maçã verde-maca #73a839 plus — verdes">
+            <div class="card card-outline card-verde-maca shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Verde Maçã">Verde Maçã</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-147</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-verde-maca x-small">Backend</span>
+                  <span class="font-monospace x-small text-body-secondary">#73a839</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-verde-maca</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-verde-maca btn-sm py-0 px-2 x-small add-board-btn" data-slug="verde-maca" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="verde-maca">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="verde-floresta-claro" data-search="verde floresta claro verde-floresta-claro #28a745 plus — verdes">
+            <div class="card card-outline card-verde-floresta-claro shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Verde Floresta Claro">Verde Floresta Claro</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-148</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-verde-floresta-claro x-small">DevOps</span>
+                  <span class="font-monospace x-small text-body-secondary">#28a745</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-verde-floresta-claro</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-verde-floresta-claro btn-sm py-0 px-2 x-small add-board-btn" data-slug="verde-floresta-claro" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="verde-floresta-claro">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="verde-lima-vivo" data-search="verde lima vivo verde-lima-vivo #3fb618 plus — verdes">
+            <div class="card card-outline card-verde-lima-vivo shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Verde Lima Vivo">Verde Lima Vivo</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-149</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-verde-lima-vivo x-small">Docs</span>
+                  <span class="font-monospace x-small text-body-secondary">#3fb618</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-verde-lima-vivo</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-verde-lima-vivo btn-sm py-0 px-2 x-small add-board-btn" data-slug="verde-lima-vivo" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="verde-lima-vivo">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="verde-musgo" data-search="verde musgo verde-musgo #469408 plus — verdes">
+            <div class="card card-outline card-verde-musgo shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Verde Musgo">Verde Musgo</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-150</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-verde-musgo x-small">Feature</span>
+                  <span class="font-monospace x-small text-body-secondary">#469408</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-verde-musgo</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-verde-musgo btn-sm py-0 px-2 x-small add-board-btn" data-slug="verde-musgo" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="verde-musgo">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="kb-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Verde-água / Teal</h3>
+          <span class="badge text-bg-secondary kb-fam-count">3</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="turquesa-neon" data-search="turquesa neon turquesa-neon #32fbe2 plus — verde-água / teal">
+            <div class="card card-outline card-turquesa-neon shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Turquesa Neon">Turquesa Neon</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-151</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-turquesa-neon x-small">Bugfix</span>
+                  <span class="font-monospace x-small text-body-secondary">#32fbe2</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-turquesa-neon</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-turquesa-neon btn-sm py-0 px-2 x-small add-board-btn" data-slug="turquesa-neon" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="turquesa-neon">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="verde-agua-classico" data-search="verde-água clássico verde-agua-classico #20c997 plus — verde-água / teal">
+            <div class="card card-outline card-verde-agua-classico shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Verde-água Clássico">Verde-água Clássico</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-152</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-verde-agua-classico x-small">UX/UI</span>
+                  <span class="font-monospace x-small text-body-secondary">#20c997</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-verde-agua-classico</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-verde-agua-classico btn-sm py-0 px-2 x-small add-board-btn" data-slug="verde-agua-classico" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="verde-agua-classico">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="verde-mar" data-search="verde-mar verde-mar #2aa198 plus — verde-água / teal">
+            <div class="card card-outline card-verde-mar shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Verde-mar">Verde-mar</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-153</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-verde-mar x-small">Backend</span>
+                  <span class="font-monospace x-small text-body-secondary">#2aa198</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-verde-mar</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-verde-mar btn-sm py-0 px-2 x-small add-board-btn" data-slug="verde-mar" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="verde-mar">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="kb-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Cianos</h3>
+          <span class="badge text-bg-secondary kb-fam-count">4</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="azul-ceu-claro" data-search="azul céu claro azul-ceu-claro #75caeb plus — cianos">
+            <div class="card card-outline card-azul-ceu-claro shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Azul Céu Claro">Azul Céu Claro</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-154</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-azul-ceu-claro x-small">DevOps</span>
+                  <span class="font-monospace x-small text-body-secondary">#75caeb</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-azul-ceu-claro</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-azul-ceu-claro btn-sm py-0 px-2 x-small add-board-btn" data-slug="azul-ceu-claro" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="azul-ceu-claro">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="azul-celeste" data-search="azul celeste azul-celeste #29abe0 plus — cianos">
+            <div class="card card-outline card-azul-celeste shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Azul Celeste">Azul Celeste</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-155</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-azul-celeste x-small">Docs</span>
+                  <span class="font-monospace x-small text-body-secondary">#29abe0</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-azul-celeste</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-azul-celeste btn-sm py-0 px-2 x-small add-board-btn" data-slug="azul-celeste" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="azul-celeste">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="ciano-petroleo-claro" data-search="ciano petróleo claro ciano-petroleo-claro #17a2b8 plus — cianos">
+            <div class="card card-outline card-ciano-petroleo-claro shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Ciano Petróleo Claro">Ciano Petróleo Claro</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-156</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-ciano-petroleo-claro x-small">Feature</span>
+                  <span class="font-monospace x-small text-body-secondary">#17a2b8</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-ciano-petroleo-claro</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-ciano-petroleo-claro btn-sm py-0 px-2 x-small add-board-btn" data-slug="ciano-petroleo-claro" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="ciano-petroleo-claro">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="azul-ceruleo-escuro" data-search="azul cerúleo escuro azul-ceruleo-escuro #008cba plus — cianos">
+            <div class="card card-outline card-azul-ceruleo-escuro shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Azul Cerúleo Escuro">Azul Cerúleo Escuro</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-157</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-azul-ceruleo-escuro x-small">Bugfix</span>
+                  <span class="font-monospace x-small text-body-secondary">#008cba</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-azul-ceruleo-escuro</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-azul-ceruleo-escuro btn-sm py-0 px-2 x-small add-board-btn" data-slug="azul-ceruleo-escuro" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="azul-ceruleo-escuro">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="kb-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Azuis</h3>
+          <span class="badge text-bg-secondary kb-fam-count">8</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="azul-pervinca" data-search="azul pervinca azul-pervinca #686dc3 plus — azuis">
+            <div class="card card-outline card-azul-pervinca shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Azul Pervinca">Azul Pervinca</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-158</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-azul-pervinca x-small">UX/UI</span>
+                  <span class="font-monospace x-small text-body-secondary">#686dc3</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-azul-pervinca</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-azul-pervinca btn-sm py-0 px-2 x-small add-board-btn" data-slug="azul-pervinca" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="azul-pervinca">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="azul-royal-vivo" data-search="azul royal vivo azul-royal-vivo #3459e6 plus — azuis">
+            <div class="card card-outline card-azul-royal-vivo shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Azul Royal Vivo">Azul Royal Vivo</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-159</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-azul-royal-vivo x-small">Backend</span>
+                  <span class="font-monospace x-small text-body-secondary">#3459e6</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-azul-royal-vivo</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-azul-royal-vivo btn-sm py-0 px-2 x-small add-board-btn" data-slug="azul-royal-vivo" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="azul-royal-vivo">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="azul-material" data-search="azul material azul-material #2196f3 plus — azuis">
+            <div class="card card-outline card-azul-material shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Azul Material">Azul Material</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-160</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-azul-material x-small">DevOps</span>
+                  <span class="font-monospace x-small text-body-secondary">#2196f3</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-azul-material</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-azul-material btn-sm py-0 px-2 x-small add-board-btn" data-slug="azul-material" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="azul-material">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="azul-eletrico" data-search="azul elétrico azul-eletrico #007bff plus — azuis">
+            <div class="card card-outline card-azul-eletrico shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Azul Elétrico">Azul Elétrico</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-161</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-azul-eletrico x-small">Docs</span>
+                  <span class="font-monospace x-small text-body-secondary">#007bff</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-azul-eletrico</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-azul-eletrico btn-sm py-0 px-2 x-small add-board-btn" data-slug="azul-eletrico" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="azul-eletrico">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="azul-jeans" data-search="azul jeans azul-jeans #446e9b plus — azuis">
+            <div class="card card-outline card-azul-jeans shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Azul Jeans">Azul Jeans</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-162</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-azul-jeans x-small">Feature</span>
+                  <span class="font-monospace x-small text-body-secondary">#446e9b</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-azul-jeans</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-azul-jeans btn-sm py-0 px-2 x-small add-board-btn" data-slug="azul-jeans" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="azul-jeans">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="azul-cadete" data-search="azul cadete azul-cadete #375a7f plus — azuis">
+            <div class="card card-outline card-azul-cadete shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Azul Cadete">Azul Cadete</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-163</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-azul-cadete x-small">Bugfix</span>
+                  <span class="font-monospace x-small text-body-secondary">#375a7f</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-azul-cadete</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-azul-cadete btn-sm py-0 px-2 x-small add-board-btn" data-slug="azul-cadete" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="azul-cadete">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="azul-meia-noite" data-search="azul meia-noite azul-meia-noite #2c3e50 plus — azuis">
+            <div class="card card-outline card-azul-meia-noite shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Azul Meia-noite">Azul Meia-noite</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-164</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-azul-meia-noite x-small">UX/UI</span>
+                  <span class="font-monospace x-small text-body-secondary">#2c3e50</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-azul-meia-noite</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-azul-meia-noite btn-sm py-0 px-2 x-small add-board-btn" data-slug="azul-meia-noite" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="azul-meia-noite">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="azul-marinho-profundo" data-search="azul marinho profundo azul-marinho-profundo #033c73 plus — azuis">
+            <div class="card card-outline card-azul-marinho-profundo shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Azul Marinho Profundo">Azul Marinho Profundo</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-165</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-azul-marinho-profundo x-small">Backend</span>
+                  <span class="font-monospace x-small text-body-secondary">#033c73</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-azul-marinho-profundo</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-azul-marinho-profundo btn-sm py-0 px-2 x-small add-board-btn" data-slug="azul-marinho-profundo" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="azul-marinho-profundo">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="kb-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Índigos e Roxos</h3>
+          <span class="badge text-bg-secondary kb-fam-count">6</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="roxo-ametista" data-search="roxo ametista roxo-ametista #9954bb plus — índigos e roxos">
+            <div class="card card-outline card-roxo-ametista shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Roxo Ametista">Roxo Ametista</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-166</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-roxo-ametista x-small">DevOps</span>
+                  <span class="font-monospace x-small text-body-secondary">#9954bb</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-roxo-ametista</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-roxo-ametista btn-sm py-0 px-2 x-small add-board-btn" data-slug="roxo-ametista" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="roxo-ametista">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="indigo-classico" data-search="índigo clássico indigo-classico #6f42c1 plus — índigos e roxos">
+            <div class="card card-outline card-indigo-classico shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Índigo Clássico">Índigo Clássico</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-167</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-indigo-classico x-small">Docs</span>
+                  <span class="font-monospace x-small text-body-secondary">#6f42c1</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-indigo-classico</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-indigo-classico btn-sm py-0 px-2 x-small add-board-btn" data-slug="indigo-classico" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="indigo-classico">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="violeta-eletrico" data-search="violeta elétrico violeta-eletrico #6610f2 plus — índigos e roxos">
+            <div class="card card-outline card-violeta-eletrico shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Violeta Elétrico">Violeta Elétrico</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-168</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-violeta-eletrico x-small">Feature</span>
+                  <span class="font-monospace x-small text-body-secondary">#6610f2</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-violeta-eletrico</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-violeta-eletrico btn-sm py-0 px-2 x-small add-board-btn" data-slug="violeta-eletrico" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="violeta-eletrico">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="roxo-purpura" data-search="roxo púrpura roxo-purpura #9c27b0 plus — índigos e roxos">
+            <div class="card card-outline card-roxo-purpura shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Roxo Púrpura">Roxo Púrpura</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-169</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-roxo-purpura x-small">Bugfix</span>
+                  <span class="font-monospace x-small text-body-secondary">#9c27b0</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-roxo-purpura</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-roxo-purpura btn-sm py-0 px-2 x-small add-board-btn" data-slug="roxo-purpura" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="roxo-purpura">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="roxo-real" data-search="roxo real roxo-real #593196 plus — índigos e roxos">
+            <div class="card card-outline card-roxo-real shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Roxo Real">Roxo Real</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-170</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-roxo-real x-small">UX/UI</span>
+                  <span class="font-monospace x-small text-body-secondary">#593196</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-roxo-real</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-roxo-real btn-sm py-0 px-2 x-small add-board-btn" data-slug="roxo-real" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="roxo-real">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="roxo-berinjela" data-search="roxo berinjela roxo-berinjela #613d7c plus — índigos e roxos">
+            <div class="card card-outline card-roxo-berinjela shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Roxo Berinjela">Roxo Berinjela</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-171</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-roxo-berinjela x-small">Backend</span>
+                  <span class="font-monospace x-small text-body-secondary">#613d7c</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-roxo-berinjela</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-roxo-berinjela btn-sm py-0 px-2 x-small add-board-btn" data-slug="roxo-berinjela" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="roxo-berinjela">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="kb-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Rosas e Magentas</h3>
+          <span class="badge text-bg-secondary kb-fam-count">4</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="rosa-morango" data-search="rosa morango rosa-morango #fc346f plus — rosas e magentas">
+            <div class="card card-outline card-rosa-morango shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Rosa Morango">Rosa Morango</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-172</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-rosa-morango x-small">DevOps</span>
+                  <span class="font-monospace x-small text-body-secondary">#fc346f</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-rosa-morango</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-rosa-morango btn-sm py-0 px-2 x-small add-board-btn" data-slug="rosa-morango" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="rosa-morango">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="rosa-choque" data-search="rosa choque rosa-choque #e83e8c plus — rosas e magentas">
+            <div class="card card-outline card-rosa-choque shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Rosa Choque">Rosa Choque</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-173</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-rosa-choque x-small">Docs</span>
+                  <span class="font-monospace x-small text-body-secondary">#e83e8c</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-rosa-choque</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-rosa-choque btn-sm py-0 px-2 x-small add-board-btn" data-slug="rosa-choque" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="rosa-choque">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="magenta-neon" data-search="magenta neon magenta-neon #ea39b8 plus — rosas e magentas">
+            <div class="card card-outline card-magenta-neon shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Magenta Neon">Magenta Neon</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-174</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-magenta-neon x-small">Feature</span>
+                  <span class="font-monospace x-small text-body-secondary">#ea39b8</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-magenta-neon</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-magenta-neon btn-sm py-0 px-2 x-small add-board-btn" data-slug="magenta-neon" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="magenta-neon">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="vinho-borgonha" data-search="vinho borgonha vinho-borgonha #772953 plus — rosas e magentas">
+            <div class="card card-outline card-vinho-borgonha shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Vinho Borgonha">Vinho Borgonha</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-175</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-vinho-borgonha x-small">Bugfix</span>
+                  <span class="font-monospace x-small text-body-secondary">#772953</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-vinho-borgonha</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-vinho-borgonha btn-sm py-0 px-2 x-small add-board-btn" data-slug="vinho-borgonha" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="vinho-borgonha">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="kb-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Neutros / Escala de Cinza</h3>
+          <span class="badge text-bg-secondary kb-fam-count">8</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="branco" data-search="branco branco #ffffff plus — neutros / escala de cinza">
+            <div class="card card-outline card-branco shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Branco">Branco</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-176</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-branco border x-small">UX/UI</span>
+                  <span class="font-monospace x-small text-body-secondary">#ffffff</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-branco</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-branco border btn-sm py-0 px-2 x-small add-board-btn" data-slug="branco" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="branco">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="cinza-nevoa" data-search="cinza névoa cinza-nevoa #dee2e6 plus — neutros / escala de cinza">
+            <div class="card card-outline card-cinza-nevoa shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Cinza Névoa">Cinza Névoa</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-177</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-cinza-nevoa x-small">Backend</span>
+                  <span class="font-monospace x-small text-body-secondary">#dee2e6</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-cinza-nevoa</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-cinza-nevoa btn-sm py-0 px-2 x-small add-board-btn" data-slug="cinza-nevoa" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="cinza-nevoa">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="cinza-prata" data-search="cinza prata cinza-prata #b4bcc2 plus — neutros / escala de cinza">
+            <div class="card card-outline card-cinza-prata shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Cinza Prata">Cinza Prata</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-178</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-cinza-prata x-small">DevOps</span>
+                  <span class="font-monospace x-small text-body-secondary">#b4bcc2</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-cinza-prata</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-cinza-prata btn-sm py-0 px-2 x-small add-board-btn" data-slug="cinza-prata" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="cinza-prata">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="cinza-concreto" data-search="cinza concreto cinza-concreto #95a5a6 plus — neutros / escala de cinza">
+            <div class="card card-outline card-cinza-concreto shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Cinza Concreto">Cinza Concreto</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-179</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-cinza-concreto x-small">Docs</span>
+                  <span class="font-monospace x-small text-body-secondary">#95a5a6</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-cinza-concreto</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-cinza-concreto btn-sm py-0 px-2 x-small add-board-btn" data-slug="cinza-concreto" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="cinza-concreto">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="cinza-chumbo-claro" data-search="cinza chumbo claro cinza-chumbo-claro #7b8a8b plus — neutros / escala de cinza">
+            <div class="card card-outline card-cinza-chumbo-claro shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Cinza Chumbo Claro">Cinza Chumbo Claro</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-180</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-cinza-chumbo-claro x-small">Feature</span>
+                  <span class="font-monospace x-small text-body-secondary">#7b8a8b</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-cinza-chumbo-claro</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-cinza-chumbo-claro btn-sm py-0 px-2 x-small add-board-btn" data-slug="cinza-chumbo-claro" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="cinza-chumbo-claro">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="cinza-grafite" data-search="cinza grafite cinza-grafite #343a40 plus — neutros / escala de cinza">
+            <div class="card card-outline card-cinza-grafite shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Cinza Grafite">Cinza Grafite</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-181</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-cinza-grafite x-small">Bugfix</span>
+                  <span class="font-monospace x-small text-body-secondary">#343a40</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-cinza-grafite</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-cinza-grafite btn-sm py-0 px-2 x-small add-board-btn" data-slug="cinza-grafite" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="cinza-grafite">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="cinza-onix" data-search="cinza ônix cinza-onix #212529 plus — neutros / escala de cinza">
+            <div class="card card-outline card-cinza-onix shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Cinza Ônix">Cinza Ônix</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-182</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-cinza-onix x-small">UX/UI</span>
+                  <span class="font-monospace x-small text-body-secondary">#212529</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-cinza-onix</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-cinza-onix btn-sm py-0 px-2 x-small add-board-btn" data-slug="cinza-onix" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="cinza-onix">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 kb-gallery-item" data-cat="plus" data-slug="preto" data-search="preto preto #000000 plus — neutros / escala de cinza">
+            <div class="card card-outline card-preto shadow-sm h-100 kb-gal-card">
+              <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title small fw-bold mb-0 text-truncate" title="Preto">Preto</h5>
+                <span class="font-monospace x-small opacity-75 ms-1">#KB-183</span>
+              </div>
+              <div class="card-body py-2 px-3 d-flex flex-column justify-content-between gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-1">
+                  <span class="badge text-bg-preto x-small">Backend</span>
+                  <span class="font-monospace x-small text-body-secondary">#000000</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-1 border-top">
+                  <code class="x-small text-body-secondary text-truncate kb-gal-cls">.card-outline .card-preto</code>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-preto btn-sm py-0 px-2 x-small add-board-btn" data-slug="preto" title="Adicionar tarefa no quadro">+Quadro</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-kb-btn" data-slug="preto">HTML</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal: Create / Edit Task -->
+  <div class="modal fade" id="taskModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div id="taskModalHdr" class="modal-header text-bg-teal">
+          <h5 class="modal-title h6 fw-bold" id="taskModalTitle">Nova Tarefa Kanban</h5>
+          <button type="button" id="taskModalClose" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body d-flex flex-column gap-3">
+          <div class="row g-2">
+            <div class="col-12 col-md-7">
+              <label for="fTitle" class="form-label small fw-bold mb-1">Título</label>
+              <input type="text" id="fTitle" class="form-control form-control-sm" placeholder="Ex.: Revisar tokens de cor">
+            </div>
+            <div class="col-12 col-md-5">
+              <label for="fCol" class="form-label small fw-bold mb-1">Coluna</label>
+              <select id="fCol" class="form-select form-select-sm">
+                <option value="backlog">Backlog</option>
+                <option value="todo" selected>A Fazer (To Do)</option>
+                <option value="inprogress">Em Progresso</option>
+                <option value="review">Revisão</option>
+                <option value="done">Concluído</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="fDesc" class="form-label small fw-bold mb-1">Descrição</label>
+            <textarea id="fDesc" class="form-control form-control-sm" rows="2" placeholder="Detalhes da tarefa..."></textarea>
+          </div>
+          <div class="row g-2">
+            <div class="col-12 col-md-6">
+              <label for="fColor" class="form-label small fw-bold mb-1">Cor do Card (83 cores)</label>
+              <select id="fColor" class="form-select form-select-sm"><optgroup label="AdminLTE v4 (14)">
+              <option value="orange">Orange (#c84e10)</option>
+              <option value="amber">Amber (#a56710)</option>
+              <option value="olive">Olive (#5f7f0f)</option>
+              <option value="teal" selected>Teal (#12827d)</option>
+              <option value="sky">Sky (#127caf)</option>
+              <option value="indigo">Indigo (#6f60ea)</option>
+              <option value="violet">Violet (#9553db)</option>
+              <option value="fuchsia">Fuchsia (#b347be)</option>
+              <option value="pink">Pink (#cd388d)</option>
+              <option value="navy">Navy (#1d2d4c)</option>
+              <option value="steel">Steel (#3a4860)</option>
+              <option value="slate">Slate (#566577)</option>
+              <option value="graphite">Graphite (#32363c)</option>
+              <option value="midnight">Midnight (#1e1d2d)</option>
+              </optgroup>
+              <optgroup label="AdminLTE 3 Compat (14)">
+              <option value="lightblue">Lightblue (#3c8dbc)</option>
+              <option value="lime">Lime (#01ff70)</option>
+              <option value="maroon">Maroon (#d81b60)</option>
+              <option value="blue">Blue (#007bff)</option>
+              <option value="purple">Purple (#6f42c1)</option>
+              <option value="red">Red (#dc3545)</option>
+              <option value="yellow">Yellow (#ffc107)</option>
+              <option value="green">Green (#28a745)</option>
+              <option value="cyan">Cyan (#17a2b8)</option>
+              <option value="gray">Gray (#6c757d)</option>
+              <option value="gray-dark">Gray Dark (#343a40)</option>
+              <option value="gray-light">Gray Light (#f2f4f5)</option>
+              <option value="white">White (#ffffff)</option>
+              <option value="black">Black (#000000)</option>
+              </optgroup>
+              <optgroup label="Plus — Vermelhos (6)">
+              <option value="coral-vibrante">Coral Vibrante (#ff7851)</option>
+              <option value="coral-rosado">Coral Rosado (#eb6864)</option>
+              <option value="vermelho-tomate">Vermelho Tomate (#ff4136)</option>
+              <option value="carmesim-classico">Carmesim Clássico (#dc3545)</option>
+              <option value="vermelho-cinabrio">Vermelho Cinábrio (#df382c)</option>
+              <option value="vermelho-sangue">Vermelho Sangue (#cc0000)</option>
+              </optgroup>
+              <optgroup label="Plus — Laranjas (6)">
+              <option value="damasco-dourado">Damasco Dourado (#f0ad4e)</option>
+              <option value="laranja-vibrante">Laranja Vibrante (#fd7e14)</option>
+              <option value="laranja-chama">Laranja Chama (#e95420)</option>
+              <option value="laranja-ambar">Laranja Âmbar (#ff9800)</option>
+              <option value="laranja-terracota">Laranja Terracota (#df6919)</option>
+              <option value="laranja-ocre">Laranja Ocre (#d9831f)</option>
+              </optgroup>
+              <optgroup label="Plus — Amarelos (3)">
+              <option value="amarelo-limao">Amarelo Limão (#f5e625)</option>
+              <option value="amarelo-ambar">Amarelo Âmbar (#ffc107)</option>
+              <option value="amarelo-mostarda">Amarelo Mostarda (#b58900)</option>
+              </optgroup>
+              <optgroup label="Plus — Verdes (7)">
+              <option value="verde-menta-neon">Verde Menta Neon (#3cf281)</option>
+              <option value="verde-pistache">Verde Pistache (#93c54b)</option>
+              <option value="verde-primavera">Verde Primavera (#4bbf73)</option>
+              <option value="verde-maca">Verde Maçã (#73a839)</option>
+              <option value="verde-floresta-claro">Verde Floresta Claro (#28a745)</option>
+              <option value="verde-lima-vivo">Verde Lima Vivo (#3fb618)</option>
+              <option value="verde-musgo">Verde Musgo (#469408)</option>
+              </optgroup>
+              <optgroup label="Plus — Verde-água / Teal (3)">
+              <option value="turquesa-neon">Turquesa Neon (#32fbe2)</option>
+              <option value="verde-agua-classico">Verde-água Clássico (#20c997)</option>
+              <option value="verde-mar">Verde-mar (#2aa198)</option>
+              </optgroup>
+              <optgroup label="Plus — Cianos (4)">
+              <option value="azul-ceu-claro">Azul Céu Claro (#75caeb)</option>
+              <option value="azul-celeste">Azul Celeste (#29abe0)</option>
+              <option value="ciano-petroleo-claro">Ciano Petróleo Claro (#17a2b8)</option>
+              <option value="azul-ceruleo-escuro">Azul Cerúleo Escuro (#008cba)</option>
+              </optgroup>
+              <optgroup label="Plus — Azuis (8)">
+              <option value="azul-pervinca">Azul Pervinca (#686dc3)</option>
+              <option value="azul-royal-vivo">Azul Royal Vivo (#3459e6)</option>
+              <option value="azul-material">Azul Material (#2196f3)</option>
+              <option value="azul-eletrico">Azul Elétrico (#007bff)</option>
+              <option value="azul-jeans">Azul Jeans (#446e9b)</option>
+              <option value="azul-cadete">Azul Cadete (#375a7f)</option>
+              <option value="azul-meia-noite">Azul Meia-noite (#2c3e50)</option>
+              <option value="azul-marinho-profundo">Azul Marinho Profundo (#033c73)</option>
+              </optgroup>
+              <optgroup label="Plus — Índigos e Roxos (6)">
+              <option value="roxo-ametista">Roxo Ametista (#9954bb)</option>
+              <option value="indigo-classico">Índigo Clássico (#6f42c1)</option>
+              <option value="violeta-eletrico">Violeta Elétrico (#6610f2)</option>
+              <option value="roxo-purpura">Roxo Púrpura (#9c27b0)</option>
+              <option value="roxo-real">Roxo Real (#593196)</option>
+              <option value="roxo-berinjela">Roxo Berinjela (#613d7c)</option>
+              </optgroup>
+              <optgroup label="Plus — Rosas e Magentas (4)">
+              <option value="rosa-morango">Rosa Morango (#fc346f)</option>
+              <option value="rosa-choque">Rosa Choque (#e83e8c)</option>
+              <option value="magenta-neon">Magenta Neon (#ea39b8)</option>
+              <option value="vinho-borgonha">Vinho Borgonha (#772953)</option>
+              </optgroup>
+              <optgroup label="Plus — Neutros / Escala de Cinza (8)">
+              <option value="branco">Branco (#ffffff)</option>
+              <option value="cinza-nevoa">Cinza Névoa (#dee2e6)</option>
+              <option value="cinza-prata">Cinza Prata (#b4bcc2)</option>
+              <option value="cinza-concreto">Cinza Concreto (#95a5a6)</option>
+              <option value="cinza-chumbo-claro">Cinza Chumbo Claro (#7b8a8b)</option>
+              <option value="cinza-grafite">Cinza Grafite (#343a40)</option>
+              <option value="cinza-onix">Cinza Ônix (#212529)</option>
+              <option value="preto">Preto (#000000)</option>
+              </optgroup></select>
+            </div>
+            <div class="col-6 col-md-3">
+              <label for="fTag" class="form-label small fw-bold mb-1">Tag</label>
+              <input type="text" id="fTag" class="form-control form-control-sm" value="Feature">
+            </div>
+            <div class="col-6 col-md-3">
+              <label for="fAssignee" class="form-label small fw-bold mb-1">Iniciais</label>
+              <input type="text" id="fAssignee" class="form-control form-control-sm" value="LR" maxlength="3">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-between">
+          <button type="button" id="deleteTaskBtn" class="btn btn-outline-carmesim-classico btn-sm d-none">Excluir</button>
+          <div class="d-flex gap-2 ms-auto">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" id="saveTaskBtn" class="btn btn-teal btn-sm">Salvar Tarefa</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="copyFeedback" class="copy-feedback badge text-bg-dark px-3 py-2 shadow">Copiado!</div>
+
+  <script src="static/bs/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const COLORS = {"orange": {"name": "Orange", "hex": "#c84e10", "dark": true, "tb": "text-bg-orange", "lightBdr": false}, "amber": {"name": "Amber", "hex": "#a56710", "dark": true, "tb": "text-bg-amber", "lightBdr": false}, "olive": {"name": "Olive", "hex": "#5f7f0f", "dark": true, "tb": "text-bg-olive", "lightBdr": false}, "teal": {"name": "Teal", "hex": "#12827d", "dark": true, "tb": "text-bg-teal", "lightBdr": false}, "sky": {"name": "Sky", "hex": "#127caf", "dark": true, "tb": "text-bg-sky", "lightBdr": false}, "indigo": {"name": "Indigo", "hex": "#6f60ea", "dark": true, "tb": "text-bg-indigo", "lightBdr": false}, "violet": {"name": "Violet", "hex": "#9553db", "dark": true, "tb": "text-bg-violet", "lightBdr": false}, "fuchsia": {"name": "Fuchsia", "hex": "#b347be", "dark": true, "tb": "text-bg-fuchsia", "lightBdr": false}, "pink": {"name": "Pink", "hex": "#cd388d", "dark": true, "tb": "text-bg-pink", "lightBdr": false}, "navy": {"name": "Navy", "hex": "#1d2d4c", "dark": true, "tb": "text-bg-navy", "lightBdr": false}, "steel": {"name": "Steel", "hex": "#3a4860", "dark": true, "tb": "text-bg-steel", "lightBdr": false}, "slate": {"name": "Slate", "hex": "#566577", "dark": true, "tb": "text-bg-slate", "lightBdr": false}, "graphite": {"name": "Graphite", "hex": "#32363c", "dark": true, "tb": "text-bg-graphite", "lightBdr": false}, "midnight": {"name": "Midnight", "hex": "#1e1d2d", "dark": true, "tb": "text-bg-midnight", "lightBdr": false}, "lightblue": {"name": "Lightblue", "hex": "#3c8dbc", "dark": true, "tb": "text-bg-lightblue", "lightBdr": false}, "lime": {"name": "Lime", "hex": "#01ff70", "dark": false, "tb": "text-bg-lime", "lightBdr": false}, "maroon": {"name": "Maroon", "hex": "#d81b60", "dark": true, "tb": "text-bg-maroon", "lightBdr": false}, "blue": {"name": "Blue", "hex": "#007bff", "dark": true, "tb": "text-bg-blue", "lightBdr": false}, "purple": {"name": "Purple", "hex": "#6f42c1", "dark": true, "tb": "text-bg-purple", "lightBdr": false}, "red": {"name": "Red", "hex": "#dc3545", "dark": true, "tb": "text-bg-red", "lightBdr": false}, "yellow": {"name": "Yellow", "hex": "#ffc107", "dark": false, "tb": "text-bg-yellow", "lightBdr": false}, "green": {"name": "Green", "hex": "#28a745", "dark": true, "tb": "text-bg-green", "lightBdr": false}, "cyan": {"name": "Cyan", "hex": "#17a2b8", "dark": true, "tb": "text-bg-cyan", "lightBdr": false}, "gray": {"name": "Gray", "hex": "#6c757d", "dark": true, "tb": "text-bg-gray", "lightBdr": false}, "gray-dark": {"name": "Gray Dark", "hex": "#343a40", "dark": true, "tb": "text-bg-gray-dark", "lightBdr": false}, "gray-light": {"name": "Gray Light", "hex": "#f2f4f5", "dark": false, "tb": "text-bg-gray-light", "lightBdr": true}, "white": {"name": "White", "hex": "#ffffff", "dark": false, "tb": "text-bg-white", "lightBdr": true}, "black": {"name": "Black", "hex": "#000000", "dark": true, "tb": "bg-black text-white", "lightBdr": false}, "coral-vibrante": {"name": "Coral Vibrante", "hex": "#ff7851", "dark": false, "tb": "text-bg-coral-vibrante", "lightBdr": false}, "coral-rosado": {"name": "Coral Rosado", "hex": "#eb6864", "dark": true, "tb": "text-bg-coral-rosado", "lightBdr": false}, "vermelho-tomate": {"name": "Vermelho Tomate", "hex": "#ff4136", "dark": true, "tb": "text-bg-vermelho-tomate", "lightBdr": false}, "carmesim-classico": {"name": "Carmesim Clássico", "hex": "#dc3545", "dark": true, "tb": "text-bg-carmesim-classico", "lightBdr": false}, "vermelho-cinabrio": {"name": "Vermelho Cinábrio", "hex": "#df382c", "dark": true, "tb": "text-bg-vermelho-cinabrio", "lightBdr": false}, "vermelho-sangue": {"name": "Vermelho Sangue", "hex": "#cc0000", "dark": true, "tb": "text-bg-vermelho-sangue", "lightBdr": false}, "damasco-dourado": {"name": "Damasco Dourado", "hex": "#f0ad4e", "dark": false, "tb": "text-bg-damasco-dourado", "lightBdr": false}, "laranja-vibrante": {"name": "Laranja Vibrante", "hex": "#fd7e14", "dark": false, "tb": "text-bg-laranja-vibrante", "lightBdr": false}, "laranja-chama": {"name": "Laranja Chama", "hex": "#e95420", "dark": true, "tb": "text-bg-laranja-chama", "lightBdr": false}, "laranja-ambar": {"name": "Laranja Âmbar", "hex": "#ff9800", "dark": false, "tb": "text-bg-laranja-ambar", "lightBdr": false}, "laranja-terracota": {"name": "Laranja Terracota", "hex": "#df6919", "dark": true, "tb": "text-bg-laranja-terracota", "lightBdr": false}, "laranja-ocre": {"name": "Laranja Ocre", "hex": "#d9831f", "dark": true, "tb": "text-bg-laranja-ocre", "lightBdr": false}, "amarelo-limao": {"name": "Amarelo Limão", "hex": "#f5e625", "dark": false, "tb": "text-bg-amarelo-limao", "lightBdr": false}, "amarelo-ambar": {"name": "Amarelo Âmbar", "hex": "#ffc107", "dark": false, "tb": "text-bg-amarelo-ambar", "lightBdr": false}, "amarelo-mostarda": {"name": "Amarelo Mostarda", "hex": "#b58900", "dark": true, "tb": "text-bg-amarelo-mostarda", "lightBdr": false}, "verde-menta-neon": {"name": "Verde Menta Neon", "hex": "#3cf281", "dark": false, "tb": "text-bg-verde-menta-neon", "lightBdr": false}, "verde-pistache": {"name": "Verde Pistache", "hex": "#93c54b", "dark": false, "tb": "text-bg-verde-pistache", "lightBdr": false}, "verde-primavera": {"name": "Verde Primavera", "hex": "#4bbf73", "dark": true, "tb": "text-bg-verde-primavera", "lightBdr": false}, "verde-maca": {"name": "Verde Maçã", "hex": "#73a839", "dark": true, "tb": "text-bg-verde-maca", "lightBdr": false}, "verde-floresta-claro": {"name": "Verde Floresta Claro", "hex": "#28a745", "dark": true, "tb": "text-bg-verde-floresta-claro", "lightBdr": false}, "verde-lima-vivo": {"name": "Verde Lima Vivo", "hex": "#3fb618", "dark": true, "tb": "text-bg-verde-lima-vivo", "lightBdr": false}, "verde-musgo": {"name": "Verde Musgo", "hex": "#469408", "dark": true, "tb": "text-bg-verde-musgo", "lightBdr": false}, "turquesa-neon": {"name": "Turquesa Neon", "hex": "#32fbe2", "dark": false, "tb": "text-bg-turquesa-neon", "lightBdr": false}, "verde-agua-classico": {"name": "Verde-água Clássico", "hex": "#20c997", "dark": true, "tb": "text-bg-verde-agua-classico", "lightBdr": false}, "verde-mar": {"name": "Verde-mar", "hex": "#2aa198", "dark": true, "tb": "text-bg-verde-mar", "lightBdr": false}, "azul-ceu-claro": {"name": "Azul Céu Claro", "hex": "#75caeb", "dark": false, "tb": "text-bg-azul-ceu-claro", "lightBdr": false}, "azul-celeste": {"name": "Azul Celeste", "hex": "#29abe0", "dark": true, "tb": "text-bg-azul-celeste", "lightBdr": false}, "ciano-petroleo-claro": {"name": "Ciano Petróleo Claro", "hex": "#17a2b8", "dark": true, "tb": "text-bg-ciano-petroleo-claro", "lightBdr": false}, "azul-ceruleo-escuro": {"name": "Azul Cerúleo Escuro", "hex": "#008cba", "dark": true, "tb": "text-bg-azul-ceruleo-escuro", "lightBdr": false}, "azul-pervinca": {"name": "Azul Pervinca", "hex": "#686dc3", "dark": true, "tb": "text-bg-azul-pervinca", "lightBdr": false}, "azul-royal-vivo": {"name": "Azul Royal Vivo", "hex": "#3459e6", "dark": true, "tb": "text-bg-azul-royal-vivo", "lightBdr": false}, "azul-material": {"name": "Azul Material", "hex": "#2196f3", "dark": true, "tb": "text-bg-azul-material", "lightBdr": false}, "azul-eletrico": {"name": "Azul Elétrico", "hex": "#007bff", "dark": true, "tb": "text-bg-azul-eletrico", "lightBdr": false}, "azul-jeans": {"name": "Azul Jeans", "hex": "#446e9b", "dark": true, "tb": "text-bg-azul-jeans", "lightBdr": false}, "azul-cadete": {"name": "Azul Cadete", "hex": "#375a7f", "dark": true, "tb": "text-bg-azul-cadete", "lightBdr": false}, "azul-meia-noite": {"name": "Azul Meia-noite", "hex": "#2c3e50", "dark": true, "tb": "text-bg-azul-meia-noite", "lightBdr": false}, "azul-marinho-profundo": {"name": "Azul Marinho Profundo", "hex": "#033c73", "dark": true, "tb": "text-bg-azul-marinho-profundo", "lightBdr": false}, "roxo-ametista": {"name": "Roxo Ametista", "hex": "#9954bb", "dark": true, "tb": "text-bg-roxo-ametista", "lightBdr": false}, "indigo-classico": {"name": "Índigo Clássico", "hex": "#6f42c1", "dark": true, "tb": "text-bg-indigo-classico", "lightBdr": false}, "violeta-eletrico": {"name": "Violeta Elétrico", "hex": "#6610f2", "dark": true, "tb": "text-bg-violeta-eletrico", "lightBdr": false}, "roxo-purpura": {"name": "Roxo Púrpura", "hex": "#9c27b0", "dark": true, "tb": "text-bg-roxo-purpura", "lightBdr": false}, "roxo-real": {"name": "Roxo Real", "hex": "#593196", "dark": true, "tb": "text-bg-roxo-real", "lightBdr": false}, "roxo-berinjela": {"name": "Roxo Berinjela", "hex": "#613d7c", "dark": true, "tb": "text-bg-roxo-berinjela", "lightBdr": false}, "rosa-morango": {"name": "Rosa Morango", "hex": "#fc346f", "dark": true, "tb": "text-bg-rosa-morango", "lightBdr": false}, "rosa-choque": {"name": "Rosa Choque", "hex": "#e83e8c", "dark": true, "tb": "text-bg-rosa-choque", "lightBdr": false}, "magenta-neon": {"name": "Magenta Neon", "hex": "#ea39b8", "dark": true, "tb": "text-bg-magenta-neon", "lightBdr": false}, "vinho-borgonha": {"name": "Vinho Borgonha", "hex": "#772953", "dark": true, "tb": "text-bg-vinho-borgonha", "lightBdr": false}, "branco": {"name": "Branco", "hex": "#ffffff", "dark": false, "tb": "text-bg-branco", "lightBdr": true}, "cinza-nevoa": {"name": "Cinza Névoa", "hex": "#dee2e6", "dark": false, "tb": "text-bg-cinza-nevoa", "lightBdr": false}, "cinza-prata": {"name": "Cinza Prata", "hex": "#b4bcc2", "dark": false, "tb": "text-bg-cinza-prata", "lightBdr": false}, "cinza-concreto": {"name": "Cinza Concreto", "hex": "#95a5a6", "dark": false, "tb": "text-bg-cinza-concreto", "lightBdr": false}, "cinza-chumbo-claro": {"name": "Cinza Chumbo Claro", "hex": "#7b8a8b", "dark": true, "tb": "text-bg-cinza-chumbo-claro", "lightBdr": false}, "cinza-grafite": {"name": "Cinza Grafite", "hex": "#343a40", "dark": true, "tb": "text-bg-cinza-grafite", "lightBdr": false}, "cinza-onix": {"name": "Cinza Ônix", "hex": "#212529", "dark": true, "tb": "text-bg-cinza-onix", "lightBdr": false}, "preto": {"name": "Preto", "hex": "#000000", "dark": true, "tb": "text-bg-preto", "lightBdr": false}};
+    let tasks = [{"id": 101, "col": "backlog", "title": "Definir tokens de cores Dark Mode", "desc": "Revisar contraste das 55 cores Plus e 14 cores v4.", "color": "teal", "tag": "Design", "assignee": "AC", "due": "04 Dez", "checks": [["Validar WCAG AA", true], ["Testar em tabelas", false]]}, {"id": 102, "col": "backlog", "title": "Migrar ícones para SVG inline", "desc": "Eliminar dependências externas nos widgets.", "color": "steel", "tag": "Frontend", "assignee": "BL", "due": "06 Dez", "checks": []}, {"id": 103, "col": "todo", "title": "Criar página de Quadros Kanban", "desc": "Implementar colunas .card-row e arrastar/soltar entre raias.", "color": "azul-royal-vivo", "tag": "Feature", "assignee": "LR", "due": "02 Dez", "checks": [["Drag & Drop HTML5", true], ["Modal edição de cor", true]]}, {"id": 104, "col": "todo", "title": "Configurar exportação CSV no DataTable", "desc": "Incluir cabeçalho UTF-8 BOM para abrir direto no Excel.", "color": "indigo", "tag": "Backend", "assignee": "CM", "due": "05 Dez", "checks": []}, {"id": 105, "col": "inprogress", "title": "Integrar gráficos ApexCharts v4", "desc": "Atualizar sparklines e heatmap ao alternar tema escuro.", "color": "laranja-chama", "tag": "Dashboard", "assignee": "DR", "due": "03 Dez", "checks": [["Sparklines KPI", true], ["Heatmap responsivo", false]]}, {"id": 106, "col": "inprogress", "title": "Corrigir contraste em botões claros", "desc": "Garantir texto escuro em amarelo-limao e turquesa-neon.", "color": "carmesim-classico", "tag": "Bugfix", "assignee": "ES", "due": "02 Dez", "checks": []}, {"id": 107, "col": "review", "title": "Revisão PR #318 — Direct Chat", "desc": "Validar gaveta deslizante de contatos e balões direcionais.", "color": "roxo-real", "tag": "Review", "assignee": "FR", "due": "01 Dez", "checks": [["Testar mobile", true], ["Aprovar merge", false]]}, {"id": 108, "col": "done", "title": "Publicar adminlte-colors-plus.css", "desc": "83 cores compiladas e validadas com zero colisões de slug.", "color": "verde-floresta-claro", "tag": "Release", "assignee": "LR", "due": "01 Dez", "checks": [["14 AdminLTE v4", true], ["14 Compat v3", true], ["55 Plus CIEDE2000", true]]}, {"id": 109, "col": "done", "title": "Atualizar Bootstrap para v5.3.9", "desc": "Assets locais CSS e JS sincronizados em static/bs/.", "color": "verde-mar", "tag": "Infra", "assignee": "GD", "due": "27 Nov", "checks": []}];
+    let nextTaskId = 110;
+    let editingTaskId = null;
+
+    // Theme toggle
+    const htmlEl = document.documentElement;
+    const toggleThemeBtn = document.getElementById('toggleTheme');
+    toggleThemeBtn.addEventListener('click', () => {
+      const isDark = htmlEl.getAttribute('data-bs-theme') === 'dark';
+      htmlEl.setAttribute('data-bs-theme', isDark ? 'light' : 'dark');
+      toggleThemeBtn.textContent = isDark ? 'Alternar Tema Escuro' : 'Alternar Tema Claro';
+      toggleThemeBtn.className = isDark ? 'btn btn-dark btn-sm' : 'btn btn-light btn-sm';
+    });
+
+    // Copy feedback
+    const copyFeedback = document.getElementById('copyFeedback');
+    let feedbackTimer = null;
+    function showFeedback(msg) {
+      copyFeedback.textContent = msg;
+      copyFeedback.classList.add('show');
+      clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(() => copyFeedback.classList.remove('show'), 1800);
+    }
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showFeedback(label || 'HTML copiado!');
+      } catch {
+        showFeedback('Não foi possível copiar');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    // Column theme presets
+    const COL_PRESETS = {
+      default: { backlog: 'slate', todo: 'azul-royal-vivo', inprogress: 'laranja-chama', review: 'roxo-real', done: 'verde-floresta-claro' },
+      v4:      { backlog: 'graphite', todo: 'sky', inprogress: 'orange', review: 'indigo', done: 'teal' },
+      ocean:   { backlog: 'navy', todo: 'azul-marinho-profundo', inprogress: 'azul-celeste', review: 'verde-mar', done: 'turquesa-neon' },
+      warm:    { backlog: 'maroon', todo: 'carmesim-classico', inprogress: 'laranja-vibrante', review: 'amarelo-ambar', done: 'olive' },
+    };
+
+    const boardCardStyle = document.getElementById('boardCardStyle');
+    const colThemePreset = document.getElementById('colThemePreset');
+    const boardSearch = document.getElementById('boardSearch');
+    const kbSnippet = document.getElementById('kbSnippet');
+
+    function buildTaskCardClasses(slug, style) {
+      if (style === 'header') return `card card-${slug} shadow-sm kanban-card`;
+      if (style === 'border') return `card border-start border-4 border-${slug} shadow-sm kanban-card`;
+      return `card card-outline card-${slug} shadow-sm kanban-card`;
+    }
+
+    function updateSnippet() {
+      const preset = COL_PRESETS[colThemePreset.value];
+      const st = boardCardStyle.value;
+      const cardCls = st === 'header' ? 'card card-teal' : st === 'border' ? 'card border-start border-4 border-teal' : 'card card-outline card-teal';
+      kbSnippet.textContent =
+`<div class="card card-row card-${preset.todo}">
+  <div class="card-header">
+    <h3 class="card-title">A Fazer (To Do)</h3>
+  </div>
+  <div class="card-body">
+    <div class="${cardCls}" draggable="true">
+      <div class="card-header py-2 d-flex justify-content-between">
+        <h5 class="card-title small fw-bold mb-0">Implementar novo tema</h5>
+        <span class="badge text-bg-teal">#103</span>
+      </div>
+      <div class="card-body py-2 small">Descrição ou checklist da tarefa Kanban.</div>
+    </div>
+  </div>
+</div>`;
+    }
+
+    function renderBoard() {
+      const q = boardSearch.value.trim().toLowerCase();
+      const style = boardCardStyle.value;
+      const preset = COL_PRESETS[colThemePreset.value];
+
+      document.querySelectorAll('[data-col-card]').forEach(colCard => {
+        const key = colCard.dataset.colCard;
+        colCard.className = `card card-row card-${preset[key]} shadow-sm`;
+      });
+
+      const cols = ['backlog', 'todo', 'inprogress', 'review', 'done'];
+      cols.forEach(colKey => {
+        const dz = document.querySelector(`.kanban-dropzone[data-col="${colKey}"]`);
+        const colTasks = tasks.filter(t => {
+          if (t.col !== colKey) return false;
+          if (!q) return true;
+          return `${t.id} ${t.title} ${t.desc} ${t.tag} ${t.assignee} ${t.color}`.toLowerCase().includes(q);
+        });
+
+        const badge = dz.closest('.card-row').querySelector('.col-count');
+        badge.textContent = String(colTasks.length);
+
+        dz.innerHTML = colTasks.map(t => {
+          const info = COLORS[t.color] || COLORS['teal'];
+          const bdr = info.lightBdr ? ' border' : '';
+          const checksHtml = (t.checks && t.checks.length)
+            ? `<div class="mt-2 d-flex flex-column gap-1">${t.checks.map((ch, idx) =>
+                `<div class="form-check m-0 x-small">
+                  <input class="form-check-input task-check-toggle" type="checkbox" data-tid="${t.id}" data-cidx="${idx}" id="chk-${t.id}-${idx}"${ch[1] ? ' checked' : ''}>
+                  <label class="form-check-label${ch[1] ? ' text-decoration-line-through opacity-75' : ''}" for="chk-${t.id}-${idx}">${escapeHtml(ch[0])}</label>
+                </div>`).join('')}</div>`
+            : '';
+
+          return `<div class="${buildTaskCardClasses(t.color, style)}" draggable="true" data-task-id="${t.id}">
+            <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center gap-1">
+              <span class="fw-bold small text-truncate" title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</span>
+              <button type="button" class="btn btn-sm py-0 px-1 x-small text-reset opacity-75 edit-task-btn" data-tid="${t.id}" title="Editar tarefa">✎</button>
+            </div>
+            <div class="card-body py-2 px-3 bg-body text-body">
+              ${t.desc ? `<p class="x-small text-body-secondary mb-2">${escapeHtml(t.desc)}</p>` : ''}
+              ${checksHtml}
+              <div class="d-flex justify-content-between align-items-center mt-2 pt-2 border-top">
+                <div class="d-flex align-items-center gap-1">
+                  <span class="badge ${info.tb}${bdr} x-small">${escapeHtml(t.tag)}</span>
+                  <span class="x-small text-body-secondary font-monospace">#${t.id}</span>
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                  <span class="x-small text-body-secondary">${escapeHtml(t.due || 'Hoje')}</span>
+                  <span class="avatar-xs ${info.tb}${bdr}">${escapeHtml(t.assignee || 'LR')}</span>
+                </div>
+              </div>
+            </div>
+          </div>`;
+        }).join('');
+      });
+
+      updateSnippet();
+    }
+
+    // Drag & Drop handlers
+    let draggedTaskId = null;
+    const kanbanBoard = document.getElementById('kanbanBoard');
+
+    kanbanBoard.addEventListener('dragstart', (e) => {
+      const card = e.target.closest('.kanban-card');
+      if (!card) return;
+      draggedTaskId = Number(card.dataset.taskId);
+      card.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', String(draggedTaskId));
+    });
+
+    kanbanBoard.addEventListener('dragend', (e) => {
+      const card = e.target.closest('.kanban-card');
+      if (card) card.classList.remove('dragging');
+      document.querySelectorAll('.kanban-dropzone').forEach(z => z.classList.remove('drag-over'));
+      draggedTaskId = null;
+    });
+
+    document.querySelectorAll('.kanban-dropzone').forEach(dz => {
+      dz.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dz.classList.add('drag-over');
+      });
+      dz.addEventListener('dragleave', (e) => {
+        if (!dz.contains(e.relatedTarget)) dz.classList.remove('drag-over');
+      });
+      dz.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dz.classList.remove('drag-over');
+        const tid = draggedTaskId || Number(e.dataTransfer.getData('text/plain'));
+        const task = tasks.find(t => t.id === tid);
+        if (task && task.col !== dz.dataset.col) {
+          task.col = dz.dataset.col;
+          renderBoard();
+          showFeedback(`Tarefa #${task.id} movida!`);
+        }
+      });
+    });
+
+    // Checklist toggles & edit button inside board
+    kanbanBoard.addEventListener('change', (e) => {
+      const cb = e.target.closest('.task-check-toggle');
+      if (!cb) return;
+      const task = tasks.find(t => t.id === Number(cb.dataset.tid));
+      if (task && task.checks[Number(cb.dataset.cidx)]) {
+        task.checks[Number(cb.dataset.cidx)][1] = cb.checked;
+        renderBoard();
+      }
+    });
+
+    // Task Modal (Create & Edit)
+    const taskModal = new bootstrap.Modal(document.getElementById('taskModal'));
+    const taskModalHdr = document.getElementById('taskModalHdr');
+    const taskModalTitle = document.getElementById('taskModalTitle');
+    const taskModalClose = document.getElementById('taskModalClose');
+    const fTitle = document.getElementById('fTitle');
+    const fCol = document.getElementById('fCol');
+    const fDesc = document.getElementById('fDesc');
+    const fColor = document.getElementById('fColor');
+    const fTag = document.getElementById('fTag');
+    const fAssignee = document.getElementById('fAssignee');
+    const saveTaskBtn = document.getElementById('saveTaskBtn');
+    const deleteTaskBtn = document.getElementById('deleteTaskBtn');
+
+    function syncModalStyle(slug) {
+      const info = COLORS[slug] || COLORS['teal'];
+      taskModalHdr.className = `modal-header ${info.tb}`;
+      taskModalClose.className = info.dark ? 'btn-close btn-close-white' : 'btn-close';
+      saveTaskBtn.className = `btn btn-${slug} btn-sm`;
+    }
+    fColor.addEventListener('change', () => syncModalStyle(fColor.value));
+
+    document.getElementById('openNewTaskBtn').addEventListener('click', () => {
+      editingTaskId = null;
+      taskModalTitle.textContent = 'Nova Tarefa Kanban';
+      fTitle.value = '';
+      fCol.value = 'todo';
+      fDesc.value = '';
+      fColor.value = 'teal';
+      fTag.value = 'Feature';
+      fAssignee.value = 'LR';
+      deleteTaskBtn.classList.add('d-none');
+      syncModalStyle('teal');
+      taskModal.show();
+    });
+
+    kanbanBoard.addEventListener('click', (e) => {
+      const editBtn = e.target.closest('.edit-task-btn');
+      if (!editBtn) return;
+      const task = tasks.find(t => t.id === Number(editBtn.dataset.tid));
+      if (!task) return;
+      editingTaskId = task.id;
+      taskModalTitle.textContent = `Editar Tarefa #${task.id}`;
+      fTitle.value = task.title;
+      fCol.value = task.col;
+      fDesc.value = task.desc || '';
+      fColor.value = task.color;
+      fTag.value = task.tag || 'Geral';
+      fAssignee.value = task.assignee || 'LR';
+      deleteTaskBtn.classList.remove('d-none');
+      syncModalStyle(task.color);
+      taskModal.show();
+    });
+
+    saveTaskBtn.addEventListener('click', () => {
+      const title = fTitle.value.trim();
+      if (!title) {
+        fTitle.focus();
+        return;
+      }
+      if (editingTaskId !== null) {
+        const task = tasks.find(t => t.id === editingTaskId);
+        if (task) {
+          task.title = title;
+          task.col = fCol.value;
+          task.desc = fDesc.value.trim();
+          task.color = fColor.value;
+          task.tag = fTag.value.trim() || 'Geral';
+          task.assignee = fAssignee.value.trim().toUpperCase() || 'LR';
+        }
+        showFeedback(`Tarefa #${editingTaskId} atualizada!`);
+      } else {
+        tasks.unshift({
+          id: nextTaskId++,
+          col: fCol.value,
+          title,
+          desc: fDesc.value.trim(),
+          color: fColor.value,
+          tag: fTag.value.trim() || 'Feature',
+          assignee: fAssignee.value.trim().toUpperCase() || 'LR',
+          due: 'Hoje',
+          checks: [],
+        });
+        showFeedback('Nova tarefa adicionada ao quadro!');
+      }
+      taskModal.hide();
+      renderBoard();
+    });
+
+    deleteTaskBtn.addEventListener('click', () => {
+      if (editingTaskId === null) return;
+      tasks = tasks.filter(t => t.id !== editingTaskId);
+      taskModal.hide();
+      renderBoard();
+      showFeedback('Tarefa excluída.');
+    });
+
+    [boardCardStyle, colThemePreset].forEach(el => el.addEventListener('change', renderBoard));
+    boardSearch.addEventListener('input', renderBoard);
+    document.getElementById('copyKbSnippet').addEventListener('click', () => copyText(kbSnippet.textContent, 'HTML Kanban copiado!'));
+
+    renderBoard();
+
+    // ============================================================
+    // 2. 83-COLOR GALLERY INTERACTIONS
+    // ============================================================
+    let galStyle = 'outline';
+    const galleryItems = Array.from(document.querySelectorAll('.kb-gallery-item'));
+    const familyBlocks = Array.from(document.querySelectorAll('.kb-family-block'));
+
+    function applyGalleryStyle(mode) {
+      galStyle = mode;
+      galleryItems.forEach(item => {
+        const slug = item.dataset.slug;
+        const card = item.querySelector('.kb-gal-card');
+        const clsLbl = item.querySelector('.kb-gal-cls');
+        if (mode === 'header') {
+          card.className = `card card-${slug} shadow-sm h-100 kb-gal-card`;
+          clsLbl.textContent = `.card-${slug}`;
+        } else if (mode === 'border') {
+          card.className = `card border-start border-4 border-${slug} shadow-sm h-100 kb-gal-card`;
+          clsLbl.textContent = `.border-start .border-${slug}`;
+        } else {
+          card.className = `card card-outline card-${slug} shadow-sm h-100 kb-gal-card`;
+          clsLbl.textContent = `.card-outline .card-${slug}`;
+        }
+      });
+    }
+
+    document.querySelectorAll('#galStyleBtns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#galStyleBtns button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyGalleryStyle(btn.dataset.style);
+      });
+    });
+
+    document.querySelectorAll('.add-board-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const slug = btn.dataset.slug;
+        const info = COLORS[slug];
+        tasks.unshift({
+          id: nextTaskId++,
+          col: 'todo',
+          title: `Tarefa ${info.name}`,
+          desc: `Card criado pela galeria usando ${slug} (${info.hex}).`,
+          color: slug,
+          tag: 'Demo',
+          assignee: 'LR',
+          due: 'Hoje',
+          checks: [],
+        });
+        renderBoard();
+        kanbanBoard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showFeedback(`Tarefa "${info.name}" adicionada em "A Fazer"!`);
+      });
+    });
+
+    document.querySelectorAll('.copy-kb-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const slug = btn.dataset.slug;
+        const info = COLORS[slug];
+        const cardCls = galStyle === 'header' ? `card card-${slug}` : galStyle === 'border' ? `card border-start border-4 border-${slug}` : `card card-outline card-${slug}`;
+        const snippet = `<div class="${cardCls} shadow-sm" draggable="true">\n  <div class="card-header py-2 d-flex justify-content-between">\n    <h5 class="card-title small fw-bold mb-0">${info.name}</h5>\n    <span class="badge ${info.tb}">${info.hex}</span>\n  </div>\n  <div class="card-body py-2 small">Descrição da tarefa Kanban.</div>\n</div>`;
+        copyText(snippet, `Card Kanban "${info.name}" copiado!`);
+      });
+    });
+
+    // Search & category filter
+    const searchInput = document.getElementById('searchInput');
+    const galleryCounter = document.getElementById('galleryCounter');
+    let activeCat = 'all';
+
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      let visibleTotal = 0;
+      galleryItems.forEach(item => {
+        const matchCat = activeCat === 'all' || item.dataset.cat === activeCat;
+        const matchText = !q || item.dataset.search.includes(q);
+        const show = matchCat && matchText;
+        item.classList.toggle('d-none', !show);
+        if (show) visibleTotal++;
+      });
+      familyBlocks.forEach(block => {
+        const visibleInBlock = block.querySelectorAll('.kb-gallery-item:not(.d-none)').length;
+        block.classList.toggle('d-none', visibleInBlock === 0);
+        const badge = block.querySelector('.kb-fam-count');
+        if (badge) badge.textContent = visibleInBlock;
+      });
+      galleryCounter.textContent = `${visibleTotal} ${visibleTotal === 1 ? 'cor visível' : 'cores visíveis'}`;
+    }
+
+    searchInput.addEventListener('input', applyFilter);
+    document.querySelectorAll('#catFilters button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#catFilters button').forEach(b => {
+          b.classList.remove('btn-primary', 'active');
+          b.classList.add('btn-outline-secondary');
+        });
+        btn.classList.remove('btn-outline-secondary');
+        btn.classList.add('btn-primary', 'active');
+        activeCat = btn.dataset.filter;
+        applyFilter();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplos de Timeline (AdminLTE 4) — AdminLTE Colors Plus (83 Cores)</title>
+  <link rel="stylesheet" href="static/bs/css/bootstrap.min.css">
+  <link rel="stylesheet" href="static/bs-5.3.8-lr/adminlte-colors-plus.css">
+  <style>
+    body {
+      padding-bottom: 4rem;
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 0.375rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .x-small {
+      font-size: 0.72rem;
+    }
+
+    /* ============================================================
+       AdminLTE v4 — Timeline Component Styles
+       (Compatível com Bootstrap 5.3 + adminlte-colors-plus.css)
+       ============================================================ */
+    .timeline {
+      position: relative;
+      margin: 0 0 1.5rem;
+      padding: 0;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 31px;
+      width: 4px;
+      background-color: var(--bs-border-color);
+      border-radius: 2px;
+    }
+    .timeline > div,
+    .timeline .tl-family-group > div {
+      position: relative;
+      margin-right: 0;
+      margin-bottom: 16px;
+    }
+    .timeline > div::after,
+    .timeline .tl-family-group > div::after {
+      content: "";
+      display: block;
+      clear: both;
+    }
+    .timeline .time-label > span {
+      display: inline-block;
+      padding: 5px 12px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      border-radius: var(--bs-border-radius);
+      box-shadow: var(--bs-box-shadow-sm);
+    }
+    .timeline .timeline-icon {
+      position: absolute;
+      top: 2px;
+      left: 17px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--bs-box-shadow-sm);
+      z-index: 2;
+    }
+    .timeline .timeline-icon > svg {
+      width: 15px;
+      height: 15px;
+    }
+    .timeline .timeline-item {
+      margin-left: 62px;
+      background-color: var(--bs-body-bg);
+      color: var(--bs-body-color);
+      border: 1px solid var(--bs-border-color);
+      border-radius: var(--bs-border-radius);
+      box-shadow: var(--bs-box-shadow-sm);
+      overflow: hidden;
+    }
+    .timeline .timeline-item > .time {
+      float: right;
+      padding: 10px 12px;
+      font-size: 0.76rem;
+      color: var(--bs-secondary-color);
+    }
+    .timeline .timeline-item > .timeline-header {
+      margin: 0;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.3;
+      border-bottom: 1px solid var(--bs-border-color);
+    }
+    .timeline .timeline-item > .timeline-header.no-border {
+      border-bottom: 0;
+    }
+    .timeline .timeline-item > .timeline-body {
+      padding: 10px 12px;
+    }
+    .timeline .timeline-item > .timeline-footer {
+      padding: 0 12px 10px;
+    }
+
+    .code-box {
+      background: var(--bs-tertiary-bg);
+      border: 1px solid var(--bs-border-color);
+      font-family: var(--bs-font-monospace);
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-feedback {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1090;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .copy-feedback.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="py-4 border-bottom bg-body-tertiary mb-4">
+    <div class="container-xxl">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Timeline (AdminLTE 4) com AdminLTE Colors Plus (83 Cores)</h1>
+          <p class="mb-0 text-body-secondary small">
+            Linha do tempo cronológica <code>.timeline</code> (<code>.time-label</code>, <code>.timeline-icon</code>, <code>.timeline-item</code>) estilizada com todas as 83 cores de <code>adminlte-colors-plus.css</code>.
+          </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="adminlte-colors-plus.html" class="btn btn-outline-primary btn-sm">Catálogo</a>
+          <a href="adminlte-cards-v4-cores.html" class="btn btn-outline-secondary btn-sm">Cards v4</a>
+          <a href="adminlte-cards-estendidos-cores.html" class="btn btn-outline-secondary btn-sm">Cards Estendidos</a>
+          <a href="adminlte-direct-chat-cores.html" class="btn btn-outline-secondary btn-sm">Direct Chat</a>
+          <a href="adminlte-progress-extras-cores.html" class="btn btn-outline-secondary btn-sm">Progress Extras</a>
+          <button type="button" id="toggleTheme" class="btn btn-dark btn-sm">Alternar Tema Escuro</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-xxl d-flex flex-column gap-5">
+
+    <!-- =========================================================
+         1. CONSTRUTOR INTERATIVO DE EVENTO NA TIMELINE
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-teal">1</span>
+        <h2 class="h4 fw-bold mb-0">Construtor Interativo de Evento na Timeline</h2>
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="card-body d-flex flex-column gap-3">
+          <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-4">
+              <label for="pgColor" class="form-label small fw-bold mb-1">Cor (83 cores disponíveis)</label>
+              <select id="pgColor" class="form-select form-select-sm"><optgroup label="AdminLTE v4 (14)">
+              <option value="orange">Orange (#c84e10)</option>
+              <option value="amber">Amber (#a56710)</option>
+              <option value="olive">Olive (#5f7f0f)</option>
+              <option value="teal" selected>Teal (#12827d)</option>
+              <option value="sky">Sky (#127caf)</option>
+              <option value="indigo">Indigo (#6f60ea)</option>
+              <option value="violet">Violet (#9553db)</option>
+              <option value="fuchsia">Fuchsia (#b347be)</option>
+              <option value="pink">Pink (#cd388d)</option>
+              <option value="navy">Navy (#1d2d4c)</option>
+              <option value="steel">Steel (#3a4860)</option>
+              <option value="slate">Slate (#566577)</option>
+              <option value="graphite">Graphite (#32363c)</option>
+              <option value="midnight">Midnight (#1e1d2d)</option>
+              </optgroup>
+              <optgroup label="AdminLTE 3 Compat (14)">
+              <option value="lightblue">Lightblue (#3c8dbc)</option>
+              <option value="lime">Lime (#01ff70)</option>
+              <option value="maroon">Maroon (#d81b60)</option>
+              <option value="blue">Blue (#007bff)</option>
+              <option value="purple">Purple (#6f42c1)</option>
+              <option value="red">Red (#dc3545)</option>
+              <option value="yellow">Yellow (#ffc107)</option>
+              <option value="green">Green (#28a745)</option>
+              <option value="cyan">Cyan (#17a2b8)</option>
+              <option value="gray">Gray (#6c757d)</option>
+              <option value="gray-dark">Gray Dark (#343a40)</option>
+              <option value="gray-light">Gray Light (#f2f4f5)</option>
+              <option value="white">White (#ffffff)</option>
+              <option value="black">Black (#000000)</option>
+              </optgroup>
+              <optgroup label="Plus — Vermelhos (6)">
+              <option value="coral-vibrante">Coral Vibrante (#ff7851)</option>
+              <option value="coral-rosado">Coral Rosado (#eb6864)</option>
+              <option value="vermelho-tomate">Vermelho Tomate (#ff4136)</option>
+              <option value="carmesim-classico">Carmesim Clássico (#dc3545)</option>
+              <option value="vermelho-cinabrio">Vermelho Cinábrio (#df382c)</option>
+              <option value="vermelho-sangue">Vermelho Sangue (#cc0000)</option>
+              </optgroup>
+              <optgroup label="Plus — Laranjas (6)">
+              <option value="damasco-dourado">Damasco Dourado (#f0ad4e)</option>
+              <option value="laranja-vibrante">Laranja Vibrante (#fd7e14)</option>
+              <option value="laranja-chama">Laranja Chama (#e95420)</option>
+              <option value="laranja-ambar">Laranja Âmbar (#ff9800)</option>
+              <option value="laranja-terracota">Laranja Terracota (#df6919)</option>
+              <option value="laranja-ocre">Laranja Ocre (#d9831f)</option>
+              </optgroup>
+              <optgroup label="Plus — Amarelos (3)">
+              <option value="amarelo-limao">Amarelo Limão (#f5e625)</option>
+              <option value="amarelo-ambar">Amarelo Âmbar (#ffc107)</option>
+              <option value="amarelo-mostarda">Amarelo Mostarda (#b58900)</option>
+              </optgroup>
+              <optgroup label="Plus — Verdes (7)">
+              <option value="verde-menta-neon">Verde Menta Neon (#3cf281)</option>
+              <option value="verde-pistache">Verde Pistache (#93c54b)</option>
+              <option value="verde-primavera">Verde Primavera (#4bbf73)</option>
+              <option value="verde-maca">Verde Maçã (#73a839)</option>
+              <option value="verde-floresta-claro">Verde Floresta Claro (#28a745)</option>
+              <option value="verde-lima-vivo">Verde Lima Vivo (#3fb618)</option>
+              <option value="verde-musgo">Verde Musgo (#469408)</option>
+              </optgroup>
+              <optgroup label="Plus — Verde-água / Teal (3)">
+              <option value="turquesa-neon">Turquesa Neon (#32fbe2)</option>
+              <option value="verde-agua-classico">Verde-água Clássico (#20c997)</option>
+              <option value="verde-mar">Verde-mar (#2aa198)</option>
+              </optgroup>
+              <optgroup label="Plus — Cianos (4)">
+              <option value="azul-ceu-claro">Azul Céu Claro (#75caeb)</option>
+              <option value="azul-celeste">Azul Celeste (#29abe0)</option>
+              <option value="ciano-petroleo-claro">Ciano Petróleo Claro (#17a2b8)</option>
+              <option value="azul-ceruleo-escuro">Azul Cerúleo Escuro (#008cba)</option>
+              </optgroup>
+              <optgroup label="Plus — Azuis (8)">
+              <option value="azul-pervinca">Azul Pervinca (#686dc3)</option>
+              <option value="azul-royal-vivo">Azul Royal Vivo (#3459e6)</option>
+              <option value="azul-material">Azul Material (#2196f3)</option>
+              <option value="azul-eletrico">Azul Elétrico (#007bff)</option>
+              <option value="azul-jeans">Azul Jeans (#446e9b)</option>
+              <option value="azul-cadete">Azul Cadete (#375a7f)</option>
+              <option value="azul-meia-noite">Azul Meia-noite (#2c3e50)</option>
+              <option value="azul-marinho-profundo">Azul Marinho Profundo (#033c73)</option>
+              </optgroup>
+              <optgroup label="Plus — Índigos e Roxos (6)">
+              <option value="roxo-ametista">Roxo Ametista (#9954bb)</option>
+              <option value="indigo-classico">Índigo Clássico (#6f42c1)</option>
+              <option value="violeta-eletrico">Violeta Elétrico (#6610f2)</option>
+              <option value="roxo-purpura">Roxo Púrpura (#9c27b0)</option>
+              <option value="roxo-real">Roxo Real (#593196)</option>
+              <option value="roxo-berinjela">Roxo Berinjela (#613d7c)</option>
+              </optgroup>
+              <optgroup label="Plus — Rosas e Magentas (4)">
+              <option value="rosa-morango">Rosa Morango (#fc346f)</option>
+              <option value="rosa-choque">Rosa Choque (#e83e8c)</option>
+              <option value="magenta-neon">Magenta Neon (#ea39b8)</option>
+              <option value="vinho-borgonha">Vinho Borgonha (#772953)</option>
+              </optgroup>
+              <optgroup label="Plus — Neutros / Escala de Cinza (8)">
+              <option value="branco">Branco (#ffffff)</option>
+              <option value="cinza-nevoa">Cinza Névoa (#dee2e6)</option>
+              <option value="cinza-prata">Cinza Prata (#b4bcc2)</option>
+              <option value="cinza-concreto">Cinza Concreto (#95a5a6)</option>
+              <option value="cinza-chumbo-claro">Cinza Chumbo Claro (#7b8a8b)</option>
+              <option value="cinza-grafite">Cinza Grafite (#343a40)</option>
+              <option value="cinza-onix">Cinza Ônix (#212529)</option>
+              <option value="preto">Preto (#000000)</option>
+              </optgroup></select>
+            </div>
+            <div class="col-6 col-md-2">
+              <label for="pgIcon" class="form-label small fw-bold mb-1">Ícone</label>
+              <select id="pgIcon" class="form-select form-select-sm">
+                <option value="rocket" selected>Deploy / Foguete</option>
+                <option value="mail">E-mail</option>
+                <option value="user">Usuário</option>
+                <option value="chat">Comentário</option>
+                <option value="check">Concluído</option>
+                <option value="camera">Mídia / Fotos</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3">
+              <label for="pgStyle" class="form-label small fw-bold mb-1">Estilo do Card</label>
+              <select id="pgStyle" class="form-select form-select-sm">
+                <option value="classic" selected>Clássico AdminLTE</option>
+                <option value="border">Com Borda Lateral (.border-start)</option>
+                <option value="gradient">Selo &amp; Ícone Gradiente</option>
+                <option value="header">Cabeçalho Colorido</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-3 d-grid">
+              <button type="button" id="addToLiveTimeline" class="btn btn-teal btn-sm fw-semibold">+ Adicionar na Timeline Abaixo</button>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-6 col-md-2">
+              <label for="pgDate" class="form-label small fw-bold mb-1">Data</label>
+              <input type="text" id="pgDate" class="form-control form-control-sm" value="01 Dez. 2026">
+            </div>
+            <div class="col-6 col-md-2">
+              <label for="pgTime" class="form-label small fw-bold mb-1">Hora</label>
+              <input type="text" id="pgTime" class="form-control form-control-sm" value="11:35">
+            </div>
+            <div class="col-12 col-md-4">
+              <label for="pgTitle" class="form-label small fw-bold mb-1">Título do Evento</label>
+              <input type="text" id="pgTitle" class="form-control form-control-sm" value="Release v4.2 publicada em produção">
+            </div>
+            <div class="col-12 col-md-4">
+              <label for="pgBody" class="form-label small fw-bold mb-1">Descrição</label>
+              <input type="text" id="pgBody" class="form-control form-control-sm" value="Deploy automatizado finalizado com 0 erros e 83 tokens ativos.">
+            </div>
+          </div>
+
+          <div class="rounded-2 border p-4" style="background: var(--bs-tertiary-bg);">
+            <div id="pgPreview"></div>
+          </div>
+
+          <div>
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="small fw-bold text-body-secondary">Código HTML gerado (AdminLTE 4)</span>
+              <button type="button" id="copyPgHtml" class="btn btn-sm btn-outline-secondary py-0">Copiar HTML</button>
+            </div>
+            <pre id="pgCode" class="code-box p-3 rounded-1 mb-0" style="max-height: 220px; overflow: auto;"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. TIMELINE COMPLETA DE PROJETO (EXEMPLO OFICIAL ADMINLTE 4)
+         ========================================================= -->
+    <section>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="section-num text-bg-indigo">2</span>
+          <h2 class="h4 fw-bold mb-0">Timeline Completa de Projeto (Multi-Dia)</h2>
+        </div>
+        <button type="button" id="clearCustomEvents" class="btn btn-outline-secondary btn-sm py-0 d-none">Limpar Eventos Adicionados</button>
+      </div>
+
+      <div class="timeline" id="demoProjectTimeline">
+        <div class="time-label">
+          <span class="text-bg-teal">01 Dez. 2026</span>
+        </div>
+
+        <!-- Custom events injected from Section 1 appear right here -->
+        <div id="customTimelineAnchor" class="d-none"></div>
+
+        <div>
+          <span class="timeline-icon text-bg-azul-royal-vivo"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.105l4.708-2.897L1 5.383v5.722z"/></svg></span>
+          <div class="timeline-item">
+            <span class="time">12:05</span>
+            <h3 class="timeline-header"><a href="#" onclick="return false;" class="text-azul-royal-vivo text-decoration-none">Equipe de Suporte</a> enviou um e-mail</h3>
+            <div class="timeline-body small">
+              O relatório semanal de disponibilidade e métricas de latência do cluster <code>sa-east-1</code> já está disponível para revisão da diretoria.
+            </div>
+            <div class="timeline-footer d-flex gap-2">
+              <button type="button" class="btn btn-azul-royal-vivo btn-sm py-0" onclick="showFeedback('Relatório aberto!')">Ler mais</button>
+              <button type="button" class="btn btn-outline-carmesim-classico btn-sm py-0" onclick="showFeedback('Mensagem arquivada!')">Arquivar</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="timeline-icon text-bg-verde-floresta-claro"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>
+          <div class="timeline-item">
+            <span class="time">há 18 min</span>
+            <h3 class="timeline-header no-border"><a href="#" onclick="return false;" class="text-verde-floresta-claro text-decoration-none">Sarah Young</a> aceitou seu convite para o time de Produto</h3>
+          </div>
+        </div>
+
+        <div>
+          <span class="timeline-icon text-bg-amarelo-ambar"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.678 11.894a1 1 0 0 1 .287.801 10.97 10.97 0 0 1-.398 2c1.395-.323 2.247-.697 2.634-.893a1 1 0 0 1 .71-.074A8.06 8.06 0 0 0 8 14c3.996 0 7-2.807 7-6 0-3.192-3.004-6-7-6S1 4.808 1 8c0 1.468.617 2.83 1.678 3.894z"/></svg></span>
+          <div class="timeline-item border-start border-4 border-amarelo-ambar">
+            <span class="time">há 42 min</span>
+            <h3 class="timeline-header"><a href="#" onclick="return false;" class="text-amarelo-mostarda text-decoration-none">Jay White</a> comentou no Pull Request #314</h3>
+            <div class="timeline-body small">
+              Excelente padronização dos tokens em <code>adminlte-colors-plus.css</code>! Apenas valide o contraste nos botões claros no modo escuro antes do merge.
+            </div>
+            <div class="timeline-footer">
+              <button type="button" class="btn btn-amarelo-ambar btn-sm py-0" onclick="showFeedback('Comentário visualizado!')">Ver comentário</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="time-label">
+          <span class="bg-gradient-indigo">30 Nov. 2026</span>
+        </div>
+
+        <div>
+          <span class="timeline-icon text-bg-roxo-real"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4H2zm.5 2a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm9 2.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/></svg></span>
+          <div class="timeline-item">
+            <span class="time">Ontem · 16:40</span>
+            <h3 class="timeline-header"><a href="#" onclick="return false;" class="text-roxo-real text-decoration-none">Mina Lee</a> anexou 3 novas paletas de tema</h3>
+            <div class="timeline-body">
+              <div class="d-flex flex-wrap gap-2">
+                <div class="rounded-2 p-3 text-bg-teal small fw-semibold" style="min-width: 110px;">Tema Teal</div>
+                <div class="rounded-2 p-3 bg-gradient-roxo-real small fw-semibold" style="min-width: 110px;">Tema Roxo</div>
+                <div class="rounded-2 p-3 bg-gradient-laranja-chama small fw-semibold" style="min-width: 110px;">Tema Chama</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="timeline-icon text-bg-verde-mar"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg></span>
+          <div class="timeline-item border-start border-4 border-verde-mar">
+            <span class="time">Ontem · 14:10</span>
+            <h3 class="timeline-header"><span class="badge text-bg-verde-mar me-1">Resolvido</span> Pipeline CI/CD concluído com sucesso</h3>
+            <div class="timeline-body small text-body-secondary">
+              Todos os 142 testes unitários e validações de acessibilidade passaram em 1m 48s.
+            </div>
+          </div>
+        </div>
+
+        <!-- End clock marker -->
+        <div>
+          <span class="timeline-icon text-bg-secondary"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/></svg></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. TIMELINE COMPLETA DAS 83 CORES (12 FAMÍLIAS)
+         ========================================================= -->
+    <section>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="section-num text-bg-violet">3</span>
+          <h2 class="h4 fw-bold mb-0">Timeline Completa das 83 Cores (12 Famílias)</h2>
+        </div>
+        <span id="galleryCounter" class="badge text-bg-dark">83 cores visíveis</span>
+      </div>
+
+      <div class="card shadow-sm mb-4">
+        <div class="card-body py-3">
+          <div class="row g-2 align-items-center">
+            <div class="col-12 col-md-4">
+              <input type="search" id="searchInput" class="form-control form-control-sm" placeholder="Buscar por nome, slug ou hex...">
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="btn-group btn-group-sm w-100" role="group" id="catFilters">
+                <button type="button" class="btn btn-primary active" data-filter="all">Todas (83)</button>
+                <button type="button" class="btn btn-outline-secondary" data-filter="lte4">v4 (14)</button>
+                <button type="button" class="btn btn-outline-secondary" data-filter="lte3">v3 (14)</button>
+                <button type="button" class="btn btn-outline-secondary" data-filter="plus">Plus (55)</button>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="btn-group btn-group-sm w-100" role="group" id="galleryStyleBtns">
+                <button type="button" class="btn btn-outline-secondary active" data-style="classic">Clássico</button>
+                <button type="button" class="btn btn-outline-secondary" data-style="border">Borda Lateral</button>
+                <button type="button" class="btn btn-outline-secondary" data-style="gradient">Gradiente</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline" id="galleryTimeline">
+        
+        <div class="tl-family-group" data-cat="lte4">
+          <div class="time-label mb-3">
+            <span class="text-bg-teal">AdminLTE v4 (<span class="tl-fam-count">14</span>)</span>
+          </div>
+          
+          <div class="tl-color-node" data-cat="lte4" data-slug="orange" data-search="orange orange #c84e10 adminlte v4">
+            <span class="timeline-icon text-bg-orange tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.105l4.708-2.897L1 5.383v5.722z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">09:00 · #c84e10</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-orange tl-node-badge">Orange</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-orange</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Orange</strong> (<code>orange</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-orange btn-sm py-0 px-2 x-small test-tl-btn" data-slug="orange">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="orange">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte4" data-slug="amber" data-search="amber amber #a56710 adminlte v4">
+            <span class="timeline-icon text-bg-amber tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">09:07 · #a56710</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-amber tl-node-badge">Amber</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-amber</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Amber</strong> (<code>amber</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-amber btn-sm py-0 px-2 x-small test-tl-btn" data-slug="amber">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="amber">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte4" data-slug="olive" data-search="olive olive #5f7f0f adminlte v4">
+            <span class="timeline-icon text-bg-olive tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.678 11.894a1 1 0 0 1 .287.801 10.97 10.97 0 0 1-.398 2c1.395-.323 2.247-.697 2.634-.893a1 1 0 0 1 .71-.074A8.06 8.06 0 0 0 8 14c3.996 0 7-2.807 7-6 0-3.192-3.004-6-7-6S1 4.808 1 8c0 1.468.617 2.83 1.678 3.894z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">09:14 · #5f7f0f</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-olive tl-node-badge">Olive</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-olive</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Olive</strong> (<code>olive</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-olive btn-sm py-0 px-2 x-small test-tl-btn" data-slug="olive">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="olive">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte4" data-slug="teal" data-search="teal teal #12827d adminlte v4">
+            <span class="timeline-icon text-bg-teal tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.752 6.193c.599.6 1.73.437 2.528-.362.798-.799.96-1.932.362-2.531-.599-.6-1.73-.438-2.528.361-.798.8-.96 1.933-.362 2.532z"/><path d="M15.811 3.312c-.363 1.534-1.334 3.626-3.64 6.218l-.24 2.408a2.56 2.56 0 0 1-.732 1.526L8.817 15.85a.51.51 0 0 1-.867-.434l.27-1.899c.04-.28-.013-.593-.131-.956a9.42 9.42 0 0 0-.249-.657l-.082-.202c-.815-.197-1.578-.662-2.191-1.277-.614-.615-1.079-1.379-1.275-2.195l-.203-.083a9.556 9.556 0 0 0-.655-.248c-.363-.119-.675-.172-.955-.132l-1.896.27A.51.51 0 0 1 .15 7.17l2.382-2.386c.41-.41.947-.67 1.524-.734h.006l2.4-.238C9.005 1.55 11.087.582 12.623.208c.89-.217 1.59-.232 2.08-.188.244.023.435.06.57.093.067.017.12.033.16.045.184.06.279.13.351.295l.029.073a3.475 3.475 0 0 1 .157.721c.055.485.051 1.178-.159 2.065z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">09:21 · #12827d</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-teal tl-node-badge">Teal</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-teal</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Teal</strong> (<code>teal</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-teal btn-sm py-0 px-2 x-small test-tl-btn" data-slug="teal">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="teal">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte4" data-slug="sky" data-search="sky sky #127caf adminlte v4">
+            <span class="timeline-icon text-bg-sky tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">09:28 · #127caf</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-sky tl-node-badge">Sky</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-sky</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Sky</strong> (<code>sky</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-sky btn-sm py-0 px-2 x-small test-tl-btn" data-slug="sky">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="sky">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte4" data-slug="indigo" data-search="indigo indigo #6f60ea adminlte v4">
+            <span class="timeline-icon text-bg-indigo tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4H2zm.5 2a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm9 2.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">09:35 · #6f60ea</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-indigo tl-node-badge">Indigo</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-indigo</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Indigo</strong> (<code>indigo</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-indigo btn-sm py-0 px-2 x-small test-tl-btn" data-slug="indigo">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="indigo">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte4" data-slug="violet" data-search="violet violet #9553db adminlte v4">
+            <span class="timeline-icon text-bg-violet tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.105l4.708-2.897L1 5.383v5.722z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">09:42 · #9553db</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-violet tl-node-badge">Violet</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-violet</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Violet</strong> (<code>violet</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-violet btn-sm py-0 px-2 x-small test-tl-btn" data-slug="violet">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="violet">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte4" data-slug="fuchsia" data-search="fuchsia fuchsia #b347be adminlte v4">
+            <span class="timeline-icon text-bg-fuchsia tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">09:49 · #b347be</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-fuchsia tl-node-badge">Fuchsia</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-fuchsia</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Fuchsia</strong> (<code>fuchsia</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-fuchsia btn-sm py-0 px-2 x-small test-tl-btn" data-slug="fuchsia">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="fuchsia">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte4" data-slug="pink" data-search="pink pink #cd388d adminlte v4">
+            <span class="timeline-icon text-bg-pink tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.678 11.894a1 1 0 0 1 .287.801 10.97 10.97 0 0 1-.398 2c1.395-.323 2.247-.697 2.634-.893a1 1 0 0 1 .71-.074A8.06 8.06 0 0 0 8 14c3.996 0 7-2.807 7-6 0-3.192-3.004-6-7-6S1 4.808 1 8c0 1.468.617 2.83 1.678 3.894z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">09:56 · #cd388d</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-pink tl-node-badge">Pink</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-pink</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Pink</strong> (<code>pink</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-pink btn-sm py-0 px-2 x-small test-tl-btn" data-slug="pink">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="pink">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte4" data-slug="navy" data-search="navy navy #1d2d4c adminlte v4">
+            <span class="timeline-icon text-bg-navy tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.752 6.193c.599.6 1.73.437 2.528-.362.798-.799.96-1.932.362-2.531-.599-.6-1.73-.438-2.528.361-.798.8-.96 1.933-.362 2.532z"/><path d="M15.811 3.312c-.363 1.534-1.334 3.626-3.64 6.218l-.24 2.408a2.56 2.56 0 0 1-.732 1.526L8.817 15.85a.51.51 0 0 1-.867-.434l.27-1.899c.04-.28-.013-.593-.131-.956a9.42 9.42 0 0 0-.249-.657l-.082-.202c-.815-.197-1.578-.662-2.191-1.277-.614-.615-1.079-1.379-1.275-2.195l-.203-.083a9.556 9.556 0 0 0-.655-.248c-.363-.119-.675-.172-.955-.132l-1.896.27A.51.51 0 0 1 .15 7.17l2.382-2.386c.41-.41.947-.67 1.524-.734h.006l2.4-.238C9.005 1.55 11.087.582 12.623.208c.89-.217 1.59-.232 2.08-.188.244.023.435.06.57.093.067.017.12.033.16.045.184.06.279.13.351.295l.029.073a3.475 3.475 0 0 1 .157.721c.055.485.051 1.178-.159 2.065z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">09:03 · #1d2d4c</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-navy tl-node-badge">Navy</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-navy</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Navy</strong> (<code>navy</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-navy btn-sm py-0 px-2 x-small test-tl-btn" data-slug="navy">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="navy">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte4" data-slug="steel" data-search="steel steel #3a4860 adminlte v4">
+            <span class="timeline-icon text-bg-steel tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">10:10 · #3a4860</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-steel tl-node-badge">Steel</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-steel</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Steel</strong> (<code>steel</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-steel btn-sm py-0 px-2 x-small test-tl-btn" data-slug="steel">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="steel">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte4" data-slug="slate" data-search="slate slate #566577 adminlte v4">
+            <span class="timeline-icon text-bg-slate tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4H2zm.5 2a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm9 2.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">10:17 · #566577</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-slate tl-node-badge">Slate</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-slate</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Slate</strong> (<code>slate</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-slate btn-sm py-0 px-2 x-small test-tl-btn" data-slug="slate">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="slate">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte4" data-slug="graphite" data-search="graphite graphite #32363c adminlte v4">
+            <span class="timeline-icon text-bg-graphite tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.105l4.708-2.897L1 5.383v5.722z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">10:24 · #32363c</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-graphite tl-node-badge">Graphite</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-graphite</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Graphite</strong> (<code>graphite</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-graphite btn-sm py-0 px-2 x-small test-tl-btn" data-slug="graphite">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="graphite">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte4" data-slug="midnight" data-search="midnight midnight #1e1d2d adminlte v4">
+            <span class="timeline-icon text-bg-midnight tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">10:31 · #1e1d2d</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-midnight tl-node-badge">Midnight</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-midnight</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Midnight</strong> (<code>midnight</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-midnight btn-sm py-0 px-2 x-small test-tl-btn" data-slug="midnight">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="midnight">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tl-family-group" data-cat="lte3">
+          <div class="time-label mb-3">
+            <span class="text-bg-maroon">AdminLTE 3 Compat (<span class="tl-fam-count">14</span>)</span>
+          </div>
+          
+          <div class="tl-color-node" data-cat="lte3" data-slug="lightblue" data-search="lightblue lightblue #3c8dbc adminlte 3 compat">
+            <span class="timeline-icon text-bg-lightblue tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.678 11.894a1 1 0 0 1 .287.801 10.97 10.97 0 0 1-.398 2c1.395-.323 2.247-.697 2.634-.893a1 1 0 0 1 .71-.074A8.06 8.06 0 0 0 8 14c3.996 0 7-2.807 7-6 0-3.192-3.004-6-7-6S1 4.808 1 8c0 1.468.617 2.83 1.678 3.894z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">10:38 · #3c8dbc</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-lightblue tl-node-badge">Lightblue</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-lightblue</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Lightblue</strong> (<code>lightblue</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-lightblue btn-sm py-0 px-2 x-small test-tl-btn" data-slug="lightblue">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="lightblue">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte3" data-slug="lime" data-search="lime lime #01ff70 adminlte 3 compat">
+            <span class="timeline-icon text-bg-lime tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.752 6.193c.599.6 1.73.437 2.528-.362.798-.799.96-1.932.362-2.531-.599-.6-1.73-.438-2.528.361-.798.8-.96 1.933-.362 2.532z"/><path d="M15.811 3.312c-.363 1.534-1.334 3.626-3.64 6.218l-.24 2.408a2.56 2.56 0 0 1-.732 1.526L8.817 15.85a.51.51 0 0 1-.867-.434l.27-1.899c.04-.28-.013-.593-.131-.956a9.42 9.42 0 0 0-.249-.657l-.082-.202c-.815-.197-1.578-.662-2.191-1.277-.614-.615-1.079-1.379-1.275-2.195l-.203-.083a9.556 9.556 0 0 0-.655-.248c-.363-.119-.675-.172-.955-.132l-1.896.27A.51.51 0 0 1 .15 7.17l2.382-2.386c.41-.41.947-.67 1.524-.734h.006l2.4-.238C9.005 1.55 11.087.582 12.623.208c.89-.217 1.59-.232 2.08-.188.244.023.435.06.57.093.067.017.12.033.16.045.184.06.279.13.351.295l.029.073a3.475 3.475 0 0 1 .157.721c.055.485.051 1.178-.159 2.065z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">10:45 · #01ff70</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-lime tl-node-badge">Lime</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-lime</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Lime</strong> (<code>lime</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-lime btn-sm py-0 px-2 x-small test-tl-btn" data-slug="lime">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="lime">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte3" data-slug="maroon" data-search="maroon maroon #d81b60 adminlte 3 compat">
+            <span class="timeline-icon text-bg-maroon tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">10:52 · #d81b60</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-maroon tl-node-badge">Maroon</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-maroon</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Maroon</strong> (<code>maroon</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-maroon btn-sm py-0 px-2 x-small test-tl-btn" data-slug="maroon">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="maroon">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte3" data-slug="blue" data-search="blue blue #007bff adminlte 3 compat">
+            <span class="timeline-icon text-bg-blue tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4H2zm.5 2a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm9 2.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">10:59 · #007bff</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-blue tl-node-badge">Blue</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-blue</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Blue</strong> (<code>blue</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-blue btn-sm py-0 px-2 x-small test-tl-btn" data-slug="blue">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="blue">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte3" data-slug="purple" data-search="purple purple #6f42c1 adminlte 3 compat">
+            <span class="timeline-icon text-bg-purple tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.105l4.708-2.897L1 5.383v5.722z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">10:06 · #6f42c1</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-purple tl-node-badge">Purple</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-purple</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Purple</strong> (<code>purple</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-purple btn-sm py-0 px-2 x-small test-tl-btn" data-slug="purple">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="purple">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte3" data-slug="red" data-search="red red #dc3545 adminlte 3 compat">
+            <span class="timeline-icon text-bg-red tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">10:13 · #dc3545</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-red tl-node-badge">Red</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-red</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Red</strong> (<code>red</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-red btn-sm py-0 px-2 x-small test-tl-btn" data-slug="red">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="red">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte3" data-slug="yellow" data-search="yellow yellow #ffc107 adminlte 3 compat">
+            <span class="timeline-icon text-bg-yellow tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.678 11.894a1 1 0 0 1 .287.801 10.97 10.97 0 0 1-.398 2c1.395-.323 2.247-.697 2.634-.893a1 1 0 0 1 .71-.074A8.06 8.06 0 0 0 8 14c3.996 0 7-2.807 7-6 0-3.192-3.004-6-7-6S1 4.808 1 8c0 1.468.617 2.83 1.678 3.894z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">11:20 · #ffc107</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-yellow tl-node-badge">Yellow</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-yellow</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Yellow</strong> (<code>yellow</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-yellow btn-sm py-0 px-2 x-small test-tl-btn" data-slug="yellow">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="yellow">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte3" data-slug="green" data-search="green green #28a745 adminlte 3 compat">
+            <span class="timeline-icon text-bg-green tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.752 6.193c.599.6 1.73.437 2.528-.362.798-.799.96-1.932.362-2.531-.599-.6-1.73-.438-2.528.361-.798.8-.96 1.933-.362 2.532z"/><path d="M15.811 3.312c-.363 1.534-1.334 3.626-3.64 6.218l-.24 2.408a2.56 2.56 0 0 1-.732 1.526L8.817 15.85a.51.51 0 0 1-.867-.434l.27-1.899c.04-.28-.013-.593-.131-.956a9.42 9.42 0 0 0-.249-.657l-.082-.202c-.815-.197-1.578-.662-2.191-1.277-.614-.615-1.079-1.379-1.275-2.195l-.203-.083a9.556 9.556 0 0 0-.655-.248c-.363-.119-.675-.172-.955-.132l-1.896.27A.51.51 0 0 1 .15 7.17l2.382-2.386c.41-.41.947-.67 1.524-.734h.006l2.4-.238C9.005 1.55 11.087.582 12.623.208c.89-.217 1.59-.232 2.08-.188.244.023.435.06.57.093.067.017.12.033.16.045.184.06.279.13.351.295l.029.073a3.475 3.475 0 0 1 .157.721c.055.485.051 1.178-.159 2.065z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">11:27 · #28a745</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-green tl-node-badge">Green</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-green</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Green</strong> (<code>green</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-green btn-sm py-0 px-2 x-small test-tl-btn" data-slug="green">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="green">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte3" data-slug="cyan" data-search="cyan cyan #17a2b8 adminlte 3 compat">
+            <span class="timeline-icon text-bg-cyan tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">11:34 · #17a2b8</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-cyan tl-node-badge">Cyan</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-cyan</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Cyan</strong> (<code>cyan</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-cyan btn-sm py-0 px-2 x-small test-tl-btn" data-slug="cyan">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="cyan">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte3" data-slug="gray" data-search="gray gray #6c757d adminlte 3 compat">
+            <span class="timeline-icon text-bg-gray tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4H2zm.5 2a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm9 2.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">11:41 · #6c757d</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-gray tl-node-badge">Gray</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-gray</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Gray</strong> (<code>gray</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-gray btn-sm py-0 px-2 x-small test-tl-btn" data-slug="gray">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="gray">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte3" data-slug="gray-dark" data-search="gray dark gray-dark #343a40 adminlte 3 compat">
+            <span class="timeline-icon text-bg-gray-dark tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.105l4.708-2.897L1 5.383v5.722z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">11:48 · #343a40</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-gray-dark tl-node-badge">Gray Dark</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-gray-dark</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Gray Dark</strong> (<code>gray-dark</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-gray-dark btn-sm py-0 px-2 x-small test-tl-btn" data-slug="gray-dark">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="gray-dark">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte3" data-slug="gray-light" data-search="gray light gray-light #f2f4f5 adminlte 3 compat">
+            <span class="timeline-icon text-bg-gray-light border tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">11:55 · #f2f4f5</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-gray-light border tl-node-badge">Gray Light</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-gray-light</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Gray Light</strong> (<code>gray-light</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-gray-light border btn-sm py-0 px-2 x-small test-tl-btn" data-slug="gray-light">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="gray-light">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte3" data-slug="white" data-search="white white #ffffff adminlte 3 compat">
+            <span class="timeline-icon text-bg-white border tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.678 11.894a1 1 0 0 1 .287.801 10.97 10.97 0 0 1-.398 2c1.395-.323 2.247-.697 2.634-.893a1 1 0 0 1 .71-.074A8.06 8.06 0 0 0 8 14c3.996 0 7-2.807 7-6 0-3.192-3.004-6-7-6S1 4.808 1 8c0 1.468.617 2.83 1.678 3.894z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">11:02 · #ffffff</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-white border tl-node-badge">White</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-white</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>White</strong> (<code>white</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-white border btn-sm py-0 px-2 x-small test-tl-btn" data-slug="white">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="white">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="lte3" data-slug="black" data-search="black black #000000 adminlte 3 compat">
+            <span class="timeline-icon bg-black text-white tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.752 6.193c.599.6 1.73.437 2.528-.362.798-.799.96-1.932.362-2.531-.599-.6-1.73-.438-2.528.361-.798.8-.96 1.933-.362 2.532z"/><path d="M15.811 3.312c-.363 1.534-1.334 3.626-3.64 6.218l-.24 2.408a2.56 2.56 0 0 1-.732 1.526L8.817 15.85a.51.51 0 0 1-.867-.434l.27-1.899c.04-.28-.013-.593-.131-.956a9.42 9.42 0 0 0-.249-.657l-.082-.202c-.815-.197-1.578-.662-2.191-1.277-.614-.615-1.079-1.379-1.275-2.195l-.203-.083a9.556 9.556 0 0 0-.655-.248c-.363-.119-.675-.172-.955-.132l-1.896.27A.51.51 0 0 1 .15 7.17l2.382-2.386c.41-.41.947-.67 1.524-.734h.006l2.4-.238C9.005 1.55 11.087.582 12.623.208c.89-.217 1.59-.232 2.08-.188.244.023.435.06.57.093.067.017.12.033.16.045.184.06.279.13.351.295l.029.073a3.475 3.475 0 0 1 .157.721c.055.485.051 1.178-.159 2.065z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">11:09 · #000000</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge bg-black text-white tl-node-badge">Black</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.bg-black .text-white</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Black</strong> (<code>black</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-black btn-sm py-0 px-2 x-small test-tl-btn" data-slug="black">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="black">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tl-family-group" data-cat="plus">
+          <div class="time-label mb-3">
+            <span class="text-bg-carmesim-classico">Plus — Vermelhos (<span class="tl-fam-count">6</span>)</span>
+          </div>
+          
+          <div class="tl-color-node" data-cat="plus" data-slug="coral-vibrante" data-search="coral vibrante coral-vibrante #ff7851 plus — vermelhos">
+            <span class="timeline-icon text-bg-coral-vibrante tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">11:16 · #ff7851</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-coral-vibrante tl-node-badge">Coral Vibrante</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-coral-vibrante</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Coral Vibrante</strong> (<code>coral-vibrante</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-coral-vibrante btn-sm py-0 px-2 x-small test-tl-btn" data-slug="coral-vibrante">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="coral-vibrante">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="coral-rosado" data-search="coral rosado coral-rosado #eb6864 plus — vermelhos">
+            <span class="timeline-icon text-bg-coral-rosado tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4H2zm.5 2a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm9 2.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">11:23 · #eb6864</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-coral-rosado tl-node-badge">Coral Rosado</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-coral-rosado</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Coral Rosado</strong> (<code>coral-rosado</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-coral-rosado btn-sm py-0 px-2 x-small test-tl-btn" data-slug="coral-rosado">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="coral-rosado">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="vermelho-tomate" data-search="vermelho tomate vermelho-tomate #ff4136 plus — vermelhos">
+            <span class="timeline-icon text-bg-vermelho-tomate tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.105l4.708-2.897L1 5.383v5.722z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">12:30 · #ff4136</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-vermelho-tomate tl-node-badge">Vermelho Tomate</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-vermelho-tomate</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Vermelho Tomate</strong> (<code>vermelho-tomate</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-vermelho-tomate btn-sm py-0 px-2 x-small test-tl-btn" data-slug="vermelho-tomate">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="vermelho-tomate">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="carmesim-classico" data-search="carmesim clássico carmesim-classico #dc3545 plus — vermelhos">
+            <span class="timeline-icon text-bg-carmesim-classico tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">12:37 · #dc3545</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-carmesim-classico tl-node-badge">Carmesim Clássico</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-carmesim-classico</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Carmesim Clássico</strong> (<code>carmesim-classico</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-carmesim-classico btn-sm py-0 px-2 x-small test-tl-btn" data-slug="carmesim-classico">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="carmesim-classico">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="vermelho-cinabrio" data-search="vermelho cinábrio vermelho-cinabrio #df382c plus — vermelhos">
+            <span class="timeline-icon text-bg-vermelho-cinabrio tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.678 11.894a1 1 0 0 1 .287.801 10.97 10.97 0 0 1-.398 2c1.395-.323 2.247-.697 2.634-.893a1 1 0 0 1 .71-.074A8.06 8.06 0 0 0 8 14c3.996 0 7-2.807 7-6 0-3.192-3.004-6-7-6S1 4.808 1 8c0 1.468.617 2.83 1.678 3.894z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">12:44 · #df382c</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-vermelho-cinabrio tl-node-badge">Vermelho Cinábrio</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-vermelho-cinabrio</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Vermelho Cinábrio</strong> (<code>vermelho-cinabrio</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-vermelho-cinabrio btn-sm py-0 px-2 x-small test-tl-btn" data-slug="vermelho-cinabrio">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="vermelho-cinabrio">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="vermelho-sangue" data-search="vermelho sangue vermelho-sangue #cc0000 plus — vermelhos">
+            <span class="timeline-icon text-bg-vermelho-sangue tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.752 6.193c.599.6 1.73.437 2.528-.362.798-.799.96-1.932.362-2.531-.599-.6-1.73-.438-2.528.361-.798.8-.96 1.933-.362 2.532z"/><path d="M15.811 3.312c-.363 1.534-1.334 3.626-3.64 6.218l-.24 2.408a2.56 2.56 0 0 1-.732 1.526L8.817 15.85a.51.51 0 0 1-.867-.434l.27-1.899c.04-.28-.013-.593-.131-.956a9.42 9.42 0 0 0-.249-.657l-.082-.202c-.815-.197-1.578-.662-2.191-1.277-.614-.615-1.079-1.379-1.275-2.195l-.203-.083a9.556 9.556 0 0 0-.655-.248c-.363-.119-.675-.172-.955-.132l-1.896.27A.51.51 0 0 1 .15 7.17l2.382-2.386c.41-.41.947-.67 1.524-.734h.006l2.4-.238C9.005 1.55 11.087.582 12.623.208c.89-.217 1.59-.232 2.08-.188.244.023.435.06.57.093.067.017.12.033.16.045.184.06.279.13.351.295l.029.073a3.475 3.475 0 0 1 .157.721c.055.485.051 1.178-.159 2.065z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">12:51 · #cc0000</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-vermelho-sangue tl-node-badge">Vermelho Sangue</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-vermelho-sangue</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Vermelho Sangue</strong> (<code>vermelho-sangue</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-vermelho-sangue btn-sm py-0 px-2 x-small test-tl-btn" data-slug="vermelho-sangue">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="vermelho-sangue">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tl-family-group" data-cat="plus">
+          <div class="time-label mb-3">
+            <span class="text-bg-laranja-chama">Plus — Laranjas (<span class="tl-fam-count">6</span>)</span>
+          </div>
+          
+          <div class="tl-color-node" data-cat="plus" data-slug="damasco-dourado" data-search="damasco dourado damasco-dourado #f0ad4e plus — laranjas">
+            <span class="timeline-icon text-bg-damasco-dourado tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">12:58 · #f0ad4e</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-damasco-dourado tl-node-badge">Damasco Dourado</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-damasco-dourado</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Damasco Dourado</strong> (<code>damasco-dourado</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-damasco-dourado btn-sm py-0 px-2 x-small test-tl-btn" data-slug="damasco-dourado">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="damasco-dourado">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="laranja-vibrante" data-search="laranja vibrante laranja-vibrante #fd7e14 plus — laranjas">
+            <span class="timeline-icon text-bg-laranja-vibrante tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4H2zm.5 2a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm9 2.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">12:05 · #fd7e14</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-laranja-vibrante tl-node-badge">Laranja Vibrante</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-laranja-vibrante</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Laranja Vibrante</strong> (<code>laranja-vibrante</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-laranja-vibrante btn-sm py-0 px-2 x-small test-tl-btn" data-slug="laranja-vibrante">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="laranja-vibrante">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="laranja-chama" data-search="laranja chama laranja-chama #e95420 plus — laranjas">
+            <span class="timeline-icon text-bg-laranja-chama tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.105l4.708-2.897L1 5.383v5.722z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">12:12 · #e95420</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-laranja-chama tl-node-badge">Laranja Chama</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-laranja-chama</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Laranja Chama</strong> (<code>laranja-chama</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-laranja-chama btn-sm py-0 px-2 x-small test-tl-btn" data-slug="laranja-chama">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="laranja-chama">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="laranja-ambar" data-search="laranja âmbar laranja-ambar #ff9800 plus — laranjas">
+            <span class="timeline-icon text-bg-laranja-ambar tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">12:19 · #ff9800</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-laranja-ambar tl-node-badge">Laranja Âmbar</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-laranja-ambar</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Laranja Âmbar</strong> (<code>laranja-ambar</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-laranja-ambar btn-sm py-0 px-2 x-small test-tl-btn" data-slug="laranja-ambar">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="laranja-ambar">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="laranja-terracota" data-search="laranja terracota laranja-terracota #df6919 plus — laranjas">
+            <span class="timeline-icon text-bg-laranja-terracota tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.678 11.894a1 1 0 0 1 .287.801 10.97 10.97 0 0 1-.398 2c1.395-.323 2.247-.697 2.634-.893a1 1 0 0 1 .71-.074A8.06 8.06 0 0 0 8 14c3.996 0 7-2.807 7-6 0-3.192-3.004-6-7-6S1 4.808 1 8c0 1.468.617 2.83 1.678 3.894z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">12:26 · #df6919</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-laranja-terracota tl-node-badge">Laranja Terracota</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-laranja-terracota</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Laranja Terracota</strong> (<code>laranja-terracota</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-laranja-terracota btn-sm py-0 px-2 x-small test-tl-btn" data-slug="laranja-terracota">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="laranja-terracota">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="laranja-ocre" data-search="laranja ocre laranja-ocre #d9831f plus — laranjas">
+            <span class="timeline-icon text-bg-laranja-ocre tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.752 6.193c.599.6 1.73.437 2.528-.362.798-.799.96-1.932.362-2.531-.599-.6-1.73-.438-2.528.361-.798.8-.96 1.933-.362 2.532z"/><path d="M15.811 3.312c-.363 1.534-1.334 3.626-3.64 6.218l-.24 2.408a2.56 2.56 0 0 1-.732 1.526L8.817 15.85a.51.51 0 0 1-.867-.434l.27-1.899c.04-.28-.013-.593-.131-.956a9.42 9.42 0 0 0-.249-.657l-.082-.202c-.815-.197-1.578-.662-2.191-1.277-.614-.615-1.079-1.379-1.275-2.195l-.203-.083a9.556 9.556 0 0 0-.655-.248c-.363-.119-.675-.172-.955-.132l-1.896.27A.51.51 0 0 1 .15 7.17l2.382-2.386c.41-.41.947-.67 1.524-.734h.006l2.4-.238C9.005 1.55 11.087.582 12.623.208c.89-.217 1.59-.232 2.08-.188.244.023.435.06.57.093.067.017.12.033.16.045.184.06.279.13.351.295l.029.073a3.475 3.475 0 0 1 .157.721c.055.485.051 1.178-.159 2.065z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">12:33 · #d9831f</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-laranja-ocre tl-node-badge">Laranja Ocre</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-laranja-ocre</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Laranja Ocre</strong> (<code>laranja-ocre</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-laranja-ocre btn-sm py-0 px-2 x-small test-tl-btn" data-slug="laranja-ocre">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="laranja-ocre">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tl-family-group" data-cat="plus">
+          <div class="time-label mb-3">
+            <span class="text-bg-amarelo-ambar">Plus — Amarelos (<span class="tl-fam-count">3</span>)</span>
+          </div>
+          
+          <div class="tl-color-node" data-cat="plus" data-slug="amarelo-limao" data-search="amarelo limão amarelo-limao #f5e625 plus — amarelos">
+            <span class="timeline-icon text-bg-amarelo-limao tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">13:40 · #f5e625</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-amarelo-limao tl-node-badge">Amarelo Limão</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-amarelo-limao</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Amarelo Limão</strong> (<code>amarelo-limao</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-amarelo-limao btn-sm py-0 px-2 x-small test-tl-btn" data-slug="amarelo-limao">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="amarelo-limao">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="amarelo-ambar" data-search="amarelo âmbar amarelo-ambar #ffc107 plus — amarelos">
+            <span class="timeline-icon text-bg-amarelo-ambar tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4H2zm.5 2a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm9 2.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">13:47 · #ffc107</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-amarelo-ambar tl-node-badge">Amarelo Âmbar</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-amarelo-ambar</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Amarelo Âmbar</strong> (<code>amarelo-ambar</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-amarelo-ambar btn-sm py-0 px-2 x-small test-tl-btn" data-slug="amarelo-ambar">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="amarelo-ambar">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="amarelo-mostarda" data-search="amarelo mostarda amarelo-mostarda #b58900 plus — amarelos">
+            <span class="timeline-icon text-bg-amarelo-mostarda tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.105l4.708-2.897L1 5.383v5.722z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">13:54 · #b58900</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-amarelo-mostarda tl-node-badge">Amarelo Mostarda</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-amarelo-mostarda</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Amarelo Mostarda</strong> (<code>amarelo-mostarda</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-amarelo-mostarda btn-sm py-0 px-2 x-small test-tl-btn" data-slug="amarelo-mostarda">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="amarelo-mostarda">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tl-family-group" data-cat="plus">
+          <div class="time-label mb-3">
+            <span class="text-bg-verde-floresta-claro">Plus — Verdes (<span class="tl-fam-count">7</span>)</span>
+          </div>
+          
+          <div class="tl-color-node" data-cat="plus" data-slug="verde-menta-neon" data-search="verde menta neon verde-menta-neon #3cf281 plus — verdes">
+            <span class="timeline-icon text-bg-verde-menta-neon tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">13:01 · #3cf281</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-verde-menta-neon tl-node-badge">Verde Menta Neon</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-verde-menta-neon</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Verde Menta Neon</strong> (<code>verde-menta-neon</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-verde-menta-neon btn-sm py-0 px-2 x-small test-tl-btn" data-slug="verde-menta-neon">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="verde-menta-neon">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="verde-pistache" data-search="verde pistache verde-pistache #93c54b plus — verdes">
+            <span class="timeline-icon text-bg-verde-pistache tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.678 11.894a1 1 0 0 1 .287.801 10.97 10.97 0 0 1-.398 2c1.395-.323 2.247-.697 2.634-.893a1 1 0 0 1 .71-.074A8.06 8.06 0 0 0 8 14c3.996 0 7-2.807 7-6 0-3.192-3.004-6-7-6S1 4.808 1 8c0 1.468.617 2.83 1.678 3.894z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">13:08 · #93c54b</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-verde-pistache tl-node-badge">Verde Pistache</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-verde-pistache</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Verde Pistache</strong> (<code>verde-pistache</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-verde-pistache btn-sm py-0 px-2 x-small test-tl-btn" data-slug="verde-pistache">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="verde-pistache">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="verde-primavera" data-search="verde primavera verde-primavera #4bbf73 plus — verdes">
+            <span class="timeline-icon text-bg-verde-primavera tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.752 6.193c.599.6 1.73.437 2.528-.362.798-.799.96-1.932.362-2.531-.599-.6-1.73-.438-2.528.361-.798.8-.96 1.933-.362 2.532z"/><path d="M15.811 3.312c-.363 1.534-1.334 3.626-3.64 6.218l-.24 2.408a2.56 2.56 0 0 1-.732 1.526L8.817 15.85a.51.51 0 0 1-.867-.434l.27-1.899c.04-.28-.013-.593-.131-.956a9.42 9.42 0 0 0-.249-.657l-.082-.202c-.815-.197-1.578-.662-2.191-1.277-.614-.615-1.079-1.379-1.275-2.195l-.203-.083a9.556 9.556 0 0 0-.655-.248c-.363-.119-.675-.172-.955-.132l-1.896.27A.51.51 0 0 1 .15 7.17l2.382-2.386c.41-.41.947-.67 1.524-.734h.006l2.4-.238C9.005 1.55 11.087.582 12.623.208c.89-.217 1.59-.232 2.08-.188.244.023.435.06.57.093.067.017.12.033.16.045.184.06.279.13.351.295l.029.073a3.475 3.475 0 0 1 .157.721c.055.485.051 1.178-.159 2.065z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">13:15 · #4bbf73</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-verde-primavera tl-node-badge">Verde Primavera</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-verde-primavera</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Verde Primavera</strong> (<code>verde-primavera</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-verde-primavera btn-sm py-0 px-2 x-small test-tl-btn" data-slug="verde-primavera">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="verde-primavera">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="verde-maca" data-search="verde maçã verde-maca #73a839 plus — verdes">
+            <span class="timeline-icon text-bg-verde-maca tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">13:22 · #73a839</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-verde-maca tl-node-badge">Verde Maçã</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-verde-maca</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Verde Maçã</strong> (<code>verde-maca</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-verde-maca btn-sm py-0 px-2 x-small test-tl-btn" data-slug="verde-maca">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="verde-maca">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="verde-floresta-claro" data-search="verde floresta claro verde-floresta-claro #28a745 plus — verdes">
+            <span class="timeline-icon text-bg-verde-floresta-claro tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4H2zm.5 2a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm9 2.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">13:29 · #28a745</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-verde-floresta-claro tl-node-badge">Verde Floresta Claro</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-verde-floresta-claro</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Verde Floresta Claro</strong> (<code>verde-floresta-claro</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-verde-floresta-claro btn-sm py-0 px-2 x-small test-tl-btn" data-slug="verde-floresta-claro">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="verde-floresta-claro">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="verde-lima-vivo" data-search="verde lima vivo verde-lima-vivo #3fb618 plus — verdes">
+            <span class="timeline-icon text-bg-verde-lima-vivo tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.105l4.708-2.897L1 5.383v5.722z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">13:36 · #3fb618</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-verde-lima-vivo tl-node-badge">Verde Lima Vivo</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-verde-lima-vivo</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Verde Lima Vivo</strong> (<code>verde-lima-vivo</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-verde-lima-vivo btn-sm py-0 px-2 x-small test-tl-btn" data-slug="verde-lima-vivo">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="verde-lima-vivo">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="verde-musgo" data-search="verde musgo verde-musgo #469408 plus — verdes">
+            <span class="timeline-icon text-bg-verde-musgo tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">13:43 · #469408</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-verde-musgo tl-node-badge">Verde Musgo</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-verde-musgo</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Verde Musgo</strong> (<code>verde-musgo</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-verde-musgo btn-sm py-0 px-2 x-small test-tl-btn" data-slug="verde-musgo">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="verde-musgo">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tl-family-group" data-cat="plus">
+          <div class="time-label mb-3">
+            <span class="text-bg-verde-mar">Plus — Verde-água / Teal (<span class="tl-fam-count">3</span>)</span>
+          </div>
+          
+          <div class="tl-color-node" data-cat="plus" data-slug="turquesa-neon" data-search="turquesa neon turquesa-neon #32fbe2 plus — verde-água / teal">
+            <span class="timeline-icon text-bg-turquesa-neon tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.678 11.894a1 1 0 0 1 .287.801 10.97 10.97 0 0 1-.398 2c1.395-.323 2.247-.697 2.634-.893a1 1 0 0 1 .71-.074A8.06 8.06 0 0 0 8 14c3.996 0 7-2.807 7-6 0-3.192-3.004-6-7-6S1 4.808 1 8c0 1.468.617 2.83 1.678 3.894z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">14:50 · #32fbe2</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-turquesa-neon tl-node-badge">Turquesa Neon</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-turquesa-neon</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Turquesa Neon</strong> (<code>turquesa-neon</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-turquesa-neon btn-sm py-0 px-2 x-small test-tl-btn" data-slug="turquesa-neon">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="turquesa-neon">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="verde-agua-classico" data-search="verde-água clássico verde-agua-classico #20c997 plus — verde-água / teal">
+            <span class="timeline-icon text-bg-verde-agua-classico tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.752 6.193c.599.6 1.73.437 2.528-.362.798-.799.96-1.932.362-2.531-.599-.6-1.73-.438-2.528.361-.798.8-.96 1.933-.362 2.532z"/><path d="M15.811 3.312c-.363 1.534-1.334 3.626-3.64 6.218l-.24 2.408a2.56 2.56 0 0 1-.732 1.526L8.817 15.85a.51.51 0 0 1-.867-.434l.27-1.899c.04-.28-.013-.593-.131-.956a9.42 9.42 0 0 0-.249-.657l-.082-.202c-.815-.197-1.578-.662-2.191-1.277-.614-.615-1.079-1.379-1.275-2.195l-.203-.083a9.556 9.556 0 0 0-.655-.248c-.363-.119-.675-.172-.955-.132l-1.896.27A.51.51 0 0 1 .15 7.17l2.382-2.386c.41-.41.947-.67 1.524-.734h.006l2.4-.238C9.005 1.55 11.087.582 12.623.208c.89-.217 1.59-.232 2.08-.188.244.023.435.06.57.093.067.017.12.033.16.045.184.06.279.13.351.295l.029.073a3.475 3.475 0 0 1 .157.721c.055.485.051 1.178-.159 2.065z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">14:57 · #20c997</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-verde-agua-classico tl-node-badge">Verde-água Clássico</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-verde-agua-classico</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Verde-água Clássico</strong> (<code>verde-agua-classico</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-verde-agua-classico btn-sm py-0 px-2 x-small test-tl-btn" data-slug="verde-agua-classico">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="verde-agua-classico">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="verde-mar" data-search="verde-mar verde-mar #2aa198 plus — verde-água / teal">
+            <span class="timeline-icon text-bg-verde-mar tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">14:04 · #2aa198</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-verde-mar tl-node-badge">Verde-mar</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-verde-mar</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Verde-mar</strong> (<code>verde-mar</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-verde-mar btn-sm py-0 px-2 x-small test-tl-btn" data-slug="verde-mar">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="verde-mar">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tl-family-group" data-cat="plus">
+          <div class="time-label mb-3">
+            <span class="text-bg-azul-celeste">Plus — Cianos (<span class="tl-fam-count">4</span>)</span>
+          </div>
+          
+          <div class="tl-color-node" data-cat="plus" data-slug="azul-ceu-claro" data-search="azul céu claro azul-ceu-claro #75caeb plus — cianos">
+            <span class="timeline-icon text-bg-azul-ceu-claro tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4H2zm.5 2a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm9 2.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">14:11 · #75caeb</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-azul-ceu-claro tl-node-badge">Azul Céu Claro</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-azul-ceu-claro</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Azul Céu Claro</strong> (<code>azul-ceu-claro</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-azul-ceu-claro btn-sm py-0 px-2 x-small test-tl-btn" data-slug="azul-ceu-claro">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="azul-ceu-claro">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="azul-celeste" data-search="azul celeste azul-celeste #29abe0 plus — cianos">
+            <span class="timeline-icon text-bg-azul-celeste tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.105l4.708-2.897L1 5.383v5.722z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">14:18 · #29abe0</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-azul-celeste tl-node-badge">Azul Celeste</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-azul-celeste</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Azul Celeste</strong> (<code>azul-celeste</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-azul-celeste btn-sm py-0 px-2 x-small test-tl-btn" data-slug="azul-celeste">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="azul-celeste">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="ciano-petroleo-claro" data-search="ciano petróleo claro ciano-petroleo-claro #17a2b8 plus — cianos">
+            <span class="timeline-icon text-bg-ciano-petroleo-claro tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">14:25 · #17a2b8</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-ciano-petroleo-claro tl-node-badge">Ciano Petróleo Claro</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-ciano-petroleo-claro</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Ciano Petróleo Claro</strong> (<code>ciano-petroleo-claro</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-ciano-petroleo-claro btn-sm py-0 px-2 x-small test-tl-btn" data-slug="ciano-petroleo-claro">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="ciano-petroleo-claro">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="azul-ceruleo-escuro" data-search="azul cerúleo escuro azul-ceruleo-escuro #008cba plus — cianos">
+            <span class="timeline-icon text-bg-azul-ceruleo-escuro tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.678 11.894a1 1 0 0 1 .287.801 10.97 10.97 0 0 1-.398 2c1.395-.323 2.247-.697 2.634-.893a1 1 0 0 1 .71-.074A8.06 8.06 0 0 0 8 14c3.996 0 7-2.807 7-6 0-3.192-3.004-6-7-6S1 4.808 1 8c0 1.468.617 2.83 1.678 3.894z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">14:32 · #008cba</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-azul-ceruleo-escuro tl-node-badge">Azul Cerúleo Escuro</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-azul-ceruleo-escuro</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Azul Cerúleo Escuro</strong> (<code>azul-ceruleo-escuro</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-azul-ceruleo-escuro btn-sm py-0 px-2 x-small test-tl-btn" data-slug="azul-ceruleo-escuro">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="azul-ceruleo-escuro">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tl-family-group" data-cat="plus">
+          <div class="time-label mb-3">
+            <span class="text-bg-azul-royal-vivo">Plus — Azuis (<span class="tl-fam-count">8</span>)</span>
+          </div>
+          
+          <div class="tl-color-node" data-cat="plus" data-slug="azul-pervinca" data-search="azul pervinca azul-pervinca #686dc3 plus — azuis">
+            <span class="timeline-icon text-bg-azul-pervinca tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.752 6.193c.599.6 1.73.437 2.528-.362.798-.799.96-1.932.362-2.531-.599-.6-1.73-.438-2.528.361-.798.8-.96 1.933-.362 2.532z"/><path d="M15.811 3.312c-.363 1.534-1.334 3.626-3.64 6.218l-.24 2.408a2.56 2.56 0 0 1-.732 1.526L8.817 15.85a.51.51 0 0 1-.867-.434l.27-1.899c.04-.28-.013-.593-.131-.956a9.42 9.42 0 0 0-.249-.657l-.082-.202c-.815-.197-1.578-.662-2.191-1.277-.614-.615-1.079-1.379-1.275-2.195l-.203-.083a9.556 9.556 0 0 0-.655-.248c-.363-.119-.675-.172-.955-.132l-1.896.27A.51.51 0 0 1 .15 7.17l2.382-2.386c.41-.41.947-.67 1.524-.734h.006l2.4-.238C9.005 1.55 11.087.582 12.623.208c.89-.217 1.59-.232 2.08-.188.244.023.435.06.57.093.067.017.12.033.16.045.184.06.279.13.351.295l.029.073a3.475 3.475 0 0 1 .157.721c.055.485.051 1.178-.159 2.065z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">14:39 · #686dc3</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-azul-pervinca tl-node-badge">Azul Pervinca</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-azul-pervinca</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Azul Pervinca</strong> (<code>azul-pervinca</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-azul-pervinca btn-sm py-0 px-2 x-small test-tl-btn" data-slug="azul-pervinca">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="azul-pervinca">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="azul-royal-vivo" data-search="azul royal vivo azul-royal-vivo #3459e6 plus — azuis">
+            <span class="timeline-icon text-bg-azul-royal-vivo tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">14:46 · #3459e6</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-azul-royal-vivo tl-node-badge">Azul Royal Vivo</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-azul-royal-vivo</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Azul Royal Vivo</strong> (<code>azul-royal-vivo</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-azul-royal-vivo btn-sm py-0 px-2 x-small test-tl-btn" data-slug="azul-royal-vivo">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="azul-royal-vivo">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="azul-material" data-search="azul material azul-material #2196f3 plus — azuis">
+            <span class="timeline-icon text-bg-azul-material tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4H2zm.5 2a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm9 2.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">14:53 · #2196f3</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-azul-material tl-node-badge">Azul Material</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-azul-material</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Azul Material</strong> (<code>azul-material</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-azul-material btn-sm py-0 px-2 x-small test-tl-btn" data-slug="azul-material">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="azul-material">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="azul-eletrico" data-search="azul elétrico azul-eletrico #007bff plus — azuis">
+            <span class="timeline-icon text-bg-azul-eletrico tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.105l4.708-2.897L1 5.383v5.722z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">15:00 · #007bff</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-azul-eletrico tl-node-badge">Azul Elétrico</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-azul-eletrico</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Azul Elétrico</strong> (<code>azul-eletrico</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-azul-eletrico btn-sm py-0 px-2 x-small test-tl-btn" data-slug="azul-eletrico">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="azul-eletrico">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="azul-jeans" data-search="azul jeans azul-jeans #446e9b plus — azuis">
+            <span class="timeline-icon text-bg-azul-jeans tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">15:07 · #446e9b</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-azul-jeans tl-node-badge">Azul Jeans</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-azul-jeans</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Azul Jeans</strong> (<code>azul-jeans</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-azul-jeans btn-sm py-0 px-2 x-small test-tl-btn" data-slug="azul-jeans">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="azul-jeans">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="azul-cadete" data-search="azul cadete azul-cadete #375a7f plus — azuis">
+            <span class="timeline-icon text-bg-azul-cadete tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.678 11.894a1 1 0 0 1 .287.801 10.97 10.97 0 0 1-.398 2c1.395-.323 2.247-.697 2.634-.893a1 1 0 0 1 .71-.074A8.06 8.06 0 0 0 8 14c3.996 0 7-2.807 7-6 0-3.192-3.004-6-7-6S1 4.808 1 8c0 1.468.617 2.83 1.678 3.894z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">15:14 · #375a7f</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-azul-cadete tl-node-badge">Azul Cadete</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-azul-cadete</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Azul Cadete</strong> (<code>azul-cadete</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-azul-cadete btn-sm py-0 px-2 x-small test-tl-btn" data-slug="azul-cadete">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="azul-cadete">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="azul-meia-noite" data-search="azul meia-noite azul-meia-noite #2c3e50 plus — azuis">
+            <span class="timeline-icon text-bg-azul-meia-noite tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.752 6.193c.599.6 1.73.437 2.528-.362.798-.799.96-1.932.362-2.531-.599-.6-1.73-.438-2.528.361-.798.8-.96 1.933-.362 2.532z"/><path d="M15.811 3.312c-.363 1.534-1.334 3.626-3.64 6.218l-.24 2.408a2.56 2.56 0 0 1-.732 1.526L8.817 15.85a.51.51 0 0 1-.867-.434l.27-1.899c.04-.28-.013-.593-.131-.956a9.42 9.42 0 0 0-.249-.657l-.082-.202c-.815-.197-1.578-.662-2.191-1.277-.614-.615-1.079-1.379-1.275-2.195l-.203-.083a9.556 9.556 0 0 0-.655-.248c-.363-.119-.675-.172-.955-.132l-1.896.27A.51.51 0 0 1 .15 7.17l2.382-2.386c.41-.41.947-.67 1.524-.734h.006l2.4-.238C9.005 1.55 11.087.582 12.623.208c.89-.217 1.59-.232 2.08-.188.244.023.435.06.57.093.067.017.12.033.16.045.184.06.279.13.351.295l.029.073a3.475 3.475 0 0 1 .157.721c.055.485.051 1.178-.159 2.065z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">15:21 · #2c3e50</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-azul-meia-noite tl-node-badge">Azul Meia-noite</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-azul-meia-noite</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Azul Meia-noite</strong> (<code>azul-meia-noite</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-azul-meia-noite btn-sm py-0 px-2 x-small test-tl-btn" data-slug="azul-meia-noite">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="azul-meia-noite">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="azul-marinho-profundo" data-search="azul marinho profundo azul-marinho-profundo #033c73 plus — azuis">
+            <span class="timeline-icon text-bg-azul-marinho-profundo tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">15:28 · #033c73</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-azul-marinho-profundo tl-node-badge">Azul Marinho Profundo</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-azul-marinho-profundo</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Azul Marinho Profundo</strong> (<code>azul-marinho-profundo</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-azul-marinho-profundo btn-sm py-0 px-2 x-small test-tl-btn" data-slug="azul-marinho-profundo">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="azul-marinho-profundo">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tl-family-group" data-cat="plus">
+          <div class="time-label mb-3">
+            <span class="text-bg-roxo-real">Plus — Índigos e Roxos (<span class="tl-fam-count">6</span>)</span>
+          </div>
+          
+          <div class="tl-color-node" data-cat="plus" data-slug="roxo-ametista" data-search="roxo ametista roxo-ametista #9954bb plus — índigos e roxos">
+            <span class="timeline-icon text-bg-roxo-ametista tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4H2zm.5 2a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm9 2.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">15:35 · #9954bb</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-roxo-ametista tl-node-badge">Roxo Ametista</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-roxo-ametista</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Roxo Ametista</strong> (<code>roxo-ametista</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-roxo-ametista btn-sm py-0 px-2 x-small test-tl-btn" data-slug="roxo-ametista">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="roxo-ametista">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="indigo-classico" data-search="índigo clássico indigo-classico #6f42c1 plus — índigos e roxos">
+            <span class="timeline-icon text-bg-indigo-classico tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.105l4.708-2.897L1 5.383v5.722z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">15:42 · #6f42c1</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-indigo-classico tl-node-badge">Índigo Clássico</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-indigo-classico</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Índigo Clássico</strong> (<code>indigo-classico</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-indigo-classico btn-sm py-0 px-2 x-small test-tl-btn" data-slug="indigo-classico">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="indigo-classico">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="violeta-eletrico" data-search="violeta elétrico violeta-eletrico #6610f2 plus — índigos e roxos">
+            <span class="timeline-icon text-bg-violeta-eletrico tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">15:49 · #6610f2</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-violeta-eletrico tl-node-badge">Violeta Elétrico</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-violeta-eletrico</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Violeta Elétrico</strong> (<code>violeta-eletrico</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-violeta-eletrico btn-sm py-0 px-2 x-small test-tl-btn" data-slug="violeta-eletrico">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="violeta-eletrico">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="roxo-purpura" data-search="roxo púrpura roxo-purpura #9c27b0 plus — índigos e roxos">
+            <span class="timeline-icon text-bg-roxo-purpura tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.678 11.894a1 1 0 0 1 .287.801 10.97 10.97 0 0 1-.398 2c1.395-.323 2.247-.697 2.634-.893a1 1 0 0 1 .71-.074A8.06 8.06 0 0 0 8 14c3.996 0 7-2.807 7-6 0-3.192-3.004-6-7-6S1 4.808 1 8c0 1.468.617 2.83 1.678 3.894z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">15:56 · #9c27b0</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-roxo-purpura tl-node-badge">Roxo Púrpura</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-roxo-purpura</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Roxo Púrpura</strong> (<code>roxo-purpura</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-roxo-purpura btn-sm py-0 px-2 x-small test-tl-btn" data-slug="roxo-purpura">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="roxo-purpura">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="roxo-real" data-search="roxo real roxo-real #593196 plus — índigos e roxos">
+            <span class="timeline-icon text-bg-roxo-real tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.752 6.193c.599.6 1.73.437 2.528-.362.798-.799.96-1.932.362-2.531-.599-.6-1.73-.438-2.528.361-.798.8-.96 1.933-.362 2.532z"/><path d="M15.811 3.312c-.363 1.534-1.334 3.626-3.64 6.218l-.24 2.408a2.56 2.56 0 0 1-.732 1.526L8.817 15.85a.51.51 0 0 1-.867-.434l.27-1.899c.04-.28-.013-.593-.131-.956a9.42 9.42 0 0 0-.249-.657l-.082-.202c-.815-.197-1.578-.662-2.191-1.277-.614-.615-1.079-1.379-1.275-2.195l-.203-.083a9.556 9.556 0 0 0-.655-.248c-.363-.119-.675-.172-.955-.132l-1.896.27A.51.51 0 0 1 .15 7.17l2.382-2.386c.41-.41.947-.67 1.524-.734h.006l2.4-.238C9.005 1.55 11.087.582 12.623.208c.89-.217 1.59-.232 2.08-.188.244.023.435.06.57.093.067.017.12.033.16.045.184.06.279.13.351.295l.029.073a3.475 3.475 0 0 1 .157.721c.055.485.051 1.178-.159 2.065z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">15:03 · #593196</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-roxo-real tl-node-badge">Roxo Real</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-roxo-real</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Roxo Real</strong> (<code>roxo-real</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-roxo-real btn-sm py-0 px-2 x-small test-tl-btn" data-slug="roxo-real">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="roxo-real">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="roxo-berinjela" data-search="roxo berinjela roxo-berinjela #613d7c plus — índigos e roxos">
+            <span class="timeline-icon text-bg-roxo-berinjela tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">16:10 · #613d7c</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-roxo-berinjela tl-node-badge">Roxo Berinjela</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-roxo-berinjela</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Roxo Berinjela</strong> (<code>roxo-berinjela</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-roxo-berinjela btn-sm py-0 px-2 x-small test-tl-btn" data-slug="roxo-berinjela">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="roxo-berinjela">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tl-family-group" data-cat="plus">
+          <div class="time-label mb-3">
+            <span class="text-bg-rosa-morango">Plus — Rosas e Magentas (<span class="tl-fam-count">4</span>)</span>
+          </div>
+          
+          <div class="tl-color-node" data-cat="plus" data-slug="rosa-morango" data-search="rosa morango rosa-morango #fc346f plus — rosas e magentas">
+            <span class="timeline-icon text-bg-rosa-morango tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4H2zm.5 2a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm9 2.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">16:17 · #fc346f</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-rosa-morango tl-node-badge">Rosa Morango</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-rosa-morango</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Rosa Morango</strong> (<code>rosa-morango</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-rosa-morango btn-sm py-0 px-2 x-small test-tl-btn" data-slug="rosa-morango">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="rosa-morango">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="rosa-choque" data-search="rosa choque rosa-choque #e83e8c plus — rosas e magentas">
+            <span class="timeline-icon text-bg-rosa-choque tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.105l4.708-2.897L1 5.383v5.722z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">16:24 · #e83e8c</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-rosa-choque tl-node-badge">Rosa Choque</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-rosa-choque</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Rosa Choque</strong> (<code>rosa-choque</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-rosa-choque btn-sm py-0 px-2 x-small test-tl-btn" data-slug="rosa-choque">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="rosa-choque">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="magenta-neon" data-search="magenta neon magenta-neon #ea39b8 plus — rosas e magentas">
+            <span class="timeline-icon text-bg-magenta-neon tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">16:31 · #ea39b8</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-magenta-neon tl-node-badge">Magenta Neon</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-magenta-neon</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Magenta Neon</strong> (<code>magenta-neon</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-magenta-neon btn-sm py-0 px-2 x-small test-tl-btn" data-slug="magenta-neon">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="magenta-neon">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="vinho-borgonha" data-search="vinho borgonha vinho-borgonha #772953 plus — rosas e magentas">
+            <span class="timeline-icon text-bg-vinho-borgonha tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.678 11.894a1 1 0 0 1 .287.801 10.97 10.97 0 0 1-.398 2c1.395-.323 2.247-.697 2.634-.893a1 1 0 0 1 .71-.074A8.06 8.06 0 0 0 8 14c3.996 0 7-2.807 7-6 0-3.192-3.004-6-7-6S1 4.808 1 8c0 1.468.617 2.83 1.678 3.894z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">16:38 · #772953</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-vinho-borgonha tl-node-badge">Vinho Borgonha</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-vinho-borgonha</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Vinho Borgonha</strong> (<code>vinho-borgonha</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-vinho-borgonha btn-sm py-0 px-2 x-small test-tl-btn" data-slug="vinho-borgonha">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="vinho-borgonha">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tl-family-group" data-cat="plus">
+          <div class="time-label mb-3">
+            <span class="text-bg-cinza-grafite">Plus — Neutros / Escala de Cinza (<span class="tl-fam-count">8</span>)</span>
+          </div>
+          
+          <div class="tl-color-node" data-cat="plus" data-slug="branco" data-search="branco branco #ffffff plus — neutros / escala de cinza">
+            <span class="timeline-icon text-bg-branco border tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.752 6.193c.599.6 1.73.437 2.528-.362.798-.799.96-1.932.362-2.531-.599-.6-1.73-.438-2.528.361-.798.8-.96 1.933-.362 2.532z"/><path d="M15.811 3.312c-.363 1.534-1.334 3.626-3.64 6.218l-.24 2.408a2.56 2.56 0 0 1-.732 1.526L8.817 15.85a.51.51 0 0 1-.867-.434l.27-1.899c.04-.28-.013-.593-.131-.956a9.42 9.42 0 0 0-.249-.657l-.082-.202c-.815-.197-1.578-.662-2.191-1.277-.614-.615-1.079-1.379-1.275-2.195l-.203-.083a9.556 9.556 0 0 0-.655-.248c-.363-.119-.675-.172-.955-.132l-1.896.27A.51.51 0 0 1 .15 7.17l2.382-2.386c.41-.41.947-.67 1.524-.734h.006l2.4-.238C9.005 1.55 11.087.582 12.623.208c.89-.217 1.59-.232 2.08-.188.244.023.435.06.57.093.067.017.12.033.16.045.184.06.279.13.351.295l.029.073a3.475 3.475 0 0 1 .157.721c.055.485.051 1.178-.159 2.065z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">16:45 · #ffffff</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-branco border tl-node-badge">Branco</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-branco</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Branco</strong> (<code>branco</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-branco border btn-sm py-0 px-2 x-small test-tl-btn" data-slug="branco">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="branco">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="cinza-nevoa" data-search="cinza névoa cinza-nevoa #dee2e6 plus — neutros / escala de cinza">
+            <span class="timeline-icon text-bg-cinza-nevoa tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">16:52 · #dee2e6</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-cinza-nevoa tl-node-badge">Cinza Névoa</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-cinza-nevoa</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Cinza Névoa</strong> (<code>cinza-nevoa</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-cinza-nevoa btn-sm py-0 px-2 x-small test-tl-btn" data-slug="cinza-nevoa">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="cinza-nevoa">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="cinza-prata" data-search="cinza prata cinza-prata #b4bcc2 plus — neutros / escala de cinza">
+            <span class="timeline-icon text-bg-cinza-prata tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4H2zm.5 2a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm9 2.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">16:59 · #b4bcc2</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-cinza-prata tl-node-badge">Cinza Prata</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-cinza-prata</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Cinza Prata</strong> (<code>cinza-prata</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-cinza-prata btn-sm py-0 px-2 x-small test-tl-btn" data-slug="cinza-prata">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="cinza-prata">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="cinza-concreto" data-search="cinza concreto cinza-concreto #95a5a6 plus — neutros / escala de cinza">
+            <span class="timeline-icon text-bg-cinza-concreto tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.105l4.708-2.897L1 5.383v5.722z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">16:06 · #95a5a6</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-cinza-concreto tl-node-badge">Cinza Concreto</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-cinza-concreto</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Cinza Concreto</strong> (<code>cinza-concreto</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-cinza-concreto btn-sm py-0 px-2 x-small test-tl-btn" data-slug="cinza-concreto">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="cinza-concreto">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="cinza-chumbo-claro" data-search="cinza chumbo claro cinza-chumbo-claro #7b8a8b plus — neutros / escala de cinza">
+            <span class="timeline-icon text-bg-cinza-chumbo-claro tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">16:13 · #7b8a8b</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-cinza-chumbo-claro tl-node-badge">Cinza Chumbo Claro</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-cinza-chumbo-claro</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Cinza Chumbo Claro</strong> (<code>cinza-chumbo-claro</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-cinza-chumbo-claro btn-sm py-0 px-2 x-small test-tl-btn" data-slug="cinza-chumbo-claro">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="cinza-chumbo-claro">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="cinza-grafite" data-search="cinza grafite cinza-grafite #343a40 plus — neutros / escala de cinza">
+            <span class="timeline-icon text-bg-cinza-grafite tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.678 11.894a1 1 0 0 1 .287.801 10.97 10.97 0 0 1-.398 2c1.395-.323 2.247-.697 2.634-.893a1 1 0 0 1 .71-.074A8.06 8.06 0 0 0 8 14c3.996 0 7-2.807 7-6 0-3.192-3.004-6-7-6S1 4.808 1 8c0 1.468.617 2.83 1.678 3.894z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">17:20 · #343a40</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-cinza-grafite tl-node-badge">Cinza Grafite</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-cinza-grafite</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Cinza Grafite</strong> (<code>cinza-grafite</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-cinza-grafite btn-sm py-0 px-2 x-small test-tl-btn" data-slug="cinza-grafite">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="cinza-grafite">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="cinza-onix" data-search="cinza ônix cinza-onix #212529 plus — neutros / escala de cinza">
+            <span class="timeline-icon text-bg-cinza-onix tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.752 6.193c.599.6 1.73.437 2.528-.362.798-.799.96-1.932.362-2.531-.599-.6-1.73-.438-2.528.361-.798.8-.96 1.933-.362 2.532z"/><path d="M15.811 3.312c-.363 1.534-1.334 3.626-3.64 6.218l-.24 2.408a2.56 2.56 0 0 1-.732 1.526L8.817 15.85a.51.51 0 0 1-.867-.434l.27-1.899c.04-.28-.013-.593-.131-.956a9.42 9.42 0 0 0-.249-.657l-.082-.202c-.815-.197-1.578-.662-2.191-1.277-.614-.615-1.079-1.379-1.275-2.195l-.203-.083a9.556 9.556 0 0 0-.655-.248c-.363-.119-.675-.172-.955-.132l-1.896.27A.51.51 0 0 1 .15 7.17l2.382-2.386c.41-.41.947-.67 1.524-.734h.006l2.4-.238C9.005 1.55 11.087.582 12.623.208c.89-.217 1.59-.232 2.08-.188.244.023.435.06.57.093.067.017.12.033.16.045.184.06.279.13.351.295l.029.073a3.475 3.475 0 0 1 .157.721c.055.485.051 1.178-.159 2.065z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">17:27 · #212529</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-cinza-onix tl-node-badge">Cinza Ônix</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-cinza-onix</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Cinza Ônix</strong> (<code>cinza-onix</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-cinza-onix btn-sm py-0 px-2 x-small test-tl-btn" data-slug="cinza-onix">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="cinza-onix">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-color-node" data-cat="plus" data-slug="preto" data-search="preto preto #000000 plus — neutros / escala de cinza">
+            <span class="timeline-icon text-bg-preto tl-node-icon"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg></span>
+            <div class="timeline-item tl-node-card">
+              <span class="time font-monospace">17:34 · #000000</span>
+              <h3 class="timeline-header d-flex flex-wrap align-items-center gap-2">
+                <span class="badge text-bg-preto tl-node-badge">Preto</span>
+                <code class="x-small fw-normal text-body-secondary tl-node-cls">.text-bg-preto</code>
+              </h3>
+              <div class="timeline-body py-2 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-body-secondary">Evento de exemplo estilizado com a cor <strong>Preto</strong> (<code>preto</code>).</span>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-preto btn-sm py-0 px-2 x-small test-tl-btn" data-slug="preto">Usar no Construtor</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-tl-btn" data-slug="preto">Copiar HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <span class="timeline-icon text-bg-dark"><svg fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/></svg></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="copyFeedback" class="copy-feedback badge text-bg-dark px-3 py-2 shadow">Copiado!</div>
+
+  <script src="static/bs/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const COLORS = {"orange": {"name": "Orange", "hex": "#c84e10", "tb": "text-bg-orange", "grad": "bg-gradient-orange", "lightBdr": false}, "amber": {"name": "Amber", "hex": "#a56710", "tb": "text-bg-amber", "grad": "bg-gradient-amber", "lightBdr": false}, "olive": {"name": "Olive", "hex": "#5f7f0f", "tb": "text-bg-olive", "grad": "bg-gradient-olive", "lightBdr": false}, "teal": {"name": "Teal", "hex": "#12827d", "tb": "text-bg-teal", "grad": "bg-gradient-teal", "lightBdr": false}, "sky": {"name": "Sky", "hex": "#127caf", "tb": "text-bg-sky", "grad": "bg-gradient-sky", "lightBdr": false}, "indigo": {"name": "Indigo", "hex": "#6f60ea", "tb": "text-bg-indigo", "grad": "bg-gradient-indigo", "lightBdr": false}, "violet": {"name": "Violet", "hex": "#9553db", "tb": "text-bg-violet", "grad": "bg-gradient-violet", "lightBdr": false}, "fuchsia": {"name": "Fuchsia", "hex": "#b347be", "tb": "text-bg-fuchsia", "grad": "bg-gradient-fuchsia", "lightBdr": false}, "pink": {"name": "Pink", "hex": "#cd388d", "tb": "text-bg-pink", "grad": "bg-gradient-pink", "lightBdr": false}, "navy": {"name": "Navy", "hex": "#1d2d4c", "tb": "text-bg-navy", "grad": "bg-gradient-navy", "lightBdr": false}, "steel": {"name": "Steel", "hex": "#3a4860", "tb": "text-bg-steel", "grad": "bg-gradient-steel", "lightBdr": false}, "slate": {"name": "Slate", "hex": "#566577", "tb": "text-bg-slate", "grad": "bg-gradient-slate", "lightBdr": false}, "graphite": {"name": "Graphite", "hex": "#32363c", "tb": "text-bg-graphite", "grad": "bg-gradient-graphite", "lightBdr": false}, "midnight": {"name": "Midnight", "hex": "#1e1d2d", "tb": "text-bg-midnight", "grad": "bg-gradient-midnight", "lightBdr": false}, "lightblue": {"name": "Lightblue", "hex": "#3c8dbc", "tb": "text-bg-lightblue", "grad": "bg-gradient-lightblue", "lightBdr": false}, "lime": {"name": "Lime", "hex": "#01ff70", "tb": "text-bg-lime", "grad": "bg-gradient-lime", "lightBdr": false}, "maroon": {"name": "Maroon", "hex": "#d81b60", "tb": "text-bg-maroon", "grad": "bg-gradient-maroon", "lightBdr": false}, "blue": {"name": "Blue", "hex": "#007bff", "tb": "text-bg-blue", "grad": "bg-gradient-blue", "lightBdr": false}, "purple": {"name": "Purple", "hex": "#6f42c1", "tb": "text-bg-purple", "grad": "bg-gradient-purple", "lightBdr": false}, "red": {"name": "Red", "hex": "#dc3545", "tb": "text-bg-red", "grad": "bg-gradient-red", "lightBdr": false}, "yellow": {"name": "Yellow", "hex": "#ffc107", "tb": "text-bg-yellow", "grad": "bg-gradient-yellow", "lightBdr": false}, "green": {"name": "Green", "hex": "#28a745", "tb": "text-bg-green", "grad": "bg-gradient-green", "lightBdr": false}, "cyan": {"name": "Cyan", "hex": "#17a2b8", "tb": "text-bg-cyan", "grad": "bg-gradient-cyan", "lightBdr": false}, "gray": {"name": "Gray", "hex": "#6c757d", "tb": "text-bg-gray", "grad": "bg-gradient-gray", "lightBdr": false}, "gray-dark": {"name": "Gray Dark", "hex": "#343a40", "tb": "text-bg-gray-dark", "grad": "bg-gradient-gray-dark", "lightBdr": false}, "gray-light": {"name": "Gray Light", "hex": "#f2f4f5", "tb": "text-bg-gray-light", "grad": "bg-gradient-gray-light", "lightBdr": true}, "white": {"name": "White", "hex": "#ffffff", "tb": "text-bg-white", "grad": "bg-gradient-white", "lightBdr": true}, "black": {"name": "Black", "hex": "#000000", "tb": "bg-black text-white", "grad": "bg-black bg-gradient text-white", "lightBdr": false}, "coral-vibrante": {"name": "Coral Vibrante", "hex": "#ff7851", "tb": "text-bg-coral-vibrante", "grad": "bg-gradient-coral-vibrante", "lightBdr": false}, "coral-rosado": {"name": "Coral Rosado", "hex": "#eb6864", "tb": "text-bg-coral-rosado", "grad": "bg-gradient-coral-rosado", "lightBdr": false}, "vermelho-tomate": {"name": "Vermelho Tomate", "hex": "#ff4136", "tb": "text-bg-vermelho-tomate", "grad": "bg-gradient-vermelho-tomate", "lightBdr": false}, "carmesim-classico": {"name": "Carmesim Clássico", "hex": "#dc3545", "tb": "text-bg-carmesim-classico", "grad": "bg-gradient-carmesim-classico", "lightBdr": false}, "vermelho-cinabrio": {"name": "Vermelho Cinábrio", "hex": "#df382c", "tb": "text-bg-vermelho-cinabrio", "grad": "bg-gradient-vermelho-cinabrio", "lightBdr": false}, "vermelho-sangue": {"name": "Vermelho Sangue", "hex": "#cc0000", "tb": "text-bg-vermelho-sangue", "grad": "bg-gradient-vermelho-sangue", "lightBdr": false}, "damasco-dourado": {"name": "Damasco Dourado", "hex": "#f0ad4e", "tb": "text-bg-damasco-dourado", "grad": "bg-gradient-damasco-dourado", "lightBdr": false}, "laranja-vibrante": {"name": "Laranja Vibrante", "hex": "#fd7e14", "tb": "text-bg-laranja-vibrante", "grad": "bg-gradient-laranja-vibrante", "lightBdr": false}, "laranja-chama": {"name": "Laranja Chama", "hex": "#e95420", "tb": "text-bg-laranja-chama", "grad": "bg-gradient-laranja-chama", "lightBdr": false}, "laranja-ambar": {"name": "Laranja Âmbar", "hex": "#ff9800", "tb": "text-bg-laranja-ambar", "grad": "bg-gradient-laranja-ambar", "lightBdr": false}, "laranja-terracota": {"name": "Laranja Terracota", "hex": "#df6919", "tb": "text-bg-laranja-terracota", "grad": "bg-gradient-laranja-terracota", "lightBdr": false}, "laranja-ocre": {"name": "Laranja Ocre", "hex": "#d9831f", "tb": "text-bg-laranja-ocre", "grad": "bg-gradient-laranja-ocre", "lightBdr": false}, "amarelo-limao": {"name": "Amarelo Limão", "hex": "#f5e625", "tb": "text-bg-amarelo-limao", "grad": "bg-gradient-amarelo-limao", "lightBdr": false}, "amarelo-ambar": {"name": "Amarelo Âmbar", "hex": "#ffc107", "tb": "text-bg-amarelo-ambar", "grad": "bg-gradient-amarelo-ambar", "lightBdr": false}, "amarelo-mostarda": {"name": "Amarelo Mostarda", "hex": "#b58900", "tb": "text-bg-amarelo-mostarda", "grad": "bg-gradient-amarelo-mostarda", "lightBdr": false}, "verde-menta-neon": {"name": "Verde Menta Neon", "hex": "#3cf281", "tb": "text-bg-verde-menta-neon", "grad": "bg-gradient-verde-menta-neon", "lightBdr": false}, "verde-pistache": {"name": "Verde Pistache", "hex": "#93c54b", "tb": "text-bg-verde-pistache", "grad": "bg-gradient-verde-pistache", "lightBdr": false}, "verde-primavera": {"name": "Verde Primavera", "hex": "#4bbf73", "tb": "text-bg-verde-primavera", "grad": "bg-gradient-verde-primavera", "lightBdr": false}, "verde-maca": {"name": "Verde Maçã", "hex": "#73a839", "tb": "text-bg-verde-maca", "grad": "bg-gradient-verde-maca", "lightBdr": false}, "verde-floresta-claro": {"name": "Verde Floresta Claro", "hex": "#28a745", "tb": "text-bg-verde-floresta-claro", "grad": "bg-gradient-verde-floresta-claro", "lightBdr": false}, "verde-lima-vivo": {"name": "Verde Lima Vivo", "hex": "#3fb618", "tb": "text-bg-verde-lima-vivo", "grad": "bg-gradient-verde-lima-vivo", "lightBdr": false}, "verde-musgo": {"name": "Verde Musgo", "hex": "#469408", "tb": "text-bg-verde-musgo", "grad": "bg-gradient-verde-musgo", "lightBdr": false}, "turquesa-neon": {"name": "Turquesa Neon", "hex": "#32fbe2", "tb": "text-bg-turquesa-neon", "grad": "bg-gradient-turquesa-neon", "lightBdr": false}, "verde-agua-classico": {"name": "Verde-água Clássico", "hex": "#20c997", "tb": "text-bg-verde-agua-classico", "grad": "bg-gradient-verde-agua-classico", "lightBdr": false}, "verde-mar": {"name": "Verde-mar", "hex": "#2aa198", "tb": "text-bg-verde-mar", "grad": "bg-gradient-verde-mar", "lightBdr": false}, "azul-ceu-claro": {"name": "Azul Céu Claro", "hex": "#75caeb", "tb": "text-bg-azul-ceu-claro", "grad": "bg-gradient-azul-ceu-claro", "lightBdr": false}, "azul-celeste": {"name": "Azul Celeste", "hex": "#29abe0", "tb": "text-bg-azul-celeste", "grad": "bg-gradient-azul-celeste", "lightBdr": false}, "ciano-petroleo-claro": {"name": "Ciano Petróleo Claro", "hex": "#17a2b8", "tb": "text-bg-ciano-petroleo-claro", "grad": "bg-gradient-ciano-petroleo-claro", "lightBdr": false}, "azul-ceruleo-escuro": {"name": "Azul Cerúleo Escuro", "hex": "#008cba", "tb": "text-bg-azul-ceruleo-escuro", "grad": "bg-gradient-azul-ceruleo-escuro", "lightBdr": false}, "azul-pervinca": {"name": "Azul Pervinca", "hex": "#686dc3", "tb": "text-bg-azul-pervinca", "grad": "bg-gradient-azul-pervinca", "lightBdr": false}, "azul-royal-vivo": {"name": "Azul Royal Vivo", "hex": "#3459e6", "tb": "text-bg-azul-royal-vivo", "grad": "bg-gradient-azul-royal-vivo", "lightBdr": false}, "azul-material": {"name": "Azul Material", "hex": "#2196f3", "tb": "text-bg-azul-material", "grad": "bg-gradient-azul-material", "lightBdr": false}, "azul-eletrico": {"name": "Azul Elétrico", "hex": "#007bff", "tb": "text-bg-azul-eletrico", "grad": "bg-gradient-azul-eletrico", "lightBdr": false}, "azul-jeans": {"name": "Azul Jeans", "hex": "#446e9b", "tb": "text-bg-azul-jeans", "grad": "bg-gradient-azul-jeans", "lightBdr": false}, "azul-cadete": {"name": "Azul Cadete", "hex": "#375a7f", "tb": "text-bg-azul-cadete", "grad": "bg-gradient-azul-cadete", "lightBdr": false}, "azul-meia-noite": {"name": "Azul Meia-noite", "hex": "#2c3e50", "tb": "text-bg-azul-meia-noite", "grad": "bg-gradient-azul-meia-noite", "lightBdr": false}, "azul-marinho-profundo": {"name": "Azul Marinho Profundo", "hex": "#033c73", "tb": "text-bg-azul-marinho-profundo", "grad": "bg-gradient-azul-marinho-profundo", "lightBdr": false}, "roxo-ametista": {"name": "Roxo Ametista", "hex": "#9954bb", "tb": "text-bg-roxo-ametista", "grad": "bg-gradient-roxo-ametista", "lightBdr": false}, "indigo-classico": {"name": "Índigo Clássico", "hex": "#6f42c1", "tb": "text-bg-indigo-classico", "grad": "bg-gradient-indigo-classico", "lightBdr": false}, "violeta-eletrico": {"name": "Violeta Elétrico", "hex": "#6610f2", "tb": "text-bg-violeta-eletrico", "grad": "bg-gradient-violeta-eletrico", "lightBdr": false}, "roxo-purpura": {"name": "Roxo Púrpura", "hex": "#9c27b0", "tb": "text-bg-roxo-purpura", "grad": "bg-gradient-roxo-purpura", "lightBdr": false}, "roxo-real": {"name": "Roxo Real", "hex": "#593196", "tb": "text-bg-roxo-real", "grad": "bg-gradient-roxo-real", "lightBdr": false}, "roxo-berinjela": {"name": "Roxo Berinjela", "hex": "#613d7c", "tb": "text-bg-roxo-berinjela", "grad": "bg-gradient-roxo-berinjela", "lightBdr": false}, "rosa-morango": {"name": "Rosa Morango", "hex": "#fc346f", "tb": "text-bg-rosa-morango", "grad": "bg-gradient-rosa-morango", "lightBdr": false}, "rosa-choque": {"name": "Rosa Choque", "hex": "#e83e8c", "tb": "text-bg-rosa-choque", "grad": "bg-gradient-rosa-choque", "lightBdr": false}, "magenta-neon": {"name": "Magenta Neon", "hex": "#ea39b8", "tb": "text-bg-magenta-neon", "grad": "bg-gradient-magenta-neon", "lightBdr": false}, "vinho-borgonha": {"name": "Vinho Borgonha", "hex": "#772953", "tb": "text-bg-vinho-borgonha", "grad": "bg-gradient-vinho-borgonha", "lightBdr": false}, "branco": {"name": "Branco", "hex": "#ffffff", "tb": "text-bg-branco", "grad": "bg-gradient-branco", "lightBdr": true}, "cinza-nevoa": {"name": "Cinza Névoa", "hex": "#dee2e6", "tb": "text-bg-cinza-nevoa", "grad": "bg-gradient-cinza-nevoa", "lightBdr": false}, "cinza-prata": {"name": "Cinza Prata", "hex": "#b4bcc2", "tb": "text-bg-cinza-prata", "grad": "bg-gradient-cinza-prata", "lightBdr": false}, "cinza-concreto": {"name": "Cinza Concreto", "hex": "#95a5a6", "tb": "text-bg-cinza-concreto", "grad": "bg-gradient-cinza-concreto", "lightBdr": false}, "cinza-chumbo-claro": {"name": "Cinza Chumbo Claro", "hex": "#7b8a8b", "tb": "text-bg-cinza-chumbo-claro", "grad": "bg-gradient-cinza-chumbo-claro", "lightBdr": false}, "cinza-grafite": {"name": "Cinza Grafite", "hex": "#343a40", "tb": "text-bg-cinza-grafite", "grad": "bg-gradient-cinza-grafite", "lightBdr": false}, "cinza-onix": {"name": "Cinza Ônix", "hex": "#212529", "tb": "text-bg-cinza-onix", "grad": "bg-gradient-cinza-onix", "lightBdr": false}, "preto": {"name": "Preto", "hex": "#000000", "tb": "text-bg-preto", "grad": "bg-gradient-preto", "lightBdr": false}};
+    const ICONS = {"mail": "<svg fill=\"currentColor\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.105l4.708-2.897L1 5.383v5.722z\"/></svg>", "user": "<svg fill=\"currentColor\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z\"/></svg>", "chat": "<svg fill=\"currentColor\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2.678 11.894a1 1 0 0 1 .287.801 10.97 10.97 0 0 1-.398 2c1.395-.323 2.247-.697 2.634-.893a1 1 0 0 1 .71-.074A8.06 8.06 0 0 0 8 14c3.996 0 7-2.807 7-6 0-3.192-3.004-6-7-6S1 4.808 1 8c0 1.468.617 2.83 1.678 3.894z\"/></svg>", "rocket": "<svg fill=\"currentColor\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M9.752 6.193c.599.6 1.73.437 2.528-.362.798-.799.96-1.932.362-2.531-.599-.6-1.73-.438-2.528.361-.798.8-.96 1.933-.362 2.532z\"/><path d=\"M15.811 3.312c-.363 1.534-1.334 3.626-3.64 6.218l-.24 2.408a2.56 2.56 0 0 1-.732 1.526L8.817 15.85a.51.51 0 0 1-.867-.434l.27-1.899c.04-.28-.013-.593-.131-.956a9.42 9.42 0 0 0-.249-.657l-.082-.202c-.815-.197-1.578-.662-2.191-1.277-.614-.615-1.079-1.379-1.275-2.195l-.203-.083a9.556 9.556 0 0 0-.655-.248c-.363-.119-.675-.172-.955-.132l-1.896.27A.51.51 0 0 1 .15 7.17l2.382-2.386c.41-.41.947-.67 1.524-.734h.006l2.4-.238C9.005 1.55 11.087.582 12.623.208c.89-.217 1.59-.232 2.08-.188.244.023.435.06.57.093.067.017.12.033.16.045.184.06.279.13.351.295l.029.073a3.475 3.475 0 0 1 .157.721c.055.485.051 1.178-.159 2.065z\"/></svg>", "check": "<svg fill=\"currentColor\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z\"/></svg>", "camera": "<svg fill=\"currentColor\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M10.5 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z\"/><path d=\"M2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4H2zm.5 2a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm9 2.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z\"/></svg>", "clock": "<svg fill=\"currentColor\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z\"/><path d=\"M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z\"/></svg>"};
+
+    // Theme toggle
+    const htmlEl = document.documentElement;
+    const toggleThemeBtn = document.getElementById('toggleTheme');
+    toggleThemeBtn.addEventListener('click', () => {
+      const isDark = htmlEl.getAttribute('data-bs-theme') === 'dark';
+      htmlEl.setAttribute('data-bs-theme', isDark ? 'light' : 'dark');
+      toggleThemeBtn.textContent = isDark ? 'Alternar Tema Escuro' : 'Alternar Tema Claro';
+      toggleThemeBtn.className = isDark ? 'btn btn-dark btn-sm' : 'btn btn-light btn-sm';
+    });
+
+    // Copy feedback
+    const copyFeedback = document.getElementById('copyFeedback');
+    let feedbackTimer = null;
+    function showFeedback(msg) {
+      copyFeedback.textContent = msg;
+      copyFeedback.classList.add('show');
+      clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(() => copyFeedback.classList.remove('show'), 1800);
+    }
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showFeedback(label || 'HTML copiado!');
+      } catch {
+        showFeedback('Não foi possível copiar');
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function buildTimelineEventHtml(slug, iconKey, style, dateTxt, timeTxt, titleTxt, bodyTxt, includeWrapper) {
+      const info = COLORS[slug];
+      const safeDate = escapeHtml(dateTxt || '01 Dez. 2026');
+      const safeTime = escapeHtml(timeTxt || '11:35');
+      const safeTitle = escapeHtml(titleTxt || info.name);
+      const safeBody = escapeHtml(bodyTxt || 'Descrição do evento na timeline.');
+      const bdr = info.lightBdr ? ' border' : '';
+      const colorCls = style === 'gradient' ? info.grad : info.tb;
+
+      const itemExtra = style === 'border' ? ` border-start border-4 border-${slug}` : '';
+      const hdrCls = style === 'header' ? `timeline-header ${colorCls}` : 'timeline-header';
+      const timeCls = style === 'header' ? 'time text-reset opacity-75' : 'time';
+
+      const nodeHtml =
+`  <div>
+    <span class="timeline-icon ${colorCls}${bdr}">${ICONS[iconKey]}</span>
+    <div class="timeline-item${itemExtra}">
+      <span class="${timeCls}">${safeTime}</span>
+      <h3 class="${hdrCls}">${safeTitle}</h3>
+      <div class="timeline-body small">${safeBody}</div>
+      <div class="timeline-footer">
+        <button type="button" class="btn btn-${slug}${bdr} btn-sm py-0">Detalhes</button>
+      </div>
+    </div>
+  </div>`;
+
+      if (!includeWrapper) return nodeHtml;
+      return `<div class="timeline mb-0">\n  <div class="time-label"><span class="${colorCls}${bdr}">${safeDate}</span></div>\n${nodeHtml}\n</div>`;
+    }
+
+    // 1. Playground
+    const pgColor = document.getElementById('pgColor');
+    const pgIcon = document.getElementById('pgIcon');
+    const pgStyle = document.getElementById('pgStyle');
+    const pgDate = document.getElementById('pgDate');
+    const pgTime = document.getElementById('pgTime');
+    const pgTitle = document.getElementById('pgTitle');
+    const pgBody = document.getElementById('pgBody');
+    const pgPreview = document.getElementById('pgPreview');
+    const pgCode = document.getElementById('pgCode');
+    const addBtn = document.getElementById('addToLiveTimeline');
+    const customAnchor = document.getElementById('customTimelineAnchor');
+    const clearCustomBtn = document.getElementById('clearCustomEvents');
+
+    function renderPlayground() {
+      const slug = pgColor.value;
+      const info = COLORS[slug];
+      const bdr = info.lightBdr ? ' border' : '';
+      addBtn.className = `btn btn-${slug}${bdr} btn-sm fw-semibold`;
+      const htmlStr = buildTimelineEventHtml(
+        slug, pgIcon.value, pgStyle.value, pgDate.value, pgTime.value, pgTitle.value, pgBody.value, true
+      );
+      pgPreview.innerHTML = htmlStr;
+      pgCode.textContent = htmlStr;
+    }
+
+    [pgColor, pgIcon, pgStyle, pgDate, pgTime, pgTitle, pgBody].forEach(el => {
+      el.addEventListener('input', renderPlayground);
+      el.addEventListener('change', renderPlayground);
+    });
+
+    document.getElementById('copyPgHtml').addEventListener('click', () => copyText(pgCode.textContent, 'HTML da Timeline copiado!'));
+
+    addBtn.addEventListener('click', () => {
+      const nodeHtml = buildTimelineEventHtml(
+        pgColor.value, pgIcon.value, pgStyle.value, pgDate.value, pgTime.value, pgTitle.value, pgBody.value, false
+      );
+      const tmp = document.createElement('div');
+      tmp.innerHTML = nodeHtml.trim();
+      const el = tmp.firstElementChild;
+      el.classList.add('custom-added-event');
+      customAnchor.insertAdjacentElement('afterend', el);
+      clearCustomBtn.classList.remove('d-none');
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showFeedback('Evento adicionado na Timeline do Projeto!');
+    });
+
+    clearCustomBtn.addEventListener('click', () => {
+      document.querySelectorAll('.custom-added-event').forEach(el => el.remove());
+      clearCustomBtn.classList.add('d-none');
+      showFeedback('Eventos adicionados removidos.');
+    });
+
+    renderPlayground();
+
+    // 3. Gallery style switcher
+    let galleryStyle = 'classic';
+    const galleryNodes = Array.from(document.querySelectorAll('.tl-color-node'));
+    const familyGroups = Array.from(document.querySelectorAll('.tl-family-group'));
+
+    function applyGalleryStyle(mode) {
+      galleryStyle = mode;
+      galleryNodes.forEach(node => {
+        const slug = node.dataset.slug;
+        const info = COLORS[slug];
+        const bdr = info.lightBdr ? 'border' : '';
+        const colorCls = mode === 'gradient' ? info.grad : info.tb;
+
+        const icon = node.querySelector('.tl-node-icon');
+        const card = node.querySelector('.tl-node-card');
+        const badge = node.querySelector('.tl-node-badge');
+        const clsLbl = node.querySelector('.tl-node-cls');
+
+        icon.className = `timeline-icon ${colorCls} ${bdr} tl-node-icon`;
+        badge.className = `badge ${colorCls} ${bdr} tl-node-badge`;
+        card.className = 'timeline-item tl-node-card';
+        if (mode === 'border') {
+          card.classList.add('border-start', 'border-4', `border-${slug}`);
+        }
+        clsLbl.textContent = '.' + colorCls.split(' ').join(' .');
+      });
+    }
+
+    document.querySelectorAll('#galleryStyleBtns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#galleryStyleBtns button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyGalleryStyle(btn.dataset.style);
+      });
+    });
+
+    document.querySelectorAll('.test-tl-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const slug = btn.dataset.slug;
+        pgColor.value = slug;
+        pgStyle.value = galleryStyle;
+        pgTitle.value = `Marco usando ${COLORS[slug].name}`;
+        renderPlayground();
+        pgPreview.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showFeedback(`Cor "${COLORS[slug].name}" carregada no Construtor!`);
+      });
+    });
+
+    document.querySelectorAll('.copy-tl-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const slug = btn.dataset.slug;
+        const info = COLORS[slug];
+        const snippet = buildTimelineEventHtml(
+          slug, 'rocket', galleryStyle, '01 Dez. 2026', '11:35', info.name, `Evento na timeline usando ${info.name} (${info.hex}).`, true
+        );
+        copyText(snippet, `Timeline "${info.name}" copiada!`);
+      });
+    });
+
+    // Search & category filter
+    const searchInput = document.getElementById('searchInput');
+    const galleryCounter = document.getElementById('galleryCounter');
+    let activeCat = 'all';
+
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      let visibleTotal = 0;
+
+      galleryNodes.forEach(node => {
+        const matchCat = activeCat === 'all' || node.dataset.cat === activeCat;
+        const matchText = !q || node.dataset.search.includes(q);
+        const show = matchCat && matchText;
+        node.classList.toggle('d-none', !show);
+        if (show) visibleTotal++;
+      });
+
+      familyGroups.forEach(group => {
+        const visibleInGroup = group.querySelectorAll('.tl-color-node:not(.d-none)').length;
+        group.classList.toggle('d-none', visibleInGroup === 0);
+        const badge = group.querySelector('.tl-fam-count');
+        if (badge) badge.textContent = visibleInGroup;
+      });
+
+      galleryCounter.textContent = `${visibleTotal} ${visibleTotal === 1 ? 'cor visível' : 'cores visíveis'}`;
+    }
+
+    searchInput.addEventListener('input', applyFilter);
+    document.querySelectorAll('#catFilters button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#catFilters button').forEach(b => {
+          b.classList.remove('btn-primary', 'active');
+          b.classList.add('btn-outline-secondary');
+        });
+        btn.classList.remove('btn-outline-secondary');
+        btn.classList.add('btn-primary', 'active');
+        activeCat = btn.dataset.filter;
+        applyFilter();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplos de Ribbons (AdminLTE 4) — AdminLTE Colors Plus (83 Cores)</title>
+  <link rel="stylesheet" href="static/bs/css/bootstrap.min.css">
+  <link rel="stylesheet" href="static/bs-5.3.8-lr/adminlte-colors-plus.css">
+  <style>
+    body {
+      padding-bottom: 4rem;
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 0.375rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .x-small {
+      font-size: 0.72rem;
+    }
+
+    /* ============================================================
+       AdminLTE v4 — Ribbon Component Styles
+       (Compatível com Bootstrap 5.3 + adminlte-colors-plus.css)
+       ============================================================ */
+    .ribbon-wrapper {
+      height: 70px;
+      overflow: hidden;
+      position: absolute;
+      right: -2px;
+      top: -2px;
+      width: 70px;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .ribbon-wrapper .ribbon {
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 100%;
+      padding: 0.375rem 0;
+      position: relative;
+      right: -2px;
+      text-align: center;
+      text-transform: uppercase;
+      top: 10px;
+      transform: rotate(45deg);
+      width: 90px;
+    }
+    .ribbon-wrapper .ribbon::before,
+    .ribbon-wrapper .ribbon::after {
+      border-left: 3px solid transparent;
+      border-right: 3px solid transparent;
+      border-top: 3px solid rgba(0, 0, 0, 0.35);
+      bottom: -3px;
+      content: "";
+      position: absolute;
+    }
+    .ribbon-wrapper .ribbon::before {
+      left: 0;
+    }
+    .ribbon-wrapper .ribbon::after {
+      right: 0;
+    }
+
+    /* Large Ribbon */
+    .ribbon-wrapper.ribbon-lg {
+      height: 120px;
+      width: 120px;
+    }
+    .ribbon-wrapper.ribbon-lg .ribbon {
+      font-size: 0.9rem;
+      padding: 0.45rem 0;
+      right: 0;
+      top: 26px;
+      width: 160px;
+    }
+
+    /* Extra Large Ribbon */
+    .ribbon-wrapper.ribbon-xl {
+      height: 180px;
+      width: 180px;
+    }
+    .ribbon-wrapper.ribbon-xl .ribbon {
+      font-size: 1.05rem;
+      padding: 0.55rem 0;
+      right: 4px;
+      top: 47px;
+      width: 240px;
+    }
+
+    /* Left-side mirrored Ribbon */
+    .ribbon-wrapper.ribbon-left {
+      left: -2px;
+      right: auto;
+    }
+    .ribbon-wrapper.ribbon-left .ribbon {
+      left: -18px;
+      right: auto;
+      transform: rotate(-45deg);
+    }
+    .ribbon-wrapper.ribbon-left.ribbon-lg .ribbon {
+      left: -40px;
+      top: 26px;
+    }
+    .ribbon-wrapper.ribbon-left.ribbon-xl .ribbon {
+      left: -62px;
+      top: 47px;
+    }
+
+    .code-box {
+      background: var(--bs-tertiary-bg);
+      border: 1px solid var(--bs-border-color);
+      font-family: var(--bs-font-monospace);
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-feedback {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1090;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .copy-feedback.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="py-4 border-bottom bg-body-tertiary mb-4">
+    <div class="container-xxl">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Ribbons (AdminLTE 4) com AdminLTE Colors Plus (83 Cores)</h1>
+          <p class="mb-0 text-body-secondary small">
+            Fitas diagonais de destaque <code>.ribbon-wrapper</code> + <code>.ribbon</code> nos tamanhos padrão, <code>.ribbon-lg</code> e <code>.ribbon-xl</code> com todas as 83 cores de <code>adminlte-colors-plus.css</code>.
+          </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="adminlte-colors-plus.html" class="btn btn-outline-primary btn-sm">Catálogo</a>
+          <a href="adminlte-cards-v4-cores.html" class="btn btn-outline-secondary btn-sm">Cards v4</a>
+          <a href="adminlte-small-box-cores.html" class="btn btn-outline-secondary btn-sm">Small Box</a>
+          <a href="adminlte-info-box-cores.html" class="btn btn-outline-secondary btn-sm">Info Box</a>
+          <a href="adminlte-badges-cores.html" class="btn btn-outline-secondary btn-sm">Badges</a>
+          <button type="button" id="toggleTheme" class="btn btn-dark btn-sm">Alternar Tema Escuro</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-xxl d-flex flex-column gap-5">
+
+    <!-- =========================================================
+         1. CONSTRUTOR INTERATIVO DE RIBBON
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-teal">1</span>
+        <h2 class="h4 fw-bold mb-0">Construtor Interativo de Ribbon</h2>
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="card-body d-flex flex-column gap-3">
+          <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-4">
+              <label for="pgColor" class="form-label small fw-bold mb-1">Cor do Ribbon (83 cores)</label>
+              <select id="pgColor" class="form-select form-select-sm"><optgroup label="AdminLTE v4 (14)">
+              <option value="orange">Orange (#c84e10)</option>
+              <option value="amber">Amber (#a56710)</option>
+              <option value="olive">Olive (#5f7f0f)</option>
+              <option value="teal" selected>Teal (#12827d)</option>
+              <option value="sky">Sky (#127caf)</option>
+              <option value="indigo">Indigo (#6f60ea)</option>
+              <option value="violet">Violet (#9553db)</option>
+              <option value="fuchsia">Fuchsia (#b347be)</option>
+              <option value="pink">Pink (#cd388d)</option>
+              <option value="navy">Navy (#1d2d4c)</option>
+              <option value="steel">Steel (#3a4860)</option>
+              <option value="slate">Slate (#566577)</option>
+              <option value="graphite">Graphite (#32363c)</option>
+              <option value="midnight">Midnight (#1e1d2d)</option>
+              </optgroup>
+              <optgroup label="AdminLTE 3 Compat (14)">
+              <option value="lightblue">Lightblue (#3c8dbc)</option>
+              <option value="lime">Lime (#01ff70)</option>
+              <option value="maroon">Maroon (#d81b60)</option>
+              <option value="blue">Blue (#007bff)</option>
+              <option value="purple">Purple (#6f42c1)</option>
+              <option value="red">Red (#dc3545)</option>
+              <option value="yellow">Yellow (#ffc107)</option>
+              <option value="green">Green (#28a745)</option>
+              <option value="cyan">Cyan (#17a2b8)</option>
+              <option value="gray">Gray (#6c757d)</option>
+              <option value="gray-dark">Gray Dark (#343a40)</option>
+              <option value="gray-light">Gray Light (#f2f4f5)</option>
+              <option value="white">White (#ffffff)</option>
+              <option value="black">Black (#000000)</option>
+              </optgroup>
+              <optgroup label="Plus — Vermelhos (6)">
+              <option value="coral-vibrante">Coral Vibrante (#ff7851)</option>
+              <option value="coral-rosado">Coral Rosado (#eb6864)</option>
+              <option value="vermelho-tomate">Vermelho Tomate (#ff4136)</option>
+              <option value="carmesim-classico">Carmesim Clássico (#dc3545)</option>
+              <option value="vermelho-cinabrio">Vermelho Cinábrio (#df382c)</option>
+              <option value="vermelho-sangue">Vermelho Sangue (#cc0000)</option>
+              </optgroup>
+              <optgroup label="Plus — Laranjas (6)">
+              <option value="damasco-dourado">Damasco Dourado (#f0ad4e)</option>
+              <option value="laranja-vibrante">Laranja Vibrante (#fd7e14)</option>
+              <option value="laranja-chama">Laranja Chama (#e95420)</option>
+              <option value="laranja-ambar">Laranja Âmbar (#ff9800)</option>
+              <option value="laranja-terracota">Laranja Terracota (#df6919)</option>
+              <option value="laranja-ocre">Laranja Ocre (#d9831f)</option>
+              </optgroup>
+              <optgroup label="Plus — Amarelos (3)">
+              <option value="amarelo-limao">Amarelo Limão (#f5e625)</option>
+              <option value="amarelo-ambar">Amarelo Âmbar (#ffc107)</option>
+              <option value="amarelo-mostarda">Amarelo Mostarda (#b58900)</option>
+              </optgroup>
+              <optgroup label="Plus — Verdes (7)">
+              <option value="verde-menta-neon">Verde Menta Neon (#3cf281)</option>
+              <option value="verde-pistache">Verde Pistache (#93c54b)</option>
+              <option value="verde-primavera">Verde Primavera (#4bbf73)</option>
+              <option value="verde-maca">Verde Maçã (#73a839)</option>
+              <option value="verde-floresta-claro">Verde Floresta Claro (#28a745)</option>
+              <option value="verde-lima-vivo">Verde Lima Vivo (#3fb618)</option>
+              <option value="verde-musgo">Verde Musgo (#469408)</option>
+              </optgroup>
+              <optgroup label="Plus — Verde-água / Teal (3)">
+              <option value="turquesa-neon">Turquesa Neon (#32fbe2)</option>
+              <option value="verde-agua-classico">Verde-água Clássico (#20c997)</option>
+              <option value="verde-mar">Verde-mar (#2aa198)</option>
+              </optgroup>
+              <optgroup label="Plus — Cianos (4)">
+              <option value="azul-ceu-claro">Azul Céu Claro (#75caeb)</option>
+              <option value="azul-celeste">Azul Celeste (#29abe0)</option>
+              <option value="ciano-petroleo-claro">Ciano Petróleo Claro (#17a2b8)</option>
+              <option value="azul-ceruleo-escuro">Azul Cerúleo Escuro (#008cba)</option>
+              </optgroup>
+              <optgroup label="Plus — Azuis (8)">
+              <option value="azul-pervinca">Azul Pervinca (#686dc3)</option>
+              <option value="azul-royal-vivo">Azul Royal Vivo (#3459e6)</option>
+              <option value="azul-material">Azul Material (#2196f3)</option>
+              <option value="azul-eletrico">Azul Elétrico (#007bff)</option>
+              <option value="azul-jeans">Azul Jeans (#446e9b)</option>
+              <option value="azul-cadete">Azul Cadete (#375a7f)</option>
+              <option value="azul-meia-noite">Azul Meia-noite (#2c3e50)</option>
+              <option value="azul-marinho-profundo">Azul Marinho Profundo (#033c73)</option>
+              </optgroup>
+              <optgroup label="Plus — Índigos e Roxos (6)">
+              <option value="roxo-ametista">Roxo Ametista (#9954bb)</option>
+              <option value="indigo-classico">Índigo Clássico (#6f42c1)</option>
+              <option value="violeta-eletrico">Violeta Elétrico (#6610f2)</option>
+              <option value="roxo-purpura">Roxo Púrpura (#9c27b0)</option>
+              <option value="roxo-real">Roxo Real (#593196)</option>
+              <option value="roxo-berinjela">Roxo Berinjela (#613d7c)</option>
+              </optgroup>
+              <optgroup label="Plus — Rosas e Magentas (4)">
+              <option value="rosa-morango">Rosa Morango (#fc346f)</option>
+              <option value="rosa-choque">Rosa Choque (#e83e8c)</option>
+              <option value="magenta-neon">Magenta Neon (#ea39b8)</option>
+              <option value="vinho-borgonha">Vinho Borgonha (#772953)</option>
+              </optgroup>
+              <optgroup label="Plus — Neutros / Escala de Cinza (8)">
+              <option value="branco">Branco (#ffffff)</option>
+              <option value="cinza-nevoa">Cinza Névoa (#dee2e6)</option>
+              <option value="cinza-prata">Cinza Prata (#b4bcc2)</option>
+              <option value="cinza-concreto">Cinza Concreto (#95a5a6)</option>
+              <option value="cinza-chumbo-claro">Cinza Chumbo Claro (#7b8a8b)</option>
+              <option value="cinza-grafite">Cinza Grafite (#343a40)</option>
+              <option value="cinza-onix">Cinza Ônix (#212529)</option>
+              <option value="preto">Preto (#000000)</option>
+              </optgroup></select>
+            </div>
+            <div class="col-6 col-md-2">
+              <label for="pgStyle" class="form-label small fw-bold mb-1">Estilo</label>
+              <select id="pgStyle" class="form-select form-select-sm">
+                <option value="solid" selected>Sólido (.text-bg-*)</option>
+                <option value="gradient">Gradiente (.bg-gradient-*)</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-2">
+              <label for="pgSize" class="form-label small fw-bold mb-1">Tamanho</label>
+              <select id="pgSize" class="form-select form-select-sm">
+                <option value="md">Padrão (70px)</option>
+                <option value="lg" selected>Grande (.ribbon-lg)</option>
+                <option value="xl">Extra (.ribbon-xl)</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-2">
+              <label for="pgPos" class="form-label small fw-bold mb-1">Canto</label>
+              <select id="pgPos" class="form-select form-select-sm">
+                <option value="right" selected>Superior Direito</option>
+                <option value="left">Superior Esquerdo</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-2">
+              <label for="pgCardBg" class="form-label small fw-bold mb-1">Fundo do Bloco</label>
+              <select id="pgCardBg" class="form-select form-select-sm">
+                <option value="body" selected>Neutro (bg-body)</option>
+                <option value="dark">Escuro (bg-dark)</option>
+                <option value="tinted">Suave (10% + borda)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-4">
+              <label for="pgText" class="form-label small fw-bold mb-1">Texto da Fita</label>
+              <input type="text" id="pgText" class="form-control form-control-sm" value="DESTAQUE" maxlength="16">
+            </div>
+            <div class="col-12 col-md-8 d-flex flex-wrap gap-1">
+              <button type="button" class="btn btn-outline-secondary btn-sm py-0 quick-txt" data-txt="NOVO">NOVO</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm py-0 quick-txt" data-txt="POPULAR">POPULAR</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm py-0 quick-txt" data-txt="-30% OFF">-30% OFF</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm py-0 quick-txt" data-txt="BETA">BETA</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm py-0 quick-txt" data-txt="PRO">PRO</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm py-0 quick-txt" data-txt="EXCLUSIVO">EXCLUSIVO</button>
+            </div>
+          </div>
+
+          <div class="rounded-2 border p-4 d-flex justify-content-center" style="background: var(--bs-tertiary-bg);">
+            <div id="pgPreview" class="w-100" style="max-width: 440px;"></div>
+          </div>
+
+          <div>
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="small fw-bold text-body-secondary">Código HTML (AdminLTE 4)</span>
+              <button type="button" id="copyPgHtml" class="btn btn-sm btn-outline-secondary py-0">Copiar HTML</button>
+            </div>
+            <pre id="pgCode" class="code-box p-3 rounded-1 mb-0"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. TAMANHOS & CENÁRIOS PRÁTICOS DE INTERFACE
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-indigo">2</span>
+        <h2 class="h4 fw-bold mb-0">Tamanhos (<code>default</code>, <code>.ribbon-lg</code>, <code>.ribbon-xl</code>) &amp; Casos de Uso</h2>
+      </div>
+
+      <!-- Sizes Row -->
+      <div class="row g-4 mb-4">
+        <div class="col-12 col-md-4">
+          <div class="position-relative p-4 bg-body border rounded-2 shadow-sm" style="min-height: 195px;">
+            <div class="ribbon-wrapper">
+              <div class="ribbon text-bg-teal">Novo</div>
+            </div>
+            <h3 class="h6 fw-bold mb-2">Ribbon Padrão</h3>
+            <p class="small text-body-secondary mb-2">Usa <code>.ribbon-wrapper</code> (70×70px) com <code>.ribbon .text-bg-teal</code>.</p>
+            <span class="badge text-bg-teal">Compacto</span>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="position-relative p-4 bg-body border rounded-2 shadow-sm" style="min-height: 195px;">
+            <div class="ribbon-wrapper ribbon-lg">
+              <div class="ribbon text-bg-indigo">Popular</div>
+            </div>
+            <h3 class="h6 fw-bold mb-2">Ribbon Grande (<code>.ribbon-lg</code>)</h3>
+            <p class="small text-body-secondary mb-2">Usa <code>.ribbon-wrapper.ribbon-lg</code> (120×120px) com <code>.text-bg-indigo</code>.</p>
+            <span class="badge text-bg-indigo">Equilibrado</span>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="position-relative p-4 bg-dark text-white rounded-2 shadow-sm" style="min-height: 195px;">
+            <div class="ribbon-wrapper ribbon-xl">
+              <div class="ribbon bg-gradient-laranja-chama">Edição Pro</div>
+            </div>
+            <h3 class="h6 fw-bold mb-2">Ribbon Extra (<code>.ribbon-xl</code>)</h3>
+            <p class="small opacity-75 mb-2">Usa <code>.ribbon-wrapper.ribbon-xl</code> (180×180px) com <code>.bg-gradient-laranja-chama</code>.</p>
+            <span class="badge text-bg-laranja-chama">Alto Impacto</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Practical UI Cards -->
+      <div class="row g-4">
+        <!-- Pricing Plan -->
+        <div class="col-12 col-md-4">
+          <div class="card border-2 border-azul-royal-vivo shadow-sm position-relative h-100">
+            <div class="ribbon-wrapper ribbon-lg">
+              <div class="ribbon text-bg-azul-royal-vivo">Recomendado</div>
+            </div>
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+              <div>
+                <div class="text-uppercase x-small fw-bold text-azul-royal-vivo mb-1">Plano Enterprise</div>
+                <div class="h3 fw-bold mb-2">R$ 249<span class="fs-6 fw-normal text-body-secondary">/mês</span></div>
+                <ul class="list-unstyled small text-body-secondary mb-3 d-flex flex-column gap-1">
+                  <li>✓ Usuários ilimitados</li>
+                  <li>✓ SLA 99,99% dedicado</li>
+                  <li>✓ Suporte 24/7 prioritário</li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-azul-royal-vivo btn-sm w-100">Assinar Agora</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Promo Banner Card -->
+        <div class="col-12 col-md-4">
+          <div class="card shadow-sm position-relative h-100 overflow-hidden">
+            <div class="ribbon-wrapper ribbon-lg">
+              <div class="ribbon text-bg-carmesim-classico">-40% OFF</div>
+            </div>
+            <div class="p-4 bg-gradient-midnight text-white d-flex flex-column justify-content-end" style="min-height: 120px;">
+              <span class="x-small text-uppercase opacity-75">Oferta Relâmpago</span>
+              <h4 class="h5 fw-bold mb-0">Kit Dashboards UI Pro</h4>
+            </div>
+            <div class="card-body d-flex justify-content-between align-items-center">
+              <div>
+                <span class="text-decoration-line-through small text-body-secondary me-1">R$ 199</span>
+                <strong class="text-carmesim-classico">R$ 119</strong>
+              </div>
+              <button type="button" class="btn btn-outline-carmesim-classico btn-sm">Aproveitar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Left-corner Beta Card -->
+        <div class="col-12 col-md-4">
+          <div class="card shadow-sm position-relative h-100 border-amarelo-ambar">
+            <div class="ribbon-wrapper ribbon-left ribbon-lg">
+              <div class="ribbon text-bg-amarelo-ambar">BETA</div>
+            </div>
+            <div class="card-body p-4 text-end d-flex flex-column justify-content-between">
+              <div class="ps-5">
+                <h4 class="h6 fw-bold mb-2">Assistente de Relatórios IA</h4>
+                <p class="small text-body-secondary mb-0">Exemplo com <code>.ribbon-left</code> no canto superior esquerdo e alto contraste automático em <code>amarelo-ambar</code>.</p>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-amarelo-ambar btn-sm">Testar Recurso</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. GALERIA COMPLETA DAS 83 CORES EM RIBBONS
+         ========================================================= -->
+    <section>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="section-num text-bg-violet">3</span>
+          <h2 class="h4 fw-bold mb-0">Galeria Completa das 83 Cores em Ribbons</h2>
+        </div>
+        <span id="galleryCounter" class="badge text-bg-dark">83 cores visíveis</span>
+      </div>
+
+      <div class="card shadow-sm mb-4">
+        <div class="card-body py-3">
+          <div class="row g-2 align-items-center">
+            <div class="col-12 col-md-4">
+              <input type="search" id="searchInput" class="form-control form-control-sm" placeholder="Buscar por nome, slug ou hex...">
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="btn-group btn-group-sm w-100" role="group" id="catFilters">
+                <button type="button" class="btn btn-primary active" data-filter="all">Todas (83)</button>
+                <button type="button" class="btn btn-outline-secondary" data-filter="lte4">v4 (14)</button>
+                <button type="button" class="btn btn-outline-secondary" data-filter="lte3">v3 (14)</button>
+                <button type="button" class="btn btn-outline-secondary" data-filter="plus">Plus (55)</button>
+              </div>
+            </div>
+            <div class="col-6 col-md-2">
+              <div class="btn-group btn-group-sm w-100" role="group" id="galleryStyleBtns">
+                <button type="button" class="btn btn-outline-secondary active" data-style="solid">Sólido</button>
+                <button type="button" class="btn btn-outline-secondary" data-style="gradient">Grad</button>
+              </div>
+            </div>
+            <div class="col-6 col-md-2">
+              <div class="btn-group btn-group-sm w-100" role="group" id="gallerySizeBtns">
+                <button type="button" class="btn btn-outline-secondary active" data-size="md">70px</button>
+                <button type="button" class="btn btn-outline-secondary" data-size="lg">120px</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="galleryContainer">
+      <div class="rb-family-block mb-4" data-cat="lte4">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">AdminLTE v4</h3>
+          <span class="badge text-bg-secondary rb-fam-count">14</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte4" data-slug="orange" data-search="orange orange #c84e10 adminlte v4">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-orange rb-ribbon-el">NOVO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Orange">Orange</div>
+                <div class="font-monospace x-small opacity-75">#c84e10</div>
+                <code class="x-small rb-cls-label">.text-bg-orange</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="orange">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte4" data-slug="amber" data-search="amber amber #a56710 adminlte v4">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-amber rb-ribbon-el">PRO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Amber">Amber</div>
+                <div class="font-monospace x-small opacity-75">#a56710</div>
+                <code class="x-small rb-cls-label">.text-bg-amber</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="amber">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte4" data-slug="olive" data-search="olive olive #5f7f0f adminlte v4">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-olive rb-ribbon-el">TOP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Olive">Olive</div>
+                <div class="font-monospace x-small opacity-75">#5f7f0f</div>
+                <code class="x-small rb-cls-label">.text-bg-olive</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="olive">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte4" data-slug="teal" data-search="teal teal #12827d adminlte v4">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-teal rb-ribbon-el">VIP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Teal">Teal</div>
+                <div class="font-monospace x-small opacity-75">#12827d</div>
+                <code class="x-small rb-cls-label">.text-bg-teal</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="teal">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte4" data-slug="sky" data-search="sky sky #127caf adminlte v4">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-sky rb-ribbon-el">HOT</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Sky">Sky</div>
+                <div class="font-monospace x-small opacity-75">#127caf</div>
+                <code class="x-small rb-cls-label">.text-bg-sky</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="sky">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte4" data-slug="indigo" data-search="indigo indigo #6f60ea adminlte v4">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-indigo rb-ribbon-el">BETA</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Indigo">Indigo</div>
+                <div class="font-monospace x-small opacity-75">#6f60ea</div>
+                <code class="x-small rb-cls-label">.text-bg-indigo</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="indigo">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte4" data-slug="violet" data-search="violet violet #9553db adminlte v4">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-violet rb-ribbon-el">NOVO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Violet">Violet</div>
+                <div class="font-monospace x-small opacity-75">#9553db</div>
+                <code class="x-small rb-cls-label">.text-bg-violet</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="violet">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte4" data-slug="fuchsia" data-search="fuchsia fuchsia #b347be adminlte v4">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-fuchsia rb-ribbon-el">PRO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Fuchsia">Fuchsia</div>
+                <div class="font-monospace x-small opacity-75">#b347be</div>
+                <code class="x-small rb-cls-label">.text-bg-fuchsia</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="fuchsia">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte4" data-slug="pink" data-search="pink pink #cd388d adminlte v4">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-pink rb-ribbon-el">TOP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Pink">Pink</div>
+                <div class="font-monospace x-small opacity-75">#cd388d</div>
+                <code class="x-small rb-cls-label">.text-bg-pink</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="pink">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte4" data-slug="navy" data-search="navy navy #1d2d4c adminlte v4">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-navy rb-ribbon-el">VIP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Navy">Navy</div>
+                <div class="font-monospace x-small opacity-75">#1d2d4c</div>
+                <code class="x-small rb-cls-label">.text-bg-navy</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="navy">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte4" data-slug="steel" data-search="steel steel #3a4860 adminlte v4">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-steel rb-ribbon-el">HOT</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Steel">Steel</div>
+                <div class="font-monospace x-small opacity-75">#3a4860</div>
+                <code class="x-small rb-cls-label">.text-bg-steel</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="steel">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte4" data-slug="slate" data-search="slate slate #566577 adminlte v4">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-slate rb-ribbon-el">BETA</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Slate">Slate</div>
+                <div class="font-monospace x-small opacity-75">#566577</div>
+                <code class="x-small rb-cls-label">.text-bg-slate</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="slate">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte4" data-slug="graphite" data-search="graphite graphite #32363c adminlte v4">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-graphite rb-ribbon-el">NOVO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Graphite">Graphite</div>
+                <div class="font-monospace x-small opacity-75">#32363c</div>
+                <code class="x-small rb-cls-label">.text-bg-graphite</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="graphite">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte4" data-slug="midnight" data-search="midnight midnight #1e1d2d adminlte v4">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-midnight rb-ribbon-el">PRO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Midnight">Midnight</div>
+                <div class="font-monospace x-small opacity-75">#1e1d2d</div>
+                <code class="x-small rb-cls-label">.text-bg-midnight</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="midnight">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rb-family-block mb-4" data-cat="lte3">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">AdminLTE 3 Compat</h3>
+          <span class="badge text-bg-secondary rb-fam-count">14</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte3" data-slug="lightblue" data-search="lightblue lightblue #3c8dbc adminlte 3 compat">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-lightblue rb-ribbon-el">TOP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Lightblue">Lightblue</div>
+                <div class="font-monospace x-small opacity-75">#3c8dbc</div>
+                <code class="x-small rb-cls-label">.text-bg-lightblue</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="lightblue">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte3" data-slug="lime" data-search="lime lime #01ff70 adminlte 3 compat">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-lime rb-ribbon-el">VIP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Lime">Lime</div>
+                <div class="font-monospace x-small opacity-75">#01ff70</div>
+                <code class="x-small rb-cls-label">.text-bg-lime</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="lime">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte3" data-slug="maroon" data-search="maroon maroon #d81b60 adminlte 3 compat">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-maroon rb-ribbon-el">HOT</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Maroon">Maroon</div>
+                <div class="font-monospace x-small opacity-75">#d81b60</div>
+                <code class="x-small rb-cls-label">.text-bg-maroon</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="maroon">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte3" data-slug="blue" data-search="blue blue #007bff adminlte 3 compat">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-blue rb-ribbon-el">BETA</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Blue">Blue</div>
+                <div class="font-monospace x-small opacity-75">#007bff</div>
+                <code class="x-small rb-cls-label">.text-bg-blue</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="blue">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte3" data-slug="purple" data-search="purple purple #6f42c1 adminlte 3 compat">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-purple rb-ribbon-el">NOVO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Purple">Purple</div>
+                <div class="font-monospace x-small opacity-75">#6f42c1</div>
+                <code class="x-small rb-cls-label">.text-bg-purple</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="purple">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte3" data-slug="red" data-search="red red #dc3545 adminlte 3 compat">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-red rb-ribbon-el">PRO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Red">Red</div>
+                <div class="font-monospace x-small opacity-75">#dc3545</div>
+                <code class="x-small rb-cls-label">.text-bg-red</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="red">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte3" data-slug="yellow" data-search="yellow yellow #ffc107 adminlte 3 compat">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-yellow rb-ribbon-el">TOP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Yellow">Yellow</div>
+                <div class="font-monospace x-small opacity-75">#ffc107</div>
+                <code class="x-small rb-cls-label">.text-bg-yellow</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="yellow">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte3" data-slug="green" data-search="green green #28a745 adminlte 3 compat">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-green rb-ribbon-el">VIP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Green">Green</div>
+                <div class="font-monospace x-small opacity-75">#28a745</div>
+                <code class="x-small rb-cls-label">.text-bg-green</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="green">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte3" data-slug="cyan" data-search="cyan cyan #17a2b8 adminlte 3 compat">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-cyan rb-ribbon-el">HOT</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Cyan">Cyan</div>
+                <div class="font-monospace x-small opacity-75">#17a2b8</div>
+                <code class="x-small rb-cls-label">.text-bg-cyan</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="cyan">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte3" data-slug="gray" data-search="gray gray #6c757d adminlte 3 compat">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-gray rb-ribbon-el">BETA</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Gray">Gray</div>
+                <div class="font-monospace x-small opacity-75">#6c757d</div>
+                <code class="x-small rb-cls-label">.text-bg-gray</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="gray">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte3" data-slug="gray-dark" data-search="gray dark gray-dark #343a40 adminlte 3 compat">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-gray-dark rb-ribbon-el">NOVO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Gray Dark">Gray Dark</div>
+                <div class="font-monospace x-small opacity-75">#343a40</div>
+                <code class="x-small rb-cls-label">.text-bg-gray-dark</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="gray-dark">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte3" data-slug="gray-light" data-search="gray light gray-light #f2f4f5 adminlte 3 compat">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-dark text-white border-secondary" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-gray-light rb-ribbon-el">PRO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Gray Light">Gray Light</div>
+                <div class="font-monospace x-small opacity-75">#f2f4f5</div>
+                <code class="x-small rb-cls-label">.text-bg-gray-light</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="gray-light">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte3" data-slug="white" data-search="white white #ffffff adminlte 3 compat">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-dark text-white border-secondary" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-white rb-ribbon-el">TOP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="White">White</div>
+                <div class="font-monospace x-small opacity-75">#ffffff</div>
+                <code class="x-small rb-cls-label">.text-bg-white</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="white">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="lte3" data-slug="black" data-search="black black #000000 adminlte 3 compat">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon bg-black text-white rb-ribbon-el">VIP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Black">Black</div>
+                <div class="font-monospace x-small opacity-75">#000000</div>
+                <code class="x-small rb-cls-label">.bg-black .text-white</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="black">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rb-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Vermelhos</h3>
+          <span class="badge text-bg-secondary rb-fam-count">6</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="coral-vibrante" data-search="coral vibrante coral-vibrante #ff7851 plus — vermelhos">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-coral-vibrante rb-ribbon-el">HOT</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Coral Vibrante">Coral Vibrante</div>
+                <div class="font-monospace x-small opacity-75">#ff7851</div>
+                <code class="x-small rb-cls-label">.text-bg-coral-vibrante</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="coral-vibrante">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="coral-rosado" data-search="coral rosado coral-rosado #eb6864 plus — vermelhos">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-coral-rosado rb-ribbon-el">BETA</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Coral Rosado">Coral Rosado</div>
+                <div class="font-monospace x-small opacity-75">#eb6864</div>
+                <code class="x-small rb-cls-label">.text-bg-coral-rosado</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="coral-rosado">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="vermelho-tomate" data-search="vermelho tomate vermelho-tomate #ff4136 plus — vermelhos">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-vermelho-tomate rb-ribbon-el">NOVO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Vermelho Tomate">Vermelho Tomate</div>
+                <div class="font-monospace x-small opacity-75">#ff4136</div>
+                <code class="x-small rb-cls-label">.text-bg-vermelho-tomate</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="vermelho-tomate">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="carmesim-classico" data-search="carmesim clássico carmesim-classico #dc3545 plus — vermelhos">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-carmesim-classico rb-ribbon-el">PRO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Carmesim Clássico">Carmesim Clássico</div>
+                <div class="font-monospace x-small opacity-75">#dc3545</div>
+                <code class="x-small rb-cls-label">.text-bg-carmesim-classico</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="carmesim-classico">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="vermelho-cinabrio" data-search="vermelho cinábrio vermelho-cinabrio #df382c plus — vermelhos">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-vermelho-cinabrio rb-ribbon-el">TOP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Vermelho Cinábrio">Vermelho Cinábrio</div>
+                <div class="font-monospace x-small opacity-75">#df382c</div>
+                <code class="x-small rb-cls-label">.text-bg-vermelho-cinabrio</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="vermelho-cinabrio">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="vermelho-sangue" data-search="vermelho sangue vermelho-sangue #cc0000 plus — vermelhos">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-vermelho-sangue rb-ribbon-el">VIP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Vermelho Sangue">Vermelho Sangue</div>
+                <div class="font-monospace x-small opacity-75">#cc0000</div>
+                <code class="x-small rb-cls-label">.text-bg-vermelho-sangue</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="vermelho-sangue">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rb-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Laranjas</h3>
+          <span class="badge text-bg-secondary rb-fam-count">6</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="damasco-dourado" data-search="damasco dourado damasco-dourado #f0ad4e plus — laranjas">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-damasco-dourado rb-ribbon-el">HOT</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Damasco Dourado">Damasco Dourado</div>
+                <div class="font-monospace x-small opacity-75">#f0ad4e</div>
+                <code class="x-small rb-cls-label">.text-bg-damasco-dourado</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="damasco-dourado">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="laranja-vibrante" data-search="laranja vibrante laranja-vibrante #fd7e14 plus — laranjas">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-laranja-vibrante rb-ribbon-el">BETA</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Laranja Vibrante">Laranja Vibrante</div>
+                <div class="font-monospace x-small opacity-75">#fd7e14</div>
+                <code class="x-small rb-cls-label">.text-bg-laranja-vibrante</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="laranja-vibrante">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="laranja-chama" data-search="laranja chama laranja-chama #e95420 plus — laranjas">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-laranja-chama rb-ribbon-el">NOVO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Laranja Chama">Laranja Chama</div>
+                <div class="font-monospace x-small opacity-75">#e95420</div>
+                <code class="x-small rb-cls-label">.text-bg-laranja-chama</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="laranja-chama">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="laranja-ambar" data-search="laranja âmbar laranja-ambar #ff9800 plus — laranjas">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-laranja-ambar rb-ribbon-el">PRO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Laranja Âmbar">Laranja Âmbar</div>
+                <div class="font-monospace x-small opacity-75">#ff9800</div>
+                <code class="x-small rb-cls-label">.text-bg-laranja-ambar</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="laranja-ambar">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="laranja-terracota" data-search="laranja terracota laranja-terracota #df6919 plus — laranjas">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-laranja-terracota rb-ribbon-el">TOP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Laranja Terracota">Laranja Terracota</div>
+                <div class="font-monospace x-small opacity-75">#df6919</div>
+                <code class="x-small rb-cls-label">.text-bg-laranja-terracota</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="laranja-terracota">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="laranja-ocre" data-search="laranja ocre laranja-ocre #d9831f plus — laranjas">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-laranja-ocre rb-ribbon-el">VIP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Laranja Ocre">Laranja Ocre</div>
+                <div class="font-monospace x-small opacity-75">#d9831f</div>
+                <code class="x-small rb-cls-label">.text-bg-laranja-ocre</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="laranja-ocre">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rb-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Amarelos</h3>
+          <span class="badge text-bg-secondary rb-fam-count">3</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="amarelo-limao" data-search="amarelo limão amarelo-limao #f5e625 plus — amarelos">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-amarelo-limao rb-ribbon-el">HOT</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Amarelo Limão">Amarelo Limão</div>
+                <div class="font-monospace x-small opacity-75">#f5e625</div>
+                <code class="x-small rb-cls-label">.text-bg-amarelo-limao</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="amarelo-limao">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="amarelo-ambar" data-search="amarelo âmbar amarelo-ambar #ffc107 plus — amarelos">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-amarelo-ambar rb-ribbon-el">BETA</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Amarelo Âmbar">Amarelo Âmbar</div>
+                <div class="font-monospace x-small opacity-75">#ffc107</div>
+                <code class="x-small rb-cls-label">.text-bg-amarelo-ambar</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="amarelo-ambar">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="amarelo-mostarda" data-search="amarelo mostarda amarelo-mostarda #b58900 plus — amarelos">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-amarelo-mostarda rb-ribbon-el">NOVO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Amarelo Mostarda">Amarelo Mostarda</div>
+                <div class="font-monospace x-small opacity-75">#b58900</div>
+                <code class="x-small rb-cls-label">.text-bg-amarelo-mostarda</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="amarelo-mostarda">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rb-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Verdes</h3>
+          <span class="badge text-bg-secondary rb-fam-count">7</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="verde-menta-neon" data-search="verde menta neon verde-menta-neon #3cf281 plus — verdes">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-verde-menta-neon rb-ribbon-el">PRO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Verde Menta Neon">Verde Menta Neon</div>
+                <div class="font-monospace x-small opacity-75">#3cf281</div>
+                <code class="x-small rb-cls-label">.text-bg-verde-menta-neon</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="verde-menta-neon">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="verde-pistache" data-search="verde pistache verde-pistache #93c54b plus — verdes">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-verde-pistache rb-ribbon-el">TOP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Verde Pistache">Verde Pistache</div>
+                <div class="font-monospace x-small opacity-75">#93c54b</div>
+                <code class="x-small rb-cls-label">.text-bg-verde-pistache</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="verde-pistache">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="verde-primavera" data-search="verde primavera verde-primavera #4bbf73 plus — verdes">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-verde-primavera rb-ribbon-el">VIP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Verde Primavera">Verde Primavera</div>
+                <div class="font-monospace x-small opacity-75">#4bbf73</div>
+                <code class="x-small rb-cls-label">.text-bg-verde-primavera</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="verde-primavera">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="verde-maca" data-search="verde maçã verde-maca #73a839 plus — verdes">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-verde-maca rb-ribbon-el">HOT</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Verde Maçã">Verde Maçã</div>
+                <div class="font-monospace x-small opacity-75">#73a839</div>
+                <code class="x-small rb-cls-label">.text-bg-verde-maca</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="verde-maca">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="verde-floresta-claro" data-search="verde floresta claro verde-floresta-claro #28a745 plus — verdes">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-verde-floresta-claro rb-ribbon-el">BETA</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Verde Floresta Claro">Verde Floresta Claro</div>
+                <div class="font-monospace x-small opacity-75">#28a745</div>
+                <code class="x-small rb-cls-label">.text-bg-verde-floresta-claro</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="verde-floresta-claro">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="verde-lima-vivo" data-search="verde lima vivo verde-lima-vivo #3fb618 plus — verdes">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-verde-lima-vivo rb-ribbon-el">NOVO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Verde Lima Vivo">Verde Lima Vivo</div>
+                <div class="font-monospace x-small opacity-75">#3fb618</div>
+                <code class="x-small rb-cls-label">.text-bg-verde-lima-vivo</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="verde-lima-vivo">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="verde-musgo" data-search="verde musgo verde-musgo #469408 plus — verdes">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-verde-musgo rb-ribbon-el">PRO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Verde Musgo">Verde Musgo</div>
+                <div class="font-monospace x-small opacity-75">#469408</div>
+                <code class="x-small rb-cls-label">.text-bg-verde-musgo</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="verde-musgo">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rb-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Verde-água / Teal</h3>
+          <span class="badge text-bg-secondary rb-fam-count">3</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="turquesa-neon" data-search="turquesa neon turquesa-neon #32fbe2 plus — verde-água / teal">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-turquesa-neon rb-ribbon-el">TOP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Turquesa Neon">Turquesa Neon</div>
+                <div class="font-monospace x-small opacity-75">#32fbe2</div>
+                <code class="x-small rb-cls-label">.text-bg-turquesa-neon</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="turquesa-neon">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="verde-agua-classico" data-search="verde-água clássico verde-agua-classico #20c997 plus — verde-água / teal">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-verde-agua-classico rb-ribbon-el">VIP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Verde-água Clássico">Verde-água Clássico</div>
+                <div class="font-monospace x-small opacity-75">#20c997</div>
+                <code class="x-small rb-cls-label">.text-bg-verde-agua-classico</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="verde-agua-classico">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="verde-mar" data-search="verde-mar verde-mar #2aa198 plus — verde-água / teal">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-verde-mar rb-ribbon-el">HOT</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Verde-mar">Verde-mar</div>
+                <div class="font-monospace x-small opacity-75">#2aa198</div>
+                <code class="x-small rb-cls-label">.text-bg-verde-mar</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="verde-mar">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rb-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Cianos</h3>
+          <span class="badge text-bg-secondary rb-fam-count">4</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="azul-ceu-claro" data-search="azul céu claro azul-ceu-claro #75caeb plus — cianos">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-azul-ceu-claro rb-ribbon-el">BETA</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Azul Céu Claro">Azul Céu Claro</div>
+                <div class="font-monospace x-small opacity-75">#75caeb</div>
+                <code class="x-small rb-cls-label">.text-bg-azul-ceu-claro</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="azul-ceu-claro">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="azul-celeste" data-search="azul celeste azul-celeste #29abe0 plus — cianos">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-azul-celeste rb-ribbon-el">NOVO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Azul Celeste">Azul Celeste</div>
+                <div class="font-monospace x-small opacity-75">#29abe0</div>
+                <code class="x-small rb-cls-label">.text-bg-azul-celeste</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="azul-celeste">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="ciano-petroleo-claro" data-search="ciano petróleo claro ciano-petroleo-claro #17a2b8 plus — cianos">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-ciano-petroleo-claro rb-ribbon-el">PRO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Ciano Petróleo Claro">Ciano Petróleo Claro</div>
+                <div class="font-monospace x-small opacity-75">#17a2b8</div>
+                <code class="x-small rb-cls-label">.text-bg-ciano-petroleo-claro</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="ciano-petroleo-claro">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="azul-ceruleo-escuro" data-search="azul cerúleo escuro azul-ceruleo-escuro #008cba plus — cianos">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-azul-ceruleo-escuro rb-ribbon-el">TOP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Azul Cerúleo Escuro">Azul Cerúleo Escuro</div>
+                <div class="font-monospace x-small opacity-75">#008cba</div>
+                <code class="x-small rb-cls-label">.text-bg-azul-ceruleo-escuro</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="azul-ceruleo-escuro">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rb-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Azuis</h3>
+          <span class="badge text-bg-secondary rb-fam-count">8</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="azul-pervinca" data-search="azul pervinca azul-pervinca #686dc3 plus — azuis">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-azul-pervinca rb-ribbon-el">VIP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Azul Pervinca">Azul Pervinca</div>
+                <div class="font-monospace x-small opacity-75">#686dc3</div>
+                <code class="x-small rb-cls-label">.text-bg-azul-pervinca</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="azul-pervinca">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="azul-royal-vivo" data-search="azul royal vivo azul-royal-vivo #3459e6 plus — azuis">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-azul-royal-vivo rb-ribbon-el">HOT</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Azul Royal Vivo">Azul Royal Vivo</div>
+                <div class="font-monospace x-small opacity-75">#3459e6</div>
+                <code class="x-small rb-cls-label">.text-bg-azul-royal-vivo</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="azul-royal-vivo">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="azul-material" data-search="azul material azul-material #2196f3 plus — azuis">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-azul-material rb-ribbon-el">BETA</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Azul Material">Azul Material</div>
+                <div class="font-monospace x-small opacity-75">#2196f3</div>
+                <code class="x-small rb-cls-label">.text-bg-azul-material</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="azul-material">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="azul-eletrico" data-search="azul elétrico azul-eletrico #007bff plus — azuis">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-azul-eletrico rb-ribbon-el">NOVO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Azul Elétrico">Azul Elétrico</div>
+                <div class="font-monospace x-small opacity-75">#007bff</div>
+                <code class="x-small rb-cls-label">.text-bg-azul-eletrico</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="azul-eletrico">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="azul-jeans" data-search="azul jeans azul-jeans #446e9b plus — azuis">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-azul-jeans rb-ribbon-el">PRO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Azul Jeans">Azul Jeans</div>
+                <div class="font-monospace x-small opacity-75">#446e9b</div>
+                <code class="x-small rb-cls-label">.text-bg-azul-jeans</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="azul-jeans">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="azul-cadete" data-search="azul cadete azul-cadete #375a7f plus — azuis">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-azul-cadete rb-ribbon-el">TOP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Azul Cadete">Azul Cadete</div>
+                <div class="font-monospace x-small opacity-75">#375a7f</div>
+                <code class="x-small rb-cls-label">.text-bg-azul-cadete</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="azul-cadete">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="azul-meia-noite" data-search="azul meia-noite azul-meia-noite #2c3e50 plus — azuis">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-azul-meia-noite rb-ribbon-el">VIP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Azul Meia-noite">Azul Meia-noite</div>
+                <div class="font-monospace x-small opacity-75">#2c3e50</div>
+                <code class="x-small rb-cls-label">.text-bg-azul-meia-noite</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="azul-meia-noite">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="azul-marinho-profundo" data-search="azul marinho profundo azul-marinho-profundo #033c73 plus — azuis">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-azul-marinho-profundo rb-ribbon-el">HOT</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Azul Marinho Profundo">Azul Marinho Profundo</div>
+                <div class="font-monospace x-small opacity-75">#033c73</div>
+                <code class="x-small rb-cls-label">.text-bg-azul-marinho-profundo</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="azul-marinho-profundo">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rb-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Índigos e Roxos</h3>
+          <span class="badge text-bg-secondary rb-fam-count">6</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="roxo-ametista" data-search="roxo ametista roxo-ametista #9954bb plus — índigos e roxos">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-roxo-ametista rb-ribbon-el">BETA</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Roxo Ametista">Roxo Ametista</div>
+                <div class="font-monospace x-small opacity-75">#9954bb</div>
+                <code class="x-small rb-cls-label">.text-bg-roxo-ametista</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="roxo-ametista">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="indigo-classico" data-search="índigo clássico indigo-classico #6f42c1 plus — índigos e roxos">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-indigo-classico rb-ribbon-el">NOVO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Índigo Clássico">Índigo Clássico</div>
+                <div class="font-monospace x-small opacity-75">#6f42c1</div>
+                <code class="x-small rb-cls-label">.text-bg-indigo-classico</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="indigo-classico">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="violeta-eletrico" data-search="violeta elétrico violeta-eletrico #6610f2 plus — índigos e roxos">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-violeta-eletrico rb-ribbon-el">PRO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Violeta Elétrico">Violeta Elétrico</div>
+                <div class="font-monospace x-small opacity-75">#6610f2</div>
+                <code class="x-small rb-cls-label">.text-bg-violeta-eletrico</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="violeta-eletrico">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="roxo-purpura" data-search="roxo púrpura roxo-purpura #9c27b0 plus — índigos e roxos">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-roxo-purpura rb-ribbon-el">TOP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Roxo Púrpura">Roxo Púrpura</div>
+                <div class="font-monospace x-small opacity-75">#9c27b0</div>
+                <code class="x-small rb-cls-label">.text-bg-roxo-purpura</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="roxo-purpura">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="roxo-real" data-search="roxo real roxo-real #593196 plus — índigos e roxos">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-roxo-real rb-ribbon-el">VIP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Roxo Real">Roxo Real</div>
+                <div class="font-monospace x-small opacity-75">#593196</div>
+                <code class="x-small rb-cls-label">.text-bg-roxo-real</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="roxo-real">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="roxo-berinjela" data-search="roxo berinjela roxo-berinjela #613d7c plus — índigos e roxos">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-roxo-berinjela rb-ribbon-el">HOT</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Roxo Berinjela">Roxo Berinjela</div>
+                <div class="font-monospace x-small opacity-75">#613d7c</div>
+                <code class="x-small rb-cls-label">.text-bg-roxo-berinjela</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="roxo-berinjela">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rb-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Rosas e Magentas</h3>
+          <span class="badge text-bg-secondary rb-fam-count">4</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="rosa-morango" data-search="rosa morango rosa-morango #fc346f plus — rosas e magentas">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-rosa-morango rb-ribbon-el">BETA</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Rosa Morango">Rosa Morango</div>
+                <div class="font-monospace x-small opacity-75">#fc346f</div>
+                <code class="x-small rb-cls-label">.text-bg-rosa-morango</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="rosa-morango">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="rosa-choque" data-search="rosa choque rosa-choque #e83e8c plus — rosas e magentas">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-rosa-choque rb-ribbon-el">NOVO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Rosa Choque">Rosa Choque</div>
+                <div class="font-monospace x-small opacity-75">#e83e8c</div>
+                <code class="x-small rb-cls-label">.text-bg-rosa-choque</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="rosa-choque">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="magenta-neon" data-search="magenta neon magenta-neon #ea39b8 plus — rosas e magentas">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-magenta-neon rb-ribbon-el">PRO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Magenta Neon">Magenta Neon</div>
+                <div class="font-monospace x-small opacity-75">#ea39b8</div>
+                <code class="x-small rb-cls-label">.text-bg-magenta-neon</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="magenta-neon">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="vinho-borgonha" data-search="vinho borgonha vinho-borgonha #772953 plus — rosas e magentas">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-vinho-borgonha rb-ribbon-el">TOP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Vinho Borgonha">Vinho Borgonha</div>
+                <div class="font-monospace x-small opacity-75">#772953</div>
+                <code class="x-small rb-cls-label">.text-bg-vinho-borgonha</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="vinho-borgonha">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rb-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Neutros / Escala de Cinza</h3>
+          <span class="badge text-bg-secondary rb-fam-count">8</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="branco" data-search="branco branco #ffffff plus — neutros / escala de cinza">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-dark text-white border-secondary" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-branco rb-ribbon-el">VIP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Branco">Branco</div>
+                <div class="font-monospace x-small opacity-75">#ffffff</div>
+                <code class="x-small rb-cls-label">.text-bg-branco</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="branco">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="cinza-nevoa" data-search="cinza névoa cinza-nevoa #dee2e6 plus — neutros / escala de cinza">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-dark text-white border-secondary" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-cinza-nevoa rb-ribbon-el">HOT</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Cinza Névoa">Cinza Névoa</div>
+                <div class="font-monospace x-small opacity-75">#dee2e6</div>
+                <code class="x-small rb-cls-label">.text-bg-cinza-nevoa</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="cinza-nevoa">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="cinza-prata" data-search="cinza prata cinza-prata #b4bcc2 plus — neutros / escala de cinza">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-cinza-prata rb-ribbon-el">BETA</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Cinza Prata">Cinza Prata</div>
+                <div class="font-monospace x-small opacity-75">#b4bcc2</div>
+                <code class="x-small rb-cls-label">.text-bg-cinza-prata</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="cinza-prata">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="cinza-concreto" data-search="cinza concreto cinza-concreto #95a5a6 plus — neutros / escala de cinza">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-cinza-concreto rb-ribbon-el">NOVO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Cinza Concreto">Cinza Concreto</div>
+                <div class="font-monospace x-small opacity-75">#95a5a6</div>
+                <code class="x-small rb-cls-label">.text-bg-cinza-concreto</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="cinza-concreto">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="cinza-chumbo-claro" data-search="cinza chumbo claro cinza-chumbo-claro #7b8a8b plus — neutros / escala de cinza">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-cinza-chumbo-claro rb-ribbon-el">PRO</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Cinza Chumbo Claro">Cinza Chumbo Claro</div>
+                <div class="font-monospace x-small opacity-75">#7b8a8b</div>
+                <code class="x-small rb-cls-label">.text-bg-cinza-chumbo-claro</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="cinza-chumbo-claro">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="cinza-grafite" data-search="cinza grafite cinza-grafite #343a40 plus — neutros / escala de cinza">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-cinza-grafite rb-ribbon-el">TOP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Cinza Grafite">Cinza Grafite</div>
+                <div class="font-monospace x-small opacity-75">#343a40</div>
+                <code class="x-small rb-cls-label">.text-bg-cinza-grafite</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="cinza-grafite">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="cinza-onix" data-search="cinza ônix cinza-onix #212529 plus — neutros / escala de cinza">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-cinza-onix rb-ribbon-el">VIP</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Cinza Ônix">Cinza Ônix</div>
+                <div class="font-monospace x-small opacity-75">#212529</div>
+                <code class="x-small rb-cls-label">.text-bg-cinza-onix</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="cinza-onix">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-xl-3 rb-gallery-item" data-cat="plus" data-slug="preto" data-search="preto preto #000000 plus — neutros / escala de cinza">
+            <div class="position-relative p-3 rounded-2 shadow-sm h-100 d-flex flex-column justify-content-between bg-body border" style="min-height: 126px;">
+              <div class="ribbon-wrapper rb-wrap-el">
+                <div class="ribbon text-bg-preto rb-ribbon-el">HOT</div>
+              </div>
+              <div class="pe-5">
+                <div class="fw-bold small text-truncate" title="Preto">Preto</div>
+                <div class="font-monospace x-small opacity-75">#000000</div>
+                <code class="x-small rb-cls-label">.text-bg-preto</code>
+              </div>
+              <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-rb-btn" data-slug="preto">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="copyFeedback" class="copy-feedback badge text-bg-dark px-3 py-2 shadow">Copiado!</div>
+
+  <script src="static/bs/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const COLORS = {"orange": {"name": "Orange", "hex": "#c84e10", "dark": true, "veryLight": false, "tb": "text-bg-orange", "grad": "bg-gradient-orange"}, "amber": {"name": "Amber", "hex": "#a56710", "dark": true, "veryLight": false, "tb": "text-bg-amber", "grad": "bg-gradient-amber"}, "olive": {"name": "Olive", "hex": "#5f7f0f", "dark": true, "veryLight": false, "tb": "text-bg-olive", "grad": "bg-gradient-olive"}, "teal": {"name": "Teal", "hex": "#12827d", "dark": true, "veryLight": false, "tb": "text-bg-teal", "grad": "bg-gradient-teal"}, "sky": {"name": "Sky", "hex": "#127caf", "dark": true, "veryLight": false, "tb": "text-bg-sky", "grad": "bg-gradient-sky"}, "indigo": {"name": "Indigo", "hex": "#6f60ea", "dark": true, "veryLight": false, "tb": "text-bg-indigo", "grad": "bg-gradient-indigo"}, "violet": {"name": "Violet", "hex": "#9553db", "dark": true, "veryLight": false, "tb": "text-bg-violet", "grad": "bg-gradient-violet"}, "fuchsia": {"name": "Fuchsia", "hex": "#b347be", "dark": true, "veryLight": false, "tb": "text-bg-fuchsia", "grad": "bg-gradient-fuchsia"}, "pink": {"name": "Pink", "hex": "#cd388d", "dark": true, "veryLight": false, "tb": "text-bg-pink", "grad": "bg-gradient-pink"}, "navy": {"name": "Navy", "hex": "#1d2d4c", "dark": true, "veryLight": false, "tb": "text-bg-navy", "grad": "bg-gradient-navy"}, "steel": {"name": "Steel", "hex": "#3a4860", "dark": true, "veryLight": false, "tb": "text-bg-steel", "grad": "bg-gradient-steel"}, "slate": {"name": "Slate", "hex": "#566577", "dark": true, "veryLight": false, "tb": "text-bg-slate", "grad": "bg-gradient-slate"}, "graphite": {"name": "Graphite", "hex": "#32363c", "dark": true, "veryLight": false, "tb": "text-bg-graphite", "grad": "bg-gradient-graphite"}, "midnight": {"name": "Midnight", "hex": "#1e1d2d", "dark": true, "veryLight": false, "tb": "text-bg-midnight", "grad": "bg-gradient-midnight"}, "lightblue": {"name": "Lightblue", "hex": "#3c8dbc", "dark": true, "veryLight": false, "tb": "text-bg-lightblue", "grad": "bg-gradient-lightblue"}, "lime": {"name": "Lime", "hex": "#01ff70", "dark": false, "veryLight": false, "tb": "text-bg-lime", "grad": "bg-gradient-lime"}, "maroon": {"name": "Maroon", "hex": "#d81b60", "dark": true, "veryLight": false, "tb": "text-bg-maroon", "grad": "bg-gradient-maroon"}, "blue": {"name": "Blue", "hex": "#007bff", "dark": true, "veryLight": false, "tb": "text-bg-blue", "grad": "bg-gradient-blue"}, "purple": {"name": "Purple", "hex": "#6f42c1", "dark": true, "veryLight": false, "tb": "text-bg-purple", "grad": "bg-gradient-purple"}, "red": {"name": "Red", "hex": "#dc3545", "dark": true, "veryLight": false, "tb": "text-bg-red", "grad": "bg-gradient-red"}, "yellow": {"name": "Yellow", "hex": "#ffc107", "dark": false, "veryLight": false, "tb": "text-bg-yellow", "grad": "bg-gradient-yellow"}, "green": {"name": "Green", "hex": "#28a745", "dark": true, "veryLight": false, "tb": "text-bg-green", "grad": "bg-gradient-green"}, "cyan": {"name": "Cyan", "hex": "#17a2b8", "dark": true, "veryLight": false, "tb": "text-bg-cyan", "grad": "bg-gradient-cyan"}, "gray": {"name": "Gray", "hex": "#6c757d", "dark": true, "veryLight": false, "tb": "text-bg-gray", "grad": "bg-gradient-gray"}, "gray-dark": {"name": "Gray Dark", "hex": "#343a40", "dark": true, "veryLight": false, "tb": "text-bg-gray-dark", "grad": "bg-gradient-gray-dark"}, "gray-light": {"name": "Gray Light", "hex": "#f2f4f5", "dark": false, "veryLight": true, "tb": "text-bg-gray-light", "grad": "bg-gradient-gray-light"}, "white": {"name": "White", "hex": "#ffffff", "dark": false, "veryLight": true, "tb": "text-bg-white", "grad": "bg-gradient-white"}, "black": {"name": "Black", "hex": "#000000", "dark": true, "veryLight": false, "tb": "bg-black text-white", "grad": "bg-black bg-gradient text-white"}, "coral-vibrante": {"name": "Coral Vibrante", "hex": "#ff7851", "dark": false, "veryLight": false, "tb": "text-bg-coral-vibrante", "grad": "bg-gradient-coral-vibrante"}, "coral-rosado": {"name": "Coral Rosado", "hex": "#eb6864", "dark": true, "veryLight": false, "tb": "text-bg-coral-rosado", "grad": "bg-gradient-coral-rosado"}, "vermelho-tomate": {"name": "Vermelho Tomate", "hex": "#ff4136", "dark": true, "veryLight": false, "tb": "text-bg-vermelho-tomate", "grad": "bg-gradient-vermelho-tomate"}, "carmesim-classico": {"name": "Carmesim Clássico", "hex": "#dc3545", "dark": true, "veryLight": false, "tb": "text-bg-carmesim-classico", "grad": "bg-gradient-carmesim-classico"}, "vermelho-cinabrio": {"name": "Vermelho Cinábrio", "hex": "#df382c", "dark": true, "veryLight": false, "tb": "text-bg-vermelho-cinabrio", "grad": "bg-gradient-vermelho-cinabrio"}, "vermelho-sangue": {"name": "Vermelho Sangue", "hex": "#cc0000", "dark": true, "veryLight": false, "tb": "text-bg-vermelho-sangue", "grad": "bg-gradient-vermelho-sangue"}, "damasco-dourado": {"name": "Damasco Dourado", "hex": "#f0ad4e", "dark": false, "veryLight": false, "tb": "text-bg-damasco-dourado", "grad": "bg-gradient-damasco-dourado"}, "laranja-vibrante": {"name": "Laranja Vibrante", "hex": "#fd7e14", "dark": false, "veryLight": false, "tb": "text-bg-laranja-vibrante", "grad": "bg-gradient-laranja-vibrante"}, "laranja-chama": {"name": "Laranja Chama", "hex": "#e95420", "dark": true, "veryLight": false, "tb": "text-bg-laranja-chama", "grad": "bg-gradient-laranja-chama"}, "laranja-ambar": {"name": "Laranja Âmbar", "hex": "#ff9800", "dark": false, "veryLight": false, "tb": "text-bg-laranja-ambar", "grad": "bg-gradient-laranja-ambar"}, "laranja-terracota": {"name": "Laranja Terracota", "hex": "#df6919", "dark": true, "veryLight": false, "tb": "text-bg-laranja-terracota", "grad": "bg-gradient-laranja-terracota"}, "laranja-ocre": {"name": "Laranja Ocre", "hex": "#d9831f", "dark": true, "veryLight": false, "tb": "text-bg-laranja-ocre", "grad": "bg-gradient-laranja-ocre"}, "amarelo-limao": {"name": "Amarelo Limão", "hex": "#f5e625", "dark": false, "veryLight": false, "tb": "text-bg-amarelo-limao", "grad": "bg-gradient-amarelo-limao"}, "amarelo-ambar": {"name": "Amarelo Âmbar", "hex": "#ffc107", "dark": false, "veryLight": false, "tb": "text-bg-amarelo-ambar", "grad": "bg-gradient-amarelo-ambar"}, "amarelo-mostarda": {"name": "Amarelo Mostarda", "hex": "#b58900", "dark": true, "veryLight": false, "tb": "text-bg-amarelo-mostarda", "grad": "bg-gradient-amarelo-mostarda"}, "verde-menta-neon": {"name": "Verde Menta Neon", "hex": "#3cf281", "dark": false, "veryLight": false, "tb": "text-bg-verde-menta-neon", "grad": "bg-gradient-verde-menta-neon"}, "verde-pistache": {"name": "Verde Pistache", "hex": "#93c54b", "dark": false, "veryLight": false, "tb": "text-bg-verde-pistache", "grad": "bg-gradient-verde-pistache"}, "verde-primavera": {"name": "Verde Primavera", "hex": "#4bbf73", "dark": true, "veryLight": false, "tb": "text-bg-verde-primavera", "grad": "bg-gradient-verde-primavera"}, "verde-maca": {"name": "Verde Maçã", "hex": "#73a839", "dark": true, "veryLight": false, "tb": "text-bg-verde-maca", "grad": "bg-gradient-verde-maca"}, "verde-floresta-claro": {"name": "Verde Floresta Claro", "hex": "#28a745", "dark": true, "veryLight": false, "tb": "text-bg-verde-floresta-claro", "grad": "bg-gradient-verde-floresta-claro"}, "verde-lima-vivo": {"name": "Verde Lima Vivo", "hex": "#3fb618", "dark": true, "veryLight": false, "tb": "text-bg-verde-lima-vivo", "grad": "bg-gradient-verde-lima-vivo"}, "verde-musgo": {"name": "Verde Musgo", "hex": "#469408", "dark": true, "veryLight": false, "tb": "text-bg-verde-musgo", "grad": "bg-gradient-verde-musgo"}, "turquesa-neon": {"name": "Turquesa Neon", "hex": "#32fbe2", "dark": false, "veryLight": false, "tb": "text-bg-turquesa-neon", "grad": "bg-gradient-turquesa-neon"}, "verde-agua-classico": {"name": "Verde-água Clássico", "hex": "#20c997", "dark": true, "veryLight": false, "tb": "text-bg-verde-agua-classico", "grad": "bg-gradient-verde-agua-classico"}, "verde-mar": {"name": "Verde-mar", "hex": "#2aa198", "dark": true, "veryLight": false, "tb": "text-bg-verde-mar", "grad": "bg-gradient-verde-mar"}, "azul-ceu-claro": {"name": "Azul Céu Claro", "hex": "#75caeb", "dark": false, "veryLight": false, "tb": "text-bg-azul-ceu-claro", "grad": "bg-gradient-azul-ceu-claro"}, "azul-celeste": {"name": "Azul Celeste", "hex": "#29abe0", "dark": true, "veryLight": false, "tb": "text-bg-azul-celeste", "grad": "bg-gradient-azul-celeste"}, "ciano-petroleo-claro": {"name": "Ciano Petróleo Claro", "hex": "#17a2b8", "dark": true, "veryLight": false, "tb": "text-bg-ciano-petroleo-claro", "grad": "bg-gradient-ciano-petroleo-claro"}, "azul-ceruleo-escuro": {"name": "Azul Cerúleo Escuro", "hex": "#008cba", "dark": true, "veryLight": false, "tb": "text-bg-azul-ceruleo-escuro", "grad": "bg-gradient-azul-ceruleo-escuro"}, "azul-pervinca": {"name": "Azul Pervinca", "hex": "#686dc3", "dark": true, "veryLight": false, "tb": "text-bg-azul-pervinca", "grad": "bg-gradient-azul-pervinca"}, "azul-royal-vivo": {"name": "Azul Royal Vivo", "hex": "#3459e6", "dark": true, "veryLight": false, "tb": "text-bg-azul-royal-vivo", "grad": "bg-gradient-azul-royal-vivo"}, "azul-material": {"name": "Azul Material", "hex": "#2196f3", "dark": true, "veryLight": false, "tb": "text-bg-azul-material", "grad": "bg-gradient-azul-material"}, "azul-eletrico": {"name": "Azul Elétrico", "hex": "#007bff", "dark": true, "veryLight": false, "tb": "text-bg-azul-eletrico", "grad": "bg-gradient-azul-eletrico"}, "azul-jeans": {"name": "Azul Jeans", "hex": "#446e9b", "dark": true, "veryLight": false, "tb": "text-bg-azul-jeans", "grad": "bg-gradient-azul-jeans"}, "azul-cadete": {"name": "Azul Cadete", "hex": "#375a7f", "dark": true, "veryLight": false, "tb": "text-bg-azul-cadete", "grad": "bg-gradient-azul-cadete"}, "azul-meia-noite": {"name": "Azul Meia-noite", "hex": "#2c3e50", "dark": true, "veryLight": false, "tb": "text-bg-azul-meia-noite", "grad": "bg-gradient-azul-meia-noite"}, "azul-marinho-profundo": {"name": "Azul Marinho Profundo", "hex": "#033c73", "dark": true, "veryLight": false, "tb": "text-bg-azul-marinho-profundo", "grad": "bg-gradient-azul-marinho-profundo"}, "roxo-ametista": {"name": "Roxo Ametista", "hex": "#9954bb", "dark": true, "veryLight": false, "tb": "text-bg-roxo-ametista", "grad": "bg-gradient-roxo-ametista"}, "indigo-classico": {"name": "Índigo Clássico", "hex": "#6f42c1", "dark": true, "veryLight": false, "tb": "text-bg-indigo-classico", "grad": "bg-gradient-indigo-classico"}, "violeta-eletrico": {"name": "Violeta Elétrico", "hex": "#6610f2", "dark": true, "veryLight": false, "tb": "text-bg-violeta-eletrico", "grad": "bg-gradient-violeta-eletrico"}, "roxo-purpura": {"name": "Roxo Púrpura", "hex": "#9c27b0", "dark": true, "veryLight": false, "tb": "text-bg-roxo-purpura", "grad": "bg-gradient-roxo-purpura"}, "roxo-real": {"name": "Roxo Real", "hex": "#593196", "dark": true, "veryLight": false, "tb": "text-bg-roxo-real", "grad": "bg-gradient-roxo-real"}, "roxo-berinjela": {"name": "Roxo Berinjela", "hex": "#613d7c", "dark": true, "veryLight": false, "tb": "text-bg-roxo-berinjela", "grad": "bg-gradient-roxo-berinjela"}, "rosa-morango": {"name": "Rosa Morango", "hex": "#fc346f", "dark": true, "veryLight": false, "tb": "text-bg-rosa-morango", "grad": "bg-gradient-rosa-morango"}, "rosa-choque": {"name": "Rosa Choque", "hex": "#e83e8c", "dark": true, "veryLight": false, "tb": "text-bg-rosa-choque", "grad": "bg-gradient-rosa-choque"}, "magenta-neon": {"name": "Magenta Neon", "hex": "#ea39b8", "dark": true, "veryLight": false, "tb": "text-bg-magenta-neon", "grad": "bg-gradient-magenta-neon"}, "vinho-borgonha": {"name": "Vinho Borgonha", "hex": "#772953", "dark": true, "veryLight": false, "tb": "text-bg-vinho-borgonha", "grad": "bg-gradient-vinho-borgonha"}, "branco": {"name": "Branco", "hex": "#ffffff", "dark": false, "veryLight": true, "tb": "text-bg-branco", "grad": "bg-gradient-branco"}, "cinza-nevoa": {"name": "Cinza Névoa", "hex": "#dee2e6", "dark": false, "veryLight": true, "tb": "text-bg-cinza-nevoa", "grad": "bg-gradient-cinza-nevoa"}, "cinza-prata": {"name": "Cinza Prata", "hex": "#b4bcc2", "dark": false, "veryLight": false, "tb": "text-bg-cinza-prata", "grad": "bg-gradient-cinza-prata"}, "cinza-concreto": {"name": "Cinza Concreto", "hex": "#95a5a6", "dark": false, "veryLight": false, "tb": "text-bg-cinza-concreto", "grad": "bg-gradient-cinza-concreto"}, "cinza-chumbo-claro": {"name": "Cinza Chumbo Claro", "hex": "#7b8a8b", "dark": true, "veryLight": false, "tb": "text-bg-cinza-chumbo-claro", "grad": "bg-gradient-cinza-chumbo-claro"}, "cinza-grafite": {"name": "Cinza Grafite", "hex": "#343a40", "dark": true, "veryLight": false, "tb": "text-bg-cinza-grafite", "grad": "bg-gradient-cinza-grafite"}, "cinza-onix": {"name": "Cinza Ônix", "hex": "#212529", "dark": true, "veryLight": false, "tb": "text-bg-cinza-onix", "grad": "bg-gradient-cinza-onix"}, "preto": {"name": "Preto", "hex": "#000000", "dark": true, "veryLight": false, "tb": "text-bg-preto", "grad": "bg-gradient-preto"}};
+
+    // Theme toggle
+    const htmlEl = document.documentElement;
+    const toggleThemeBtn = document.getElementById('toggleTheme');
+    toggleThemeBtn.addEventListener('click', () => {
+      const isDark = htmlEl.getAttribute('data-bs-theme') === 'dark';
+      htmlEl.setAttribute('data-bs-theme', isDark ? 'light' : 'dark');
+      toggleThemeBtn.textContent = isDark ? 'Alternar Tema Escuro' : 'Alternar Tema Claro';
+      toggleThemeBtn.className = isDark ? 'btn btn-dark btn-sm' : 'btn btn-light btn-sm';
+    });
+
+    // Copy feedback
+    const copyFeedback = document.getElementById('copyFeedback');
+    let feedbackTimer = null;
+    function showFeedback(msg) {
+      copyFeedback.textContent = msg;
+      copyFeedback.classList.add('show');
+      clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(() => copyFeedback.classList.remove('show'), 1800);
+    }
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showFeedback(label || 'HTML copiado!');
+      } catch {
+        showFeedback('Não foi possível copiar');
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function buildRibbonHtml(slug, style, size, pos, cardBg, text) {
+      const info = COLORS[slug];
+      const safeText = escapeHtml(text || 'RIBBON');
+      const colorCls = style === 'gradient' ? info.grad : info.tb;
+      const wrapClasses = ['ribbon-wrapper'];
+      if (pos === 'left') wrapClasses.push('ribbon-left');
+      if (size === 'lg') wrapClasses.push('ribbon-lg');
+      if (size === 'xl') wrapClasses.push('ribbon-xl');
+
+      let boxCls = 'position-relative p-4 rounded-2 shadow-sm ';
+      if (cardBg === 'dark' || (cardBg === 'body' && info.veryLight)) {
+        boxCls += 'bg-dark text-white';
+      } else if (cardBg === 'tinted') {
+        boxCls += `bg-${slug} bg-opacity-10 border border-${slug} text-body`;
+      } else {
+        boxCls += 'bg-body border';
+      }
+
+      const minH = size === 'xl' ? '210px' : size === 'lg' ? '165px' : '140px';
+      const padSide = pos === 'left' ? 'ps-5 text-end' : 'pe-5';
+
+      return `<div class="${boxCls}" style="min-height: ${minH};">\n  <div class="${wrapClasses.join(' ')}">\n    <div class="ribbon ${colorCls}">${safeText}</div>\n  </div>\n  <div class="${padSide}">\n    <h4 class="h6 fw-bold mb-1">${escapeHtml(info.name)} (${info.hex})</h4>\n    <p class="small mb-0 opacity-75">Bloco de destaque com Ribbon AdminLTE 4.</p>\n  </div>\n</div>`;
+    }
+
+    // Interactive Playground
+    const pgColor = document.getElementById('pgColor');
+    const pgStyle = document.getElementById('pgStyle');
+    const pgSize = document.getElementById('pgSize');
+    const pgPos = document.getElementById('pgPos');
+    const pgCardBg = document.getElementById('pgCardBg');
+    const pgText = document.getElementById('pgText');
+    const pgPreview = document.getElementById('pgPreview');
+    const pgCode = document.getElementById('pgCode');
+
+    function renderPlayground() {
+      const htmlStr = buildRibbonHtml(
+        pgColor.value,
+        pgStyle.value,
+        pgSize.value,
+        pgPos.value,
+        pgCardBg.value,
+        pgText.value
+      );
+      pgPreview.innerHTML = htmlStr;
+      pgCode.textContent = htmlStr;
+    }
+
+    [pgColor, pgStyle, pgSize, pgPos, pgCardBg, pgText].forEach(el => {
+      el.addEventListener('input', renderPlayground);
+      el.addEventListener('change', renderPlayground);
+    });
+    document.querySelectorAll('.quick-txt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pgText.value = btn.dataset.txt;
+        renderPlayground();
+      });
+    });
+    document.getElementById('copyPgHtml').addEventListener('click', () => copyText(pgCode.textContent, 'HTML do Ribbon copiado!'));
+    renderPlayground();
+
+    // Gallery style & size toggles
+    let galleryStyle = 'solid';
+    let gallerySize = 'md';
+    const galleryItems = Array.from(document.querySelectorAll('.rb-gallery-item'));
+
+    function refreshGallery() {
+      galleryItems.forEach(item => {
+        const slug = item.dataset.slug;
+        const info = COLORS[slug];
+        const wrap = item.querySelector('.rb-wrap-el');
+        const rib = item.querySelector('.rb-ribbon-el');
+        const clsLbl = item.querySelector('.rb-cls-label');
+        const colorCls = galleryStyle === 'gradient' ? info.grad : info.tb;
+
+        wrap.className = 'ribbon-wrapper rb-wrap-el' + (gallerySize === 'lg' ? ' ribbon-lg' : '');
+        rib.className = `ribbon ${colorCls} rb-ribbon-el`;
+        clsLbl.textContent = '.' + colorCls.split(' ').join(' .');
+      });
+    }
+
+    document.querySelectorAll('#galleryStyleBtns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#galleryStyleBtns button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        galleryStyle = btn.dataset.style;
+        refreshGallery();
+      });
+    });
+    document.querySelectorAll('#gallerySizeBtns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#gallerySizeBtns button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        gallerySize = btn.dataset.size;
+        refreshGallery();
+      });
+    });
+
+    document.querySelectorAll('.copy-rb-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const slug = btn.dataset.slug;
+        const info = COLORS[slug];
+        const snippet = buildRibbonHtml(slug, galleryStyle, gallerySize, 'right', 'body', 'NOVO');
+        copyText(snippet, `Ribbon "${info.name}" copiado!`);
+      });
+    });
+
+    // Search & category filter
+    const searchInput = document.getElementById('searchInput');
+    const galleryCounter = document.getElementById('galleryCounter');
+    const familyBlocks = Array.from(document.querySelectorAll('.rb-family-block'));
+    let activeCat = 'all';
+
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      let visibleTotal = 0;
+
+      galleryItems.forEach(item => {
+        const matchCat = activeCat === 'all' || item.dataset.cat === activeCat;
+        const matchText = !q || item.dataset.search.includes(q);
+        const show = matchCat && matchText;
+        item.classList.toggle('d-none', !show);
+        if (show) visibleTotal++;
+      });
+
+      familyBlocks.forEach(block => {
+        const visibleInBlock = block.querySelectorAll('.rb-gallery-item:not(.d-none)').length;
+        block.classList.toggle('d-none', visibleInBlock === 0);
+        const badge = block.querySelector('.rb-fam-count');
+        if (badge) badge.textContent = visibleInBlock;
+      });
+
+      galleryCounter.textContent = `${visibleTotal} ${visibleTotal === 1 ? 'cor visível' : 'cores visíveis'}`;
+    }
+
+    searchInput.addEventListener('input', applyFilter);
+    document.querySelectorAll('#catFilters button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#catFilters button').forEach(b => {
+          b.classList.remove('btn-primary', 'active');
+          b.classList.add('btn-outline-secondary');
+        });
+        btn.classList.remove('btn-outline-secondary');
+        btn.classList.add('btn-primary', 'active');
+        activeCat = btn.dataset.filter;
+        applyFilter();
+      });
+    });
+  </script>
+</body>
+</html>

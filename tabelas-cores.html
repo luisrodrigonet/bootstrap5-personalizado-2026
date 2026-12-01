@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uso de Cores em Tabelas — Bootstrap 5.3.8 LR</title>
+  <link rel="stylesheet" href="./bootstrap.css">
+  <style>
+    body {
+      padding-bottom: 4rem;
+    }
+    .demo-panel {
+      border: 2px solid var(--bs-border-color);
+      box-shadow: 4px 4px 0 0 var(--bs-border-color);
+      background: var(--bs-body-bg);
+    }
+    .code-box {
+      background: var(--bs-tertiary-bg);
+      border: 2px solid var(--bs-border-color);
+      font-family: var(--bs-font-monospace);
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-tag {
+      background: rgba(0, 0, 0, 0.14);
+      color: inherit;
+      border: 1px solid currentColor;
+      border-radius: 0.25rem;
+      font-family: var(--bs-font-monospace);
+      font-size: 0.75rem;
+      padding: 0.12rem 0.45rem;
+      cursor: pointer;
+    }
+    .copy-tag:hover {
+      background: rgba(0, 0, 0, 0.26);
+    }
+    .copy-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1080;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 2px solid #000;
+    }
+  </style>
+</head>
+<body>
+  <header class="py-4 border-bottom border-2 bg-body-tertiary mb-4">
+    <div class="container-xxl">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Uso de Cores em Tabelas — Bootstrap 5.3.8 LR</h1>
+          <p class="mb-0 text-body-secondary small">
+            Exemplos práticos com as classes <code>.table-*</code>, <code>.bg-*</code>, <code>.bg-opacity-*</code>, <code>.text-*</code>, <code>.border-*</code>, <code>.badge</code> e <code>.btn-*</code> de <code>bootstrap.css</code>.
+          </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="./cores.html" class="btn btn-outline-primary btn-sm">Catálogo de Cores</a>
+          <button type="button" id="toggleTheme" class="btn btn-dark btn-sm">Alternar Tema Escuro</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-xxl d-flex flex-column gap-5">
+
+    <!-- =========================================================
+         1. PLAYGROUND INTERATIVO DE TABELAS
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-azul-royal-vivo">1</span>
+        <h2 class="h4 fw-bold mb-0">Construtor Interativo de Tabela</h2>
+      </div>
+      <div class="demo-panel p-3 p-md-4 rounded-1">
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-md-4">
+            <label for="selTable" class="form-label small fw-bold mb-1">Cor da tabela inteira (<code>&lt;table&gt;</code>)</label>
+            <select id="selTable" class="form-select form-select-sm">
+              <option value="" selected>Padrão (sem cor)</option>
+              <optgroup label="Tema Bootstrap">
+              <option value="primary">Primary (#3459e6)</option>
+              <option value="secondary">Secondary (#95a5a6)</option>
+              <option value="success">Success (#28a745)</option>
+              <option value="info">Info (#29abe0)</option>
+              <option value="warning">Warning (#ffc107)</option>
+              <option value="danger">Danger (#dc3545)</option>
+              <option value="light">Light (#dee2e6)</option>
+              <option value="dark">Dark (#000000)</option>
+              </optgroup>
+              <optgroup label="Vermelhos">
+              <option value="coral-vibrante">Coral Vibrante (#ff7851)</option>
+              <option value="coral-rosado">Coral Rosado (#eb6864)</option>
+              <option value="vermelho-tomate">Vermelho Tomate (#ff4136)</option>
+              <option value="carmesim-classico">Carmesim Clássico (#dc3545)</option>
+              <option value="vermelho-cinabrio">Vermelho Cinábrio (#df382c)</option>
+              <option value="vermelho-sangue">Vermelho Sangue (#cc0000)</option>
+              </optgroup>
+              <optgroup label="Laranjas">
+              <option value="damasco-dourado">Damasco Dourado (#f0ad4e)</option>
+              <option value="laranja-vibrante">Laranja Vibrante (#fd7e14)</option>
+              <option value="laranja-chama">Laranja Chama (#e95420)</option>
+              <option value="laranja-ambar">Laranja Âmbar (#ff9800)</option>
+              <option value="laranja-terracota">Laranja Terracota (#df6919)</option>
+              <option value="laranja-ocre">Laranja Ocre (#d9831f)</option>
+              </optgroup>
+              <optgroup label="Amarelos">
+              <option value="amarelo-limao">Amarelo Limão (#f5e625)</option>
+              <option value="amarelo-ambar">Amarelo Âmbar (#ffc107)</option>
+              <option value="amarelo-mostarda">Amarelo Mostarda (#b58900)</option>
+              </optgroup>
+              <optgroup label="Verdes">
+              <option value="verde-menta-neon">Verde Menta Neon (#3cf281)</option>
+              <option value="verde-pistache">Verde Pistache (#93c54b)</option>
+              <option value="verde-primavera">Verde Primavera (#4bbf73)</option>
+              <option value="verde-maca">Verde Maçã (#73a839)</option>
+              <option value="verde-floresta-claro">Verde Floresta Claro (#28a745)</option>
+              <option value="verde-lima-vivo">Verde Lima Vivo (#3fb618)</option>
+              <option value="verde-musgo">Verde Musgo (#469408)</option>
+              </optgroup>
+              <optgroup label="Verde-água / Teal">
+              <option value="turquesa-neon">Turquesa Neon (#32fbe2)</option>
+              <option value="verde-agua-classico">Verde-água Clássico (#20c997)</option>
+              <option value="verde-mar">Verde-mar (#2aa198)</option>
+              </optgroup>
+              <optgroup label="Cianos">
+              <option value="azul-ceu-claro">Azul Céu Claro (#75caeb)</option>
+              <option value="azul-celeste">Azul Celeste (#29abe0)</option>
+              <option value="ciano-petroleo-claro">Ciano Petróleo Claro (#17a2b8)</option>
+              <option value="azul-ceruleo-escuro">Azul Cerúleo Escuro (#008cba)</option>
+              </optgroup>
+              <optgroup label="Azuis">
+              <option value="azul-pervinca">Azul Pervinca (#686dc3)</option>
+              <option value="azul-royal-vivo">Azul Royal Vivo (#3459e6)</option>
+              <option value="azul-material">Azul Material (#2196f3)</option>
+              <option value="azul-eletrico">Azul Elétrico (#007bff)</option>
+              <option value="azul-jeans">Azul Jeans (#446e9b)</option>
+              <option value="azul-cadete">Azul Cadete (#375a7f)</option>
+              <option value="azul-meia-noite">Azul Meia-noite (#2c3e50)</option>
+              <option value="azul-marinho-profundo">Azul Marinho Profundo (#033c73)</option>
+              </optgroup>
+              <optgroup label="Índigos e Roxos">
+              <option value="roxo-ametista">Roxo Ametista (#9954bb)</option>
+              <option value="indigo-classico">Índigo Clássico (#6f42c1)</option>
+              <option value="violeta-eletrico">Violeta Elétrico (#6610f2)</option>
+              <option value="roxo-purpura">Roxo Púrpura (#9c27b0)</option>
+              <option value="roxo-real">Roxo Real (#593196)</option>
+              <option value="roxo-berinjela">Roxo Berinjela (#613d7c)</option>
+              </optgroup>
+              <optgroup label="Rosas e Magentas">
+              <option value="rosa-morango">Rosa Morango (#fc346f)</option>
+              <option value="rosa-choque">Rosa Choque (#e83e8c)</option>
+              <option value="magenta-neon">Magenta Neon (#ea39b8)</option>
+              <option value="vinho-borgonha">Vinho Borgonha (#772953)</option>
+              </optgroup>
+              <optgroup label="Neutros / Escala de Cinza">
+              <option value="branco">Branco (#ffffff)</option>
+              <option value="cinza-nevoa">Cinza Névoa (#dee2e6)</option>
+              <option value="cinza-prata">Cinza Prata (#b4bcc2)</option>
+              <option value="cinza-concreto">Cinza Concreto (#95a5a6)</option>
+              <option value="cinza-chumbo-claro">Cinza Chumbo Claro (#7b8a8b)</option>
+              <option value="cinza-grafite">Cinza Grafite (#343a40)</option>
+              <option value="cinza-onix">Cinza Ônix (#212529)</option>
+              <option value="preto">Preto (#000000)</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="col-12 col-md-4">
+            <label for="selHead" class="form-label small fw-bold mb-1">Cor do cabeçalho (<code>&lt;thead&gt;</code>)</label>
+            <select id="selHead" class="form-select form-select-sm">
+              <option value="">Padrão (sem cor)</option>
+              <optgroup label="Tema Bootstrap">
+              <option value="primary">Primary (#3459e6)</option>
+              <option value="secondary">Secondary (#95a5a6)</option>
+              <option value="success">Success (#28a745)</option>
+              <option value="info">Info (#29abe0)</option>
+              <option value="warning">Warning (#ffc107)</option>
+              <option value="danger">Danger (#dc3545)</option>
+              <option value="light">Light (#dee2e6)</option>
+              <option value="dark">Dark (#000000)</option>
+              </optgroup>
+              <optgroup label="Vermelhos">
+              <option value="coral-vibrante">Coral Vibrante (#ff7851)</option>
+              <option value="coral-rosado">Coral Rosado (#eb6864)</option>
+              <option value="vermelho-tomate">Vermelho Tomate (#ff4136)</option>
+              <option value="carmesim-classico">Carmesim Clássico (#dc3545)</option>
+              <option value="vermelho-cinabrio">Vermelho Cinábrio (#df382c)</option>
+              <option value="vermelho-sangue">Vermelho Sangue (#cc0000)</option>
+              </optgroup>
+              <optgroup label="Laranjas">
+              <option value="damasco-dourado">Damasco Dourado (#f0ad4e)</option>
+              <option value="laranja-vibrante">Laranja Vibrante (#fd7e14)</option>
+              <option value="laranja-chama">Laranja Chama (#e95420)</option>
+              <option value="laranja-ambar">Laranja Âmbar (#ff9800)</option>
+              <option value="laranja-terracota">Laranja Terracota (#df6919)</option>
+              <option value="laranja-ocre">Laranja Ocre (#d9831f)</option>
+              </optgroup>
+              <optgroup label="Amarelos">
+              <option value="amarelo-limao">Amarelo Limão (#f5e625)</option>
+              <option value="amarelo-ambar">Amarelo Âmbar (#ffc107)</option>
+              <option value="amarelo-mostarda">Amarelo Mostarda (#b58900)</option>
+              </optgroup>
+              <optgroup label="Verdes">
+              <option value="verde-menta-neon">Verde Menta Neon (#3cf281)</option>
+              <option value="verde-pistache">Verde Pistache (#93c54b)</option>
+              <option value="verde-primavera">Verde Primavera (#4bbf73)</option>
+              <option value="verde-maca">Verde Maçã (#73a839)</option>
+              <option value="verde-floresta-claro">Verde Floresta Claro (#28a745)</option>
+              <option value="verde-lima-vivo">Verde Lima Vivo (#3fb618)</option>
+              <option value="verde-musgo">Verde Musgo (#469408)</option>
+              </optgroup>
+              <optgroup label="Verde-água / Teal">
+              <option value="turquesa-neon">Turquesa Neon (#32fbe2)</option>
+              <option value="verde-agua-classico">Verde-água Clássico (#20c997)</option>
+              <option value="verde-mar">Verde-mar (#2aa198)</option>
+              </optgroup>
+              <optgroup label="Cianos">
+              <option value="azul-ceu-claro">Azul Céu Claro (#75caeb)</option>
+              <option value="azul-celeste">Azul Celeste (#29abe0)</option>
+              <option value="ciano-petroleo-claro">Ciano Petróleo Claro (#17a2b8)</option>
+              <option value="azul-ceruleo-escuro">Azul Cerúleo Escuro (#008cba)</option>
+              </optgroup>
+              <optgroup label="Azuis">
+              <option value="azul-pervinca">Azul Pervinca (#686dc3)</option>
+              <option value="azul-royal-vivo">Azul Royal Vivo (#3459e6)</option>
+              <option value="azul-material">Azul Material (#2196f3)</option>
+              <option value="azul-eletrico">Azul Elétrico (#007bff)</option>
+              <option value="azul-jeans">Azul Jeans (#446e9b)</option>
+              <option value="azul-cadete">Azul Cadete (#375a7f)</option>
+              <option value="azul-meia-noite" selected>Azul Meia-noite (#2c3e50)</option>
+              <option value="azul-marinho-profundo">Azul Marinho Profundo (#033c73)</option>
+              </optgroup>
+              <optgroup label="Índigos e Roxos">
+              <option value="roxo-ametista">Roxo Ametista (#9954bb)</option>
+              <option value="indigo-classico">Índigo Clássico (#6f42c1)</option>
+              <option value="violeta-eletrico">Violeta Elétrico (#6610f2)</option>
+              <option value="roxo-purpura">Roxo Púrpura (#9c27b0)</option>
+              <option value="roxo-real">Roxo Real (#593196)</option>
+              <option value="roxo-berinjela">Roxo Berinjela (#613d7c)</option>
+              </optgroup>
+              <optgroup label="Rosas e Magentas">
+              <option value="rosa-morango">Rosa Morango (#fc346f)</option>
+              <option value="rosa-choque">Rosa Choque (#e83e8c)</option>
+              <option value="magenta-neon">Magenta Neon (#ea39b8)</option>
+              <option value="vinho-borgonha">Vinho Borgonha (#772953)</option>
+              </optgroup>
+              <optgroup label="Neutros / Escala de Cinza">
+              <option value="branco">Branco (#ffffff)</option>
+              <option value="cinza-nevoa">Cinza Névoa (#dee2e6)</option>
+              <option value="cinza-prata">Cinza Prata (#b4bcc2)</option>
+              <option value="cinza-concreto">Cinza Concreto (#95a5a6)</option>
+              <option value="cinza-chumbo-claro">Cinza Chumbo Claro (#7b8a8b)</option>
+              <option value="cinza-grafite">Cinza Grafite (#343a40)</option>
+              <option value="cinza-onix">Cinza Ônix (#212529)</option>
+              <option value="preto">Preto (#000000)</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="col-12 col-md-4">
+            <label for="selFoot" class="form-label small fw-bold mb-1">Cor do rodapé (<code>&lt;tfoot&gt;</code>)</label>
+            <select id="selFoot" class="form-select form-select-sm">
+              <option value="">Padrão (sem cor)</option>
+              <optgroup label="Tema Bootstrap">
+              <option value="primary">Primary (#3459e6)</option>
+              <option value="secondary">Secondary (#95a5a6)</option>
+              <option value="success">Success (#28a745)</option>
+              <option value="info">Info (#29abe0)</option>
+              <option value="warning">Warning (#ffc107)</option>
+              <option value="danger">Danger (#dc3545)</option>
+              <option value="light">Light (#dee2e6)</option>
+              <option value="dark">Dark (#000000)</option>
+              </optgroup>
+              <optgroup label="Vermelhos">
+              <option value="coral-vibrante">Coral Vibrante (#ff7851)</option>
+              <option value="coral-rosado">Coral Rosado (#eb6864)</option>
+              <option value="vermelho-tomate">Vermelho Tomate (#ff4136)</option>
+              <option value="carmesim-classico">Carmesim Clássico (#dc3545)</option>
+              <option value="vermelho-cinabrio">Vermelho Cinábrio (#df382c)</option>
+              <option value="vermelho-sangue">Vermelho Sangue (#cc0000)</option>
+              </optgroup>
+              <optgroup label="Laranjas">
+              <option value="damasco-dourado">Damasco Dourado (#f0ad4e)</option>
+              <option value="laranja-vibrante">Laranja Vibrante (#fd7e14)</option>
+              <option value="laranja-chama">Laranja Chama (#e95420)</option>
+              <option value="laranja-ambar">Laranja Âmbar (#ff9800)</option>
+              <option value="laranja-terracota">Laranja Terracota (#df6919)</option>
+              <option value="laranja-ocre">Laranja Ocre (#d9831f)</option>
+              </optgroup>
+              <optgroup label="Amarelos">
+              <option value="amarelo-limao">Amarelo Limão (#f5e625)</option>
+              <option value="amarelo-ambar">Amarelo Âmbar (#ffc107)</option>
+              <option value="amarelo-mostarda">Amarelo Mostarda (#b58900)</option>
+              </optgroup>
+              <optgroup label="Verdes">
+              <option value="verde-menta-neon">Verde Menta Neon (#3cf281)</option>
+              <option value="verde-pistache">Verde Pistache (#93c54b)</option>
+              <option value="verde-primavera">Verde Primavera (#4bbf73)</option>
+              <option value="verde-maca">Verde Maçã (#73a839)</option>
+              <option value="verde-floresta-claro">Verde Floresta Claro (#28a745)</option>
+              <option value="verde-lima-vivo">Verde Lima Vivo (#3fb618)</option>
+              <option value="verde-musgo">Verde Musgo (#469408)</option>
+              </optgroup>
+              <optgroup label="Verde-água / Teal">
+              <option value="turquesa-neon">Turquesa Neon (#32fbe2)</option>
+              <option value="verde-agua-classico">Verde-água Clássico (#20c997)</option>
+              <option value="verde-mar">Verde-mar (#2aa198)</option>
+              </optgroup>
+              <optgroup label="Cianos">
+              <option value="azul-ceu-claro">Azul Céu Claro (#75caeb)</option>
+              <option value="azul-celeste">Azul Celeste (#29abe0)</option>
+              <option value="ciano-petroleo-claro">Ciano Petróleo Claro (#17a2b8)</option>
+              <option value="azul-ceruleo-escuro">Azul Cerúleo Escuro (#008cba)</option>
+              </optgroup>
+              <optgroup label="Azuis">
+              <option value="azul-pervinca">Azul Pervinca (#686dc3)</option>
+              <option value="azul-royal-vivo">Azul Royal Vivo (#3459e6)</option>
+              <option value="azul-material">Azul Material (#2196f3)</option>
+              <option value="azul-eletrico">Azul Elétrico (#007bff)</option>
+              <option value="azul-jeans">Azul Jeans (#446e9b)</option>
+              <option value="azul-cadete">Azul Cadete (#375a7f)</option>
+              <option value="azul-meia-noite">Azul Meia-noite (#2c3e50)</option>
+              <option value="azul-marinho-profundo">Azul Marinho Profundo (#033c73)</option>
+              </optgroup>
+              <optgroup label="Índigos e Roxos">
+              <option value="roxo-ametista">Roxo Ametista (#9954bb)</option>
+              <option value="indigo-classico">Índigo Clássico (#6f42c1)</option>
+              <option value="violeta-eletrico">Violeta Elétrico (#6610f2)</option>
+              <option value="roxo-purpura">Roxo Púrpura (#9c27b0)</option>
+              <option value="roxo-real">Roxo Real (#593196)</option>
+              <option value="roxo-berinjela">Roxo Berinjela (#613d7c)</option>
+              </optgroup>
+              <optgroup label="Rosas e Magentas">
+              <option value="rosa-morango">Rosa Morango (#fc346f)</option>
+              <option value="rosa-choque">Rosa Choque (#e83e8c)</option>
+              <option value="magenta-neon">Magenta Neon (#ea39b8)</option>
+              <option value="vinho-borgonha">Vinho Borgonha (#772953)</option>
+              </optgroup>
+              <optgroup label="Neutros / Escala de Cinza">
+              <option value="branco">Branco (#ffffff)</option>
+              <option value="cinza-nevoa" selected>Cinza Névoa (#dee2e6)</option>
+              <option value="cinza-prata">Cinza Prata (#b4bcc2)</option>
+              <option value="cinza-concreto">Cinza Concreto (#95a5a6)</option>
+              <option value="cinza-chumbo-claro">Cinza Chumbo Claro (#7b8a8b)</option>
+              <option value="cinza-grafite">Cinza Grafite (#343a40)</option>
+              <option value="cinza-onix">Cinza Ônix (#212529)</option>
+              <option value="preto">Preto (#000000)</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="col-12 d-flex flex-wrap align-items-center gap-3 pt-1">
+            <div class="form-check form-check-inline mb-0">
+              <input class="form-check-input pg-opt" type="checkbox" id="optStriped" value="table-striped" checked>
+              <label class="form-check-label small" for="optStriped"><code>.table-striped</code></label>
+            </div>
+            <div class="form-check form-check-inline mb-0">
+              <input class="form-check-input pg-opt" type="checkbox" id="optStripedCol" value="table-striped-columns">
+              <label class="form-check-label small" for="optStripedCol"><code>.table-striped-columns</code></label>
+            </div>
+            <div class="form-check form-check-inline mb-0">
+              <input class="form-check-input pg-opt" type="checkbox" id="optHover" value="table-hover" checked>
+              <label class="form-check-label small" for="optHover"><code>.table-hover</code></label>
+            </div>
+            <div class="form-check form-check-inline mb-0">
+              <input class="form-check-input pg-opt" type="checkbox" id="optBordered" value="table-bordered">
+              <label class="form-check-label small" for="optBordered"><code>.table-bordered</code></label>
+            </div>
+            <div class="form-check form-check-inline mb-0">
+              <input class="form-check-input pg-opt" type="checkbox" id="optBorderless" value="table-borderless">
+              <label class="form-check-label small" for="optBorderless"><code>.table-borderless</code></label>
+            </div>
+            <div class="form-check form-check-inline mb-0">
+              <input class="form-check-input pg-opt" type="checkbox" id="optSm" value="table-sm">
+              <label class="form-check-label small" for="optSm"><code>.table-sm</code></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table id="pgTable" class="table table-striped table-hover align-middle mb-3">
+            <thead id="pgHead" class="table-azul-meia-noite">
+              <tr>
+                <th>#</th>
+                <th>Projeto</th>
+                <th>Responsável</th>
+                <th>Progresso</th>
+                <th class="text-end">Orçamento</th>
+              </tr>
+            </thead>
+            <tbody class="table-group-divider">
+              <tr>
+                <td>01</td>
+                <td class="fw-semibold">Portal Financeiro</td>
+                <td>Ana Paula</td>
+                <td><span class="badge bg-verde-floresta-claro">Concluído</span></td>
+                <td class="text-end font-monospace">R$ 42.500,00</td>
+              </tr>
+              <tr class="table-active">
+                <td>02</td>
+                <td class="fw-semibold">Migração API v3 <span class="small opacity-75">(.table-active)</span></td>
+                <td>Bruno Costa</td>
+                <td><span class="badge bg-azul-celeste">Em revisão</span></td>
+                <td class="text-end font-monospace">R$ 28.900,00</td>
+              </tr>
+              <tr>
+                <td>03</td>
+                <td class="fw-semibold">Design System Brite</td>
+                <td>Carla Dias</td>
+                <td><span class="badge bg-amarelo-ambar">Em andamento</span></td>
+                <td class="text-end font-monospace">R$ 19.200,00</td>
+              </tr>
+              <tr>
+                <td>04</td>
+                <td class="fw-semibold">Auditoria de Segurança</td>
+                <td>Diego Souza</td>
+                <td><span class="badge bg-coral-vibrante">Atenção</span></td>
+                <td class="text-end font-monospace">R$ 15.000,00</td>
+              </tr>
+            </tbody>
+            <tfoot id="pgFoot" class="table-cinza-nevoa">
+              <tr class="fw-bold">
+                <td colspan="4">Total Consolidado (4 projetos)</td>
+                <td class="text-end font-monospace">R$ 105.600,00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <span class="small fw-bold text-body-secondary">Código HTML gerado</span>
+          <button type="button" id="copySnippet" class="btn btn-sm btn-outline-dark">Copiar HTML</button>
+        </div>
+        <pre id="pgCode" class="code-box p-3 rounded-1 mb-0"></pre>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. EXEMPLO PRÁTICO: PAINEL DE PEDIDOS (HARMONIA VISUAL)
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="section-num text-bg-verde-agua-classico">2</span>
+          <h2 class="h4 fw-bold mb-0">Exemplo Real: Painel de Pedidos (Cabeçalho Forte + Badges + Acentos Suaves)</h2>
+        </div>
+        <span class="small text-body-secondary">Ideal para dashboards e sistemas administrativos</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-azul-marinho-profundo">
+            <tr>
+              <th>Pedido</th>
+              <th>Cliente</th>
+              <th>Categoria</th>
+              <th>Status</th>
+              <th class="text-end">Valor</th>
+              <th class="text-end">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="table-group-divider">
+            <tr>
+              <td class="border-start border-4 border-verde-floresta-claro font-monospace fw-bold">#PED-9041</td>
+              <td>
+                <div class="fw-semibold">TechNova Ltda.</div>
+                <div class="small text-body-secondary">contato@technova.com.br</div>
+              </td>
+              <td><span class="badge bg-azul-pervinca">SaaS Enterprise</span></td>
+              <td><span class="badge bg-verde-floresta-claro">Aprovado</span></td>
+              <td class="text-end font-monospace fw-semibold text-verde-floresta-claro">+ R$ 12.800,00</td>
+              <td class="text-end">
+                <button type="button" class="btn btn-outline-azul-eletrico btn-sm">Detalhes</button>
+              </td>
+            </tr>
+            <tr class="bg-amarelo-ambar bg-opacity-10">
+              <td class="border-start border-4 border-amarelo-ambar font-monospace fw-bold">#PED-9042</td>
+              <td>
+                <div class="fw-semibold">Estúdio Prisma</div>
+                <div class="small text-body-secondary">financeiro@prisma.design</div>
+              </td>
+              <td><span class="badge bg-roxo-ametista">Consultoria UX</span></td>
+              <td><span class="badge bg-amarelo-ambar">Aguardando Pagamento</span></td>
+              <td class="text-end font-monospace fw-semibold text-amarelo-mostarda">R$ 4.350,00</td>
+              <td class="text-end">
+                <button type="button" class="btn btn-laranja-vibrante btn-sm">Cobrar</button>
+              </td>
+            </tr>
+            <tr>
+              <td class="border-start border-4 border-azul-celeste font-monospace fw-bold">#PED-9043</td>
+              <td>
+                <div class="fw-semibold">LogiSul Transportes</div>
+                <div class="small text-body-secondary">ti@logisul.com.br</div>
+              </td>
+              <td><span class="badge bg-ciano-petroleo-claro">Infra Cloud</span></td>
+              <td><span class="badge bg-azul-celeste">Em Implantação</span></td>
+              <td class="text-end font-monospace fw-semibold">R$ 8.920,00</td>
+              <td class="text-end">
+                <button type="button" class="btn btn-outline-azul-eletrico btn-sm">Detalhes</button>
+              </td>
+            </tr>
+            <tr class="bg-carmesim-classico bg-opacity-10">
+              <td class="border-start border-4 border-carmesim-classico font-monospace fw-bold">#PED-9044</td>
+              <td>
+                <div class="fw-semibold">Varejo Rápido S/A</div>
+                <div class="small text-body-secondary">compras@varejorapido.com</div>
+              </td>
+              <td><span class="badge bg-rosa-choque">Campanha Ads</span></td>
+              <td><span class="badge bg-carmesim-classico">Cancelado</span></td>
+              <td class="text-end font-monospace fw-semibold text-carmesim-classico">- R$ 3.100,00</td>
+              <td class="text-end">
+                <button type="button" class="btn btn-outline-carmesim-classico btn-sm">Motivo</button>
+              </td>
+            </tr>
+            <tr>
+              <td class="border-start border-4 border-verde-agua-classico font-monospace fw-bold">#PED-9045</td>
+              <td>
+                <div class="fw-semibold">BioSaúde Clínica</div>
+                <div class="small text-body-secondary">adm@biosaude.med.br</div>
+              </td>
+              <td><span class="badge bg-verde-mar">Suporte 24/7</span></td>
+              <td><span class="badge bg-verde-agua-classico">Ativo</span></td>
+              <td class="text-end font-monospace fw-semibold text-verde-floresta-claro">+ R$ 6.400,00</td>
+              <td class="text-end">
+                <button type="button" class="btn btn-outline-azul-eletrico btn-sm">Detalhes</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. NÍVEIS DE APLICAÇÃO: TABELA, LINHA E CÉLULA (HEATMAP)
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-laranja-vibrante">3</span>
+        <h2 class="h4 fw-bold mb-0">Aplicação por Nível: Tabela Inteira, Linhas e Células</h2>
+      </div>
+
+      <div class="row g-4">
+        <!-- 3A: Tabela inteira escura personalizada -->
+        <div class="col-12 col-lg-6">
+          <h3 class="h6 fw-bold mb-2">A) Tabela inteira com <code>.table-azul-meia-noite</code> + <code>.table-striped</code></h3>
+          <div class="table-responsive">
+            <table class="table table-striped table-hover table-azul-meia-noite table-sm mb-0">
+              <thead>
+                <tr>
+                  <th>Serviço</th>
+                  <th>Região</th>
+                  <th class="text-end">Latência</th>
+                  <th class="text-end">Uptime</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>API Gateway</td>
+                  <td>sa-east-1</td>
+                  <td class="text-end font-monospace">18 ms</td>
+                  <td class="text-end"><span class="badge bg-verde-menta-neon">99.99%</span></td>
+                </tr>
+                <tr>
+                  <td>Auth Service</td>
+                  <td>sa-east-1</td>
+                  <td class="text-end font-monospace">24 ms</td>
+                  <td class="text-end"><span class="badge bg-verde-menta-neon">99.98%</span></td>
+                </tr>
+                <tr class="table-active">
+                  <td>Worker Filas</td>
+                  <td>us-east-1</td>
+                  <td class="text-end font-monospace">62 ms</td>
+                  <td class="text-end"><span class="badge bg-amarelo-ambar">99.40%</span></td>
+                </tr>
+                <tr>
+                  <td>CDN Estática</td>
+                  <td>Global</td>
+                  <td class="text-end font-monospace">9 ms</td>
+                  <td class="text-end"><span class="badge bg-turquesa-neon">100%</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3B: Linhas coloridas individualmente -->
+        <div class="col-12 col-lg-6">
+          <h3 class="h6 fw-bold mb-2">B) Linhas individuais com classes <code>.table-*</code></h3>
+          <div class="table-responsive">
+            <table class="table table-bordered table-sm mb-0">
+              <thead class="table-cinza-onix">
+                <tr>
+                  <th>Severidade</th>
+                  <th>Evento</th>
+                  <th>Classe na <code>&lt;tr&gt;</code></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="table-vermelho-sangue">
+                  <td class="fw-bold">Crítico</td>
+                  <td>Falha de conexão com banco primário</td>
+                  <td class="font-monospace small">.table-vermelho-sangue</td>
+                </tr>
+                <tr class="table-laranja-vibrante">
+                  <td class="fw-bold">Alto</td>
+                  <td>Uso de CPU acima de 90% por 5 min</td>
+                  <td class="font-monospace small">.table-laranja-vibrante</td>
+                </tr>
+                <tr class="table-amarelo-limao">
+                  <td class="fw-bold">Aviso</td>
+                  <td>Certificado SSL expira em 10 dias</td>
+                  <td class="font-monospace small">.table-amarelo-limao</td>
+                </tr>
+                <tr class="table-azul-ceu-claro">
+                  <td class="fw-bold">Info</td>
+                  <td>Deploy da versão 2.4.1 concluído</td>
+                  <td class="font-monospace small">.table-azul-ceu-claro</td>
+                </tr>
+                <tr class="table-verde-primavera">
+                  <td class="fw-bold">OK</td>
+                  <td>Backup diário validado sem erros</td>
+                  <td class="font-monospace small">.table-verde-primavera</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3C: Células individuais (Heatmap de Metas) -->
+        <div class="col-12">
+          <h3 class="h6 fw-bold mb-2">C) Células individuais (<code>&lt;td class="table-*"&gt;</code>) — Mapa de Calor de Metas</h3>
+          <div class="table-responsive">
+            <table class="table table-bordered text-center align-middle mb-0">
+              <thead class="table-roxo-real">
+                <tr>
+                  <th class="text-start">Equipe / Trimestre</th>
+                  <th>Q1</th>
+                  <th>Q2</th>
+                  <th>Q3</th>
+                  <th>Q4</th>
+                  <th>Média Anual</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th class="text-start">Vendas B2B</th>
+                  <td class="table-verde-primavera fw-semibold">96%</td>
+                  <td class="table-verde-floresta-claro fw-semibold">108%</td>
+                  <td class="table-amarelo-ambar fw-semibold">84%</td>
+                  <td class="table-verde-menta-neon fw-bold">121%</td>
+                  <td class="table-azul-royal-vivo fw-bold">102%</td>
+                </tr>
+                <tr>
+                  <th class="text-start">Retenção / CS</th>
+                  <td class="table-verde-pistache fw-semibold">91%</td>
+                  <td class="table-verde-primavera fw-semibold">98%</td>
+                  <td class="table-verde-floresta-claro fw-semibold">104%</td>
+                  <td class="table-verde-floresta-claro fw-semibold">106%</td>
+                  <td class="table-verde-agua-classico fw-bold">100%</td>
+                </tr>
+                <tr>
+                  <th class="text-start">Expansão Regional</th>
+                  <td class="table-coral-vibrante fw-semibold">68%</td>
+                  <td class="table-laranja-vibrante fw-semibold">76%</td>
+                  <td class="table-amarelo-ambar fw-semibold">85%</td>
+                  <td class="table-verde-pistache fw-semibold">93%</td>
+                  <td class="table-damasco-dourado fw-bold">81%</td>
+                </tr>
+                <tr>
+                  <th class="text-start">Suporte SLA</th>
+                  <td class="table-carmesim-classico fw-semibold">58%</td>
+                  <td class="table-coral-vibrante fw-semibold">71%</td>
+                  <td class="table-verde-pistache fw-semibold">90%</td>
+                  <td class="table-verde-primavera fw-semibold">97%</td>
+                  <td class="table-laranja-ambar fw-bold">79%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="d-flex flex-wrap gap-2 mt-2 small align-items-center">
+            <span class="text-body-secondary fw-semibold">Legenda:</span>
+            <span class="badge bg-carmesim-classico">&lt; 65% Crítico</span>
+            <span class="badge bg-coral-vibrante">65–74% Baixo</span>
+            <span class="badge bg-laranja-vibrante">75–79% Regular</span>
+            <span class="badge bg-amarelo-ambar">80–89% Atenção</span>
+            <span class="badge bg-verde-pistache">90–94% Bom</span>
+            <span class="badge bg-verde-primavera">95–99% Ótimo</span>
+            <span class="badge bg-verde-floresta-claro">100–115% Meta Batida</span>
+            <span class="badge bg-verde-menta-neon">&gt; 115% Excepcional</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. ESCALA DE TRANSPARÊNCIA (bg-* + bg-opacity-*)
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="section-num text-bg-roxo-ametista">4</span>
+          <h2 class="h4 fw-bold mb-0">Tons Suaves com <code>.bg-*</code> e <code>.bg-opacity-*</code></h2>
+        </div>
+        <span class="small text-body-secondary">Combine borda sólida <code>.border-*</code> com fundos translúcidos para máxima legibilidade</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+          <thead class="table-cinza-grafite">
+            <tr>
+              <th>Cor + Borda Lateral</th>
+              <th>10% (<code>bg-opacity-10</code>)</th>
+              <th>25% (<code>bg-opacity-25</code>)</th>
+              <th>50% (<code>bg-opacity-50</code>)</th>
+              <th>75% (<code>bg-opacity-75</code>)</th>
+              <th>100% (<code>.table-*</code>)</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td class="border-start border-4 border-azul-royal-vivo fw-semibold">
+              Azul Royal Vivo
+              <div class="small text-body-secondary font-monospace">#3459e6</div>
+            </td>
+            <td class="bg-azul-royal-vivo bg-opacity-10 font-monospace small">bg-opacity-10</td>
+            <td class="bg-azul-royal-vivo bg-opacity-25 font-monospace small">bg-opacity-25</td>
+            <td class="bg-azul-royal-vivo bg-opacity-50 font-monospace small">bg-opacity-50</td>
+            <td class="bg-azul-royal-vivo bg-opacity-75 font-monospace small">bg-opacity-75</td>
+            <td class="table-azul-royal-vivo font-monospace small fw-semibold">.table-azul-royal-vivo</td>
+          </tr>
+          <tr>
+            <td class="border-start border-4 border-verde-floresta-claro fw-semibold">
+              Verde Floresta Claro
+              <div class="small text-body-secondary font-monospace">#28a745</div>
+            </td>
+            <td class="bg-verde-floresta-claro bg-opacity-10 font-monospace small">bg-opacity-10</td>
+            <td class="bg-verde-floresta-claro bg-opacity-25 font-monospace small">bg-opacity-25</td>
+            <td class="bg-verde-floresta-claro bg-opacity-50 font-monospace small">bg-opacity-50</td>
+            <td class="bg-verde-floresta-claro bg-opacity-75 font-monospace small">bg-opacity-75</td>
+            <td class="table-verde-floresta-claro font-monospace small fw-semibold">.table-verde-floresta-claro</td>
+          </tr>
+          <tr>
+            <td class="border-start border-4 border-amarelo-ambar fw-semibold">
+              Amarelo Âmbar
+              <div class="small text-body-secondary font-monospace">#ffc107</div>
+            </td>
+            <td class="bg-amarelo-ambar bg-opacity-10 font-monospace small">bg-opacity-10</td>
+            <td class="bg-amarelo-ambar bg-opacity-25 font-monospace small">bg-opacity-25</td>
+            <td class="bg-amarelo-ambar bg-opacity-50 font-monospace small">bg-opacity-50</td>
+            <td class="bg-amarelo-ambar bg-opacity-75 font-monospace small">bg-opacity-75</td>
+            <td class="table-amarelo-ambar font-monospace small fw-semibold">.table-amarelo-ambar</td>
+          </tr>
+          <tr>
+            <td class="border-start border-4 border-coral-vibrante fw-semibold">
+              Coral Vibrante
+              <div class="small text-body-secondary font-monospace">#ff7851</div>
+            </td>
+            <td class="bg-coral-vibrante bg-opacity-10 font-monospace small">bg-opacity-10</td>
+            <td class="bg-coral-vibrante bg-opacity-25 font-monospace small">bg-opacity-25</td>
+            <td class="bg-coral-vibrante bg-opacity-50 font-monospace small">bg-opacity-50</td>
+            <td class="bg-coral-vibrante bg-opacity-75 font-monospace small">bg-opacity-75</td>
+            <td class="table-coral-vibrante font-monospace small fw-semibold">.table-coral-vibrante</td>
+          </tr>
+          <tr>
+            <td class="border-start border-4 border-carmesim-classico fw-semibold">
+              Carmesim Clássico
+              <div class="small text-body-secondary font-monospace">#dc3545</div>
+            </td>
+            <td class="bg-carmesim-classico bg-opacity-10 font-monospace small">bg-opacity-10</td>
+            <td class="bg-carmesim-classico bg-opacity-25 font-monospace small">bg-opacity-25</td>
+            <td class="bg-carmesim-classico bg-opacity-50 font-monospace small">bg-opacity-50</td>
+            <td class="bg-carmesim-classico bg-opacity-75 font-monospace small">bg-opacity-75</td>
+            <td class="table-carmesim-classico font-monospace small fw-semibold">.table-carmesim-classico</td>
+          </tr>
+          <tr>
+            <td class="border-start border-4 border-roxo-ametista fw-semibold">
+              Roxo Ametista
+              <div class="small text-body-secondary font-monospace">#9954bb</div>
+            </td>
+            <td class="bg-roxo-ametista bg-opacity-10 font-monospace small">bg-opacity-10</td>
+            <td class="bg-roxo-ametista bg-opacity-25 font-monospace small">bg-opacity-25</td>
+            <td class="bg-roxo-ametista bg-opacity-50 font-monospace small">bg-opacity-50</td>
+            <td class="bg-roxo-ametista bg-opacity-75 font-monospace small">bg-opacity-75</td>
+            <td class="table-roxo-ametista font-monospace small fw-semibold">.table-roxo-ametista</td>
+          </tr>
+          <tr>
+            <td class="border-start border-4 border-turquesa-neon fw-semibold">
+              Turquesa Neon
+              <div class="small text-body-secondary font-monospace">#32fbe2</div>
+            </td>
+            <td class="bg-turquesa-neon bg-opacity-10 font-monospace small">bg-opacity-10</td>
+            <td class="bg-turquesa-neon bg-opacity-25 font-monospace small">bg-opacity-25</td>
+            <td class="bg-turquesa-neon bg-opacity-50 font-monospace small">bg-opacity-50</td>
+            <td class="bg-turquesa-neon bg-opacity-75 font-monospace small">bg-opacity-75</td>
+            <td class="table-turquesa-neon font-monospace small fw-semibold">.table-turquesa-neon</td>
+          </tr>
+          <tr>
+            <td class="border-start border-4 border-rosa-choque fw-semibold">
+              Rosa Choque
+              <div class="small text-body-secondary font-monospace">#e83e8c</div>
+            </td>
+            <td class="bg-rosa-choque bg-opacity-10 font-monospace small">bg-opacity-10</td>
+            <td class="bg-rosa-choque bg-opacity-25 font-monospace small">bg-opacity-25</td>
+            <td class="bg-rosa-choque bg-opacity-50 font-monospace small">bg-opacity-50</td>
+            <td class="bg-rosa-choque bg-opacity-75 font-monospace small">bg-opacity-75</td>
+            <td class="table-rosa-choque font-monospace small fw-semibold">.table-rosa-choque</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. REFERÊNCIA COMPLETA: TODAS AS 55 CLASSES .table-*
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="section-num text-bg-rosa-choque">5</span>
+          <h2 class="h4 fw-bold mb-0">Todas as 55 Classes <code>.table-*</code> Disponíveis</h2>
+        </div>
+        <span class="small text-body-secondary">Clique em qualquer classe para copiar</span>
+      </div>
+
+      <div class="row g-2 align-items-center mb-3">
+        <div class="col-12 col-md-4">
+          <input type="search" id="galSearch" class="form-control form-control-sm" placeholder="Filtrar tabela por nome, família ou HEX...">
+        </div>
+        <div class="col-12 col-md-8 d-flex flex-wrap gap-1">
+          <button type="button" class="btn btn-sm btn-dark gal-filter active" data-family="all">Todas (55)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-family="vermelhos">Vermelhos (6)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-family="laranjas">Laranjas (6)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-family="amarelos">Amarelos (3)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-family="verdes">Verdes (7)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-family="teal">Verde-água / Teal (3)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-family="cianos">Cianos (4)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-family="azuis">Azuis (8)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-family="roxos">Índigos e Roxos (6)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-family="rosas">Rosas e Magentas (4)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-family="neutros">Neutros / Escala de Cinza (8)</button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-preto">
+            <tr>
+              <th>Nome da Cor</th>
+              <th>Família</th>
+              <th>HEX</th>
+              <th>Classe da Linha / Tabela</th>
+              <th>Estado Ativo</th>
+              <th>Badge Combinado</th>
+            </tr>
+          </thead>
+          <tbody id="galleryBody">
+          <tr class="table-coral-vibrante gallery-row" data-family="vermelhos" data-search="Coral Vibrante coral-vibrante #ff7851 Vermelhos">
+            <td class="fw-semibold">Coral Vibrante</td>
+            <td><span class="small opacity-75">Vermelhos</span></td>
+            <td class="font-monospace">#ff7851</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-coral-vibrante" title="Copiar classe">.table-coral-vibrante</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-coral-vibrante">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-coral-rosado gallery-row" data-family="vermelhos" data-search="Coral Rosado coral-rosado #eb6864 Vermelhos">
+            <td class="fw-semibold">Coral Rosado</td>
+            <td><span class="small opacity-75">Vermelhos</span></td>
+            <td class="font-monospace">#eb6864</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-coral-rosado" title="Copiar classe">.table-coral-rosado</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-coral-rosado">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-vermelho-tomate gallery-row" data-family="vermelhos" data-search="Vermelho Tomate vermelho-tomate #ff4136 Vermelhos">
+            <td class="fw-semibold">Vermelho Tomate</td>
+            <td><span class="small opacity-75">Vermelhos</span></td>
+            <td class="font-monospace">#ff4136</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-vermelho-tomate" title="Copiar classe">.table-vermelho-tomate</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-vermelho-tomate">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-carmesim-classico gallery-row" data-family="vermelhos" data-search="Carmesim Clássico carmesim-classico #dc3545 Vermelhos">
+            <td class="fw-semibold">Carmesim Clássico</td>
+            <td><span class="small opacity-75">Vermelhos</span></td>
+            <td class="font-monospace">#dc3545</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-carmesim-classico" title="Copiar classe">.table-carmesim-classico</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-carmesim-classico">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-vermelho-cinabrio gallery-row" data-family="vermelhos" data-search="Vermelho Cinábrio vermelho-cinabrio #df382c Vermelhos">
+            <td class="fw-semibold">Vermelho Cinábrio</td>
+            <td><span class="small opacity-75">Vermelhos</span></td>
+            <td class="font-monospace">#df382c</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-vermelho-cinabrio" title="Copiar classe">.table-vermelho-cinabrio</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-vermelho-cinabrio">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-vermelho-sangue gallery-row" data-family="vermelhos" data-search="Vermelho Sangue vermelho-sangue #cc0000 Vermelhos">
+            <td class="fw-semibold">Vermelho Sangue</td>
+            <td><span class="small opacity-75">Vermelhos</span></td>
+            <td class="font-monospace">#cc0000</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-vermelho-sangue" title="Copiar classe">.table-vermelho-sangue</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-vermelho-sangue">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-damasco-dourado gallery-row" data-family="laranjas" data-search="Damasco Dourado damasco-dourado #f0ad4e Laranjas">
+            <td class="fw-semibold">Damasco Dourado</td>
+            <td><span class="small opacity-75">Laranjas</span></td>
+            <td class="font-monospace">#f0ad4e</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-damasco-dourado" title="Copiar classe">.table-damasco-dourado</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-damasco-dourado">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-laranja-vibrante gallery-row" data-family="laranjas" data-search="Laranja Vibrante laranja-vibrante #fd7e14 Laranjas">
+            <td class="fw-semibold">Laranja Vibrante</td>
+            <td><span class="small opacity-75">Laranjas</span></td>
+            <td class="font-monospace">#fd7e14</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-laranja-vibrante" title="Copiar classe">.table-laranja-vibrante</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-laranja-vibrante">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-laranja-chama gallery-row" data-family="laranjas" data-search="Laranja Chama laranja-chama #e95420 Laranjas">
+            <td class="fw-semibold">Laranja Chama</td>
+            <td><span class="small opacity-75">Laranjas</span></td>
+            <td class="font-monospace">#e95420</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-laranja-chama" title="Copiar classe">.table-laranja-chama</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-laranja-chama">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-laranja-ambar gallery-row" data-family="laranjas" data-search="Laranja Âmbar laranja-ambar #ff9800 Laranjas">
+            <td class="fw-semibold">Laranja Âmbar</td>
+            <td><span class="small opacity-75">Laranjas</span></td>
+            <td class="font-monospace">#ff9800</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-laranja-ambar" title="Copiar classe">.table-laranja-ambar</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-laranja-ambar">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-laranja-terracota gallery-row" data-family="laranjas" data-search="Laranja Terracota laranja-terracota #df6919 Laranjas">
+            <td class="fw-semibold">Laranja Terracota</td>
+            <td><span class="small opacity-75">Laranjas</span></td>
+            <td class="font-monospace">#df6919</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-laranja-terracota" title="Copiar classe">.table-laranja-terracota</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-laranja-terracota">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-laranja-ocre gallery-row" data-family="laranjas" data-search="Laranja Ocre laranja-ocre #d9831f Laranjas">
+            <td class="fw-semibold">Laranja Ocre</td>
+            <td><span class="small opacity-75">Laranjas</span></td>
+            <td class="font-monospace">#d9831f</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-laranja-ocre" title="Copiar classe">.table-laranja-ocre</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-laranja-ocre">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-amarelo-limao gallery-row" data-family="amarelos" data-search="Amarelo Limão amarelo-limao #f5e625 Amarelos">
+            <td class="fw-semibold">Amarelo Limão</td>
+            <td><span class="small opacity-75">Amarelos</span></td>
+            <td class="font-monospace">#f5e625</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-amarelo-limao" title="Copiar classe">.table-amarelo-limao</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-amarelo-limao">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-amarelo-ambar gallery-row" data-family="amarelos" data-search="Amarelo Âmbar amarelo-ambar #ffc107 Amarelos">
+            <td class="fw-semibold">Amarelo Âmbar</td>
+            <td><span class="small opacity-75">Amarelos</span></td>
+            <td class="font-monospace">#ffc107</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-amarelo-ambar" title="Copiar classe">.table-amarelo-ambar</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-amarelo-ambar">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-amarelo-mostarda gallery-row" data-family="amarelos" data-search="Amarelo Mostarda amarelo-mostarda #b58900 Amarelos">
+            <td class="fw-semibold">Amarelo Mostarda</td>
+            <td><span class="small opacity-75">Amarelos</span></td>
+            <td class="font-monospace">#b58900</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-amarelo-mostarda" title="Copiar classe">.table-amarelo-mostarda</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-amarelo-mostarda">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-verde-menta-neon gallery-row" data-family="verdes" data-search="Verde Menta Neon verde-menta-neon #3cf281 Verdes">
+            <td class="fw-semibold">Verde Menta Neon</td>
+            <td><span class="small opacity-75">Verdes</span></td>
+            <td class="font-monospace">#3cf281</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-verde-menta-neon" title="Copiar classe">.table-verde-menta-neon</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-verde-menta-neon">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-verde-pistache gallery-row" data-family="verdes" data-search="Verde Pistache verde-pistache #93c54b Verdes">
+            <td class="fw-semibold">Verde Pistache</td>
+            <td><span class="small opacity-75">Verdes</span></td>
+            <td class="font-monospace">#93c54b</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-verde-pistache" title="Copiar classe">.table-verde-pistache</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-verde-pistache">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-verde-primavera gallery-row" data-family="verdes" data-search="Verde Primavera verde-primavera #4bbf73 Verdes">
+            <td class="fw-semibold">Verde Primavera</td>
+            <td><span class="small opacity-75">Verdes</span></td>
+            <td class="font-monospace">#4bbf73</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-verde-primavera" title="Copiar classe">.table-verde-primavera</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-verde-primavera">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-verde-maca gallery-row" data-family="verdes" data-search="Verde Maçã verde-maca #73a839 Verdes">
+            <td class="fw-semibold">Verde Maçã</td>
+            <td><span class="small opacity-75">Verdes</span></td>
+            <td class="font-monospace">#73a839</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-verde-maca" title="Copiar classe">.table-verde-maca</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-verde-maca">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-verde-floresta-claro gallery-row" data-family="verdes" data-search="Verde Floresta Claro verde-floresta-claro #28a745 Verdes">
+            <td class="fw-semibold">Verde Floresta Claro</td>
+            <td><span class="small opacity-75">Verdes</span></td>
+            <td class="font-monospace">#28a745</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-verde-floresta-claro" title="Copiar classe">.table-verde-floresta-claro</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-verde-floresta-claro">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-verde-lima-vivo gallery-row" data-family="verdes" data-search="Verde Lima Vivo verde-lima-vivo #3fb618 Verdes">
+            <td class="fw-semibold">Verde Lima Vivo</td>
+            <td><span class="small opacity-75">Verdes</span></td>
+            <td class="font-monospace">#3fb618</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-verde-lima-vivo" title="Copiar classe">.table-verde-lima-vivo</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-verde-lima-vivo">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-verde-musgo gallery-row" data-family="verdes" data-search="Verde Musgo verde-musgo #469408 Verdes">
+            <td class="fw-semibold">Verde Musgo</td>
+            <td><span class="small opacity-75">Verdes</span></td>
+            <td class="font-monospace">#469408</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-verde-musgo" title="Copiar classe">.table-verde-musgo</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-verde-musgo">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-turquesa-neon gallery-row" data-family="teal" data-search="Turquesa Neon turquesa-neon #32fbe2 Verde-água / Teal">
+            <td class="fw-semibold">Turquesa Neon</td>
+            <td><span class="small opacity-75">Verde-água / Teal</span></td>
+            <td class="font-monospace">#32fbe2</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-turquesa-neon" title="Copiar classe">.table-turquesa-neon</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-turquesa-neon">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-verde-agua-classico gallery-row" data-family="teal" data-search="Verde-água Clássico verde-agua-classico #20c997 Verde-água / Teal">
+            <td class="fw-semibold">Verde-água Clássico</td>
+            <td><span class="small opacity-75">Verde-água / Teal</span></td>
+            <td class="font-monospace">#20c997</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-verde-agua-classico" title="Copiar classe">.table-verde-agua-classico</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-verde-agua-classico">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-verde-mar gallery-row" data-family="teal" data-search="Verde-mar verde-mar #2aa198 Verde-água / Teal">
+            <td class="fw-semibold">Verde-mar</td>
+            <td><span class="small opacity-75">Verde-água / Teal</span></td>
+            <td class="font-monospace">#2aa198</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-verde-mar" title="Copiar classe">.table-verde-mar</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-verde-mar">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-azul-ceu-claro gallery-row" data-family="cianos" data-search="Azul Céu Claro azul-ceu-claro #75caeb Cianos">
+            <td class="fw-semibold">Azul Céu Claro</td>
+            <td><span class="small opacity-75">Cianos</span></td>
+            <td class="font-monospace">#75caeb</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-azul-ceu-claro" title="Copiar classe">.table-azul-ceu-claro</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-azul-ceu-claro">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-azul-celeste gallery-row" data-family="cianos" data-search="Azul Celeste azul-celeste #29abe0 Cianos">
+            <td class="fw-semibold">Azul Celeste</td>
+            <td><span class="small opacity-75">Cianos</span></td>
+            <td class="font-monospace">#29abe0</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-azul-celeste" title="Copiar classe">.table-azul-celeste</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-azul-celeste">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-ciano-petroleo-claro gallery-row" data-family="cianos" data-search="Ciano Petróleo Claro ciano-petroleo-claro #17a2b8 Cianos">
+            <td class="fw-semibold">Ciano Petróleo Claro</td>
+            <td><span class="small opacity-75">Cianos</span></td>
+            <td class="font-monospace">#17a2b8</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-ciano-petroleo-claro" title="Copiar classe">.table-ciano-petroleo-claro</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-ciano-petroleo-claro">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-azul-ceruleo-escuro gallery-row" data-family="cianos" data-search="Azul Cerúleo Escuro azul-ceruleo-escuro #008cba Cianos">
+            <td class="fw-semibold">Azul Cerúleo Escuro</td>
+            <td><span class="small opacity-75">Cianos</span></td>
+            <td class="font-monospace">#008cba</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-azul-ceruleo-escuro" title="Copiar classe">.table-azul-ceruleo-escuro</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-azul-ceruleo-escuro">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-azul-pervinca gallery-row" data-family="azuis" data-search="Azul Pervinca azul-pervinca #686dc3 Azuis">
+            <td class="fw-semibold">Azul Pervinca</td>
+            <td><span class="small opacity-75">Azuis</span></td>
+            <td class="font-monospace">#686dc3</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-azul-pervinca" title="Copiar classe">.table-azul-pervinca</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-azul-pervinca">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-azul-royal-vivo gallery-row" data-family="azuis" data-search="Azul Royal Vivo azul-royal-vivo #3459e6 Azuis">
+            <td class="fw-semibold">Azul Royal Vivo</td>
+            <td><span class="small opacity-75">Azuis</span></td>
+            <td class="font-monospace">#3459e6</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-azul-royal-vivo" title="Copiar classe">.table-azul-royal-vivo</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-azul-royal-vivo">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-azul-material gallery-row" data-family="azuis" data-search="Azul Material azul-material #2196f3 Azuis">
+            <td class="fw-semibold">Azul Material</td>
+            <td><span class="small opacity-75">Azuis</span></td>
+            <td class="font-monospace">#2196f3</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-azul-material" title="Copiar classe">.table-azul-material</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-azul-material">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-azul-eletrico gallery-row" data-family="azuis" data-search="Azul Elétrico azul-eletrico #007bff Azuis">
+            <td class="fw-semibold">Azul Elétrico</td>
+            <td><span class="small opacity-75">Azuis</span></td>
+            <td class="font-monospace">#007bff</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-azul-eletrico" title="Copiar classe">.table-azul-eletrico</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-azul-eletrico">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-azul-jeans gallery-row" data-family="azuis" data-search="Azul Jeans azul-jeans #446e9b Azuis">
+            <td class="fw-semibold">Azul Jeans</td>
+            <td><span class="small opacity-75">Azuis</span></td>
+            <td class="font-monospace">#446e9b</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-azul-jeans" title="Copiar classe">.table-azul-jeans</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-azul-jeans">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-azul-cadete gallery-row" data-family="azuis" data-search="Azul Cadete azul-cadete #375a7f Azuis">
+            <td class="fw-semibold">Azul Cadete</td>
+            <td><span class="small opacity-75">Azuis</span></td>
+            <td class="font-monospace">#375a7f</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-azul-cadete" title="Copiar classe">.table-azul-cadete</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-azul-cadete">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-azul-meia-noite gallery-row" data-family="azuis" data-search="Azul Meia-noite azul-meia-noite #2c3e50 Azuis">
+            <td class="fw-semibold">Azul Meia-noite</td>
+            <td><span class="small opacity-75">Azuis</span></td>
+            <td class="font-monospace">#2c3e50</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-azul-meia-noite" title="Copiar classe">.table-azul-meia-noite</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-azul-meia-noite">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-azul-marinho-profundo gallery-row" data-family="azuis" data-search="Azul Marinho Profundo azul-marinho-profundo #033c73 Azuis">
+            <td class="fw-semibold">Azul Marinho Profundo</td>
+            <td><span class="small opacity-75">Azuis</span></td>
+            <td class="font-monospace">#033c73</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-azul-marinho-profundo" title="Copiar classe">.table-azul-marinho-profundo</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-azul-marinho-profundo">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-roxo-ametista gallery-row" data-family="roxos" data-search="Roxo Ametista roxo-ametista #9954bb Índigos e Roxos">
+            <td class="fw-semibold">Roxo Ametista</td>
+            <td><span class="small opacity-75">Índigos e Roxos</span></td>
+            <td class="font-monospace">#9954bb</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-roxo-ametista" title="Copiar classe">.table-roxo-ametista</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-roxo-ametista">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-indigo-classico gallery-row" data-family="roxos" data-search="Índigo Clássico indigo-classico #6f42c1 Índigos e Roxos">
+            <td class="fw-semibold">Índigo Clássico</td>
+            <td><span class="small opacity-75">Índigos e Roxos</span></td>
+            <td class="font-monospace">#6f42c1</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-indigo-classico" title="Copiar classe">.table-indigo-classico</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-indigo-classico">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-violeta-eletrico gallery-row" data-family="roxos" data-search="Violeta Elétrico violeta-eletrico #6610f2 Índigos e Roxos">
+            <td class="fw-semibold">Violeta Elétrico</td>
+            <td><span class="small opacity-75">Índigos e Roxos</span></td>
+            <td class="font-monospace">#6610f2</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-violeta-eletrico" title="Copiar classe">.table-violeta-eletrico</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-violeta-eletrico">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-roxo-purpura gallery-row" data-family="roxos" data-search="Roxo Púrpura roxo-purpura #9c27b0 Índigos e Roxos">
+            <td class="fw-semibold">Roxo Púrpura</td>
+            <td><span class="small opacity-75">Índigos e Roxos</span></td>
+            <td class="font-monospace">#9c27b0</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-roxo-purpura" title="Copiar classe">.table-roxo-purpura</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-roxo-purpura">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-roxo-real gallery-row" data-family="roxos" data-search="Roxo Real roxo-real #593196 Índigos e Roxos">
+            <td class="fw-semibold">Roxo Real</td>
+            <td><span class="small opacity-75">Índigos e Roxos</span></td>
+            <td class="font-monospace">#593196</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-roxo-real" title="Copiar classe">.table-roxo-real</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-roxo-real">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-roxo-berinjela gallery-row" data-family="roxos" data-search="Roxo Berinjela roxo-berinjela #613d7c Índigos e Roxos">
+            <td class="fw-semibold">Roxo Berinjela</td>
+            <td><span class="small opacity-75">Índigos e Roxos</span></td>
+            <td class="font-monospace">#613d7c</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-roxo-berinjela" title="Copiar classe">.table-roxo-berinjela</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-roxo-berinjela">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-rosa-morango gallery-row" data-family="rosas" data-search="Rosa Morango rosa-morango #fc346f Rosas e Magentas">
+            <td class="fw-semibold">Rosa Morango</td>
+            <td><span class="small opacity-75">Rosas e Magentas</span></td>
+            <td class="font-monospace">#fc346f</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-rosa-morango" title="Copiar classe">.table-rosa-morango</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-rosa-morango">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-rosa-choque gallery-row" data-family="rosas" data-search="Rosa Choque rosa-choque #e83e8c Rosas e Magentas">
+            <td class="fw-semibold">Rosa Choque</td>
+            <td><span class="small opacity-75">Rosas e Magentas</span></td>
+            <td class="font-monospace">#e83e8c</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-rosa-choque" title="Copiar classe">.table-rosa-choque</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-rosa-choque">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-magenta-neon gallery-row" data-family="rosas" data-search="Magenta Neon magenta-neon #ea39b8 Rosas e Magentas">
+            <td class="fw-semibold">Magenta Neon</td>
+            <td><span class="small opacity-75">Rosas e Magentas</span></td>
+            <td class="font-monospace">#ea39b8</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-magenta-neon" title="Copiar classe">.table-magenta-neon</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-magenta-neon">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-vinho-borgonha gallery-row" data-family="rosas" data-search="Vinho Borgonha vinho-borgonha #772953 Rosas e Magentas">
+            <td class="fw-semibold">Vinho Borgonha</td>
+            <td><span class="small opacity-75">Rosas e Magentas</span></td>
+            <td class="font-monospace">#772953</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-vinho-borgonha" title="Copiar classe">.table-vinho-borgonha</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-vinho-borgonha">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-branco gallery-row" data-family="neutros" data-search="Branco branco #ffffff Neutros / Escala de Cinza">
+            <td class="fw-semibold">Branco</td>
+            <td><span class="small opacity-75">Neutros / Escala de Cinza</span></td>
+            <td class="font-monospace">#ffffff</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-branco" title="Copiar classe">.table-branco</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-branco">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-cinza-nevoa gallery-row" data-family="neutros" data-search="Cinza Névoa cinza-nevoa #dee2e6 Neutros / Escala de Cinza">
+            <td class="fw-semibold">Cinza Névoa</td>
+            <td><span class="small opacity-75">Neutros / Escala de Cinza</span></td>
+            <td class="font-monospace">#dee2e6</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-cinza-nevoa" title="Copiar classe">.table-cinza-nevoa</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-cinza-nevoa">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-cinza-prata gallery-row" data-family="neutros" data-search="Cinza Prata cinza-prata #b4bcc2 Neutros / Escala de Cinza">
+            <td class="fw-semibold">Cinza Prata</td>
+            <td><span class="small opacity-75">Neutros / Escala de Cinza</span></td>
+            <td class="font-monospace">#b4bcc2</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-cinza-prata" title="Copiar classe">.table-cinza-prata</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-cinza-prata">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-cinza-concreto gallery-row" data-family="neutros" data-search="Cinza Concreto cinza-concreto #95a5a6 Neutros / Escala de Cinza">
+            <td class="fw-semibold">Cinza Concreto</td>
+            <td><span class="small opacity-75">Neutros / Escala de Cinza</span></td>
+            <td class="font-monospace">#95a5a6</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-cinza-concreto" title="Copiar classe">.table-cinza-concreto</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-cinza-concreto">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-cinza-chumbo-claro gallery-row" data-family="neutros" data-search="Cinza Chumbo Claro cinza-chumbo-claro #7b8a8b Neutros / Escala de Cinza">
+            <td class="fw-semibold">Cinza Chumbo Claro</td>
+            <td><span class="small opacity-75">Neutros / Escala de Cinza</span></td>
+            <td class="font-monospace">#7b8a8b</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-cinza-chumbo-claro" title="Copiar classe">.table-cinza-chumbo-claro</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-cinza-chumbo-claro">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-cinza-grafite gallery-row" data-family="neutros" data-search="Cinza Grafite cinza-grafite #343a40 Neutros / Escala de Cinza">
+            <td class="fw-semibold">Cinza Grafite</td>
+            <td><span class="small opacity-75">Neutros / Escala de Cinza</span></td>
+            <td class="font-monospace">#343a40</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-cinza-grafite" title="Copiar classe">.table-cinza-grafite</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-cinza-grafite">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-cinza-onix gallery-row" data-family="neutros" data-search="Cinza Ônix cinza-onix #212529 Neutros / Escala de Cinza">
+            <td class="fw-semibold">Cinza Ônix</td>
+            <td><span class="small opacity-75">Neutros / Escala de Cinza</span></td>
+            <td class="font-monospace">#212529</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-cinza-onix" title="Copiar classe">.table-cinza-onix</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-cinza-onix">Badge</span>
+            </td>
+          </tr>
+          <tr class="table-preto gallery-row" data-family="neutros" data-search="Preto preto #000000 Neutros / Escala de Cinza">
+            <td class="fw-semibold">Preto</td>
+            <td><span class="small opacity-75">Neutros / Escala de Cinza</span></td>
+            <td class="font-monospace">#000000</td>
+            <td>
+              <button type="button" class="copy-tag" data-copy="table-preto" title="Copiar classe">.table-preto</button>
+            </td>
+            <td class="table-active font-monospace small">.table-active</td>
+            <td>
+              <span class="badge bg-preto">Badge</span>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="galEmpty" class="alert alert-warning mt-3 d-none">
+        Nenhuma cor corresponde ao filtro informado.
+      </div>
+    </section>
+  </main>
+
+  <div id="copyToast" class="copy-toast alert alert-dark py-2 px-3 mb-0 small fw-semibold" role="status" aria-live="polite">
+    Copiado!
+  </div>
+
+  <script>
+    (function () {
+      // Theme toggle
+      const toggleTheme = document.getElementById('toggleTheme');
+      toggleTheme.addEventListener('click', () => {
+        const htmlEl = document.documentElement;
+        const next = htmlEl.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-bs-theme', next);
+        toggleTheme.textContent = next === 'dark' ? 'Alternar Tema Claro' : 'Alternar Tema Escuro';
+      });
+
+      // Toast & Copy helper
+      const toast = document.getElementById('copyToast');
+      let toastTimer = null;
+      function copyText(val) {
+        const done = () => {
+          toast.textContent = 'Copiado: ' + val;
+          toast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove('show'), 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(done);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = val;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          done();
+        }
+      }
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-copy]');
+        if (btn) copyText(btn.dataset.copy);
+      });
+
+      // Interactive Playground
+      const selTable = document.getElementById('selTable');
+      const selHead = document.getElementById('selHead');
+      const selFoot = document.getElementById('selFoot');
+      const pgOpts = document.querySelectorAll('.pg-opt');
+      const pgTable = document.getElementById('pgTable');
+      const pgHead = document.getElementById('pgHead');
+      const pgFoot = document.getElementById('pgFoot');
+      const pgCode = document.getElementById('pgCode');
+      const copySnippet = document.getElementById('copySnippet');
+
+      function updatePlayground() {
+        const tClasses = ['table', 'align-middle'];
+        pgOpts.forEach((chk) => {
+          if (chk.checked) tClasses.push(chk.value);
+        });
+        if (selTable.value) tClasses.push('table-' + selTable.value);
+        pgTable.className = tClasses.join(' ') + ' mb-3';
+
+        const hClass = selHead.value ? 'table-' + selHead.value : '';
+        const fClass = selFoot.value ? 'table-' + selFoot.value : '';
+        pgHead.className = hClass;
+        pgFoot.className = fClass;
+
+        const headAttr = hClass ? ` class="${hClass}"` : '';
+        const footAttr = fClass ? ` class="${fClass}"` : '';
+        pgCode.textContent =
+`<table class="${tClasses.join(' ')}">
+  <thead${headAttr}>
+    <tr><th>#</th><th>Projeto</th><th>Status</th></tr>
+  </thead>
+  <tbody class="table-group-divider">
+    <tr><td>01</td><td>Portal Financeiro</td><td><span class="badge bg-verde-floresta-claro">Concluído</span></td></tr>
+    <tr class="table-active"><td>02</td><td>Migração API v3</td><td><span class="badge bg-azul-celeste">Em revisão</span></td></tr>
+  </tbody>
+  <tfoot${footAttr}>
+    <tr><td colspan="3">Total Consolidado</td></tr>
+  </tfoot>
+</table>`;
+      }
+
+      [selTable, selHead, selFoot].forEach((el) => el.addEventListener('change', updatePlayground));
+      pgOpts.forEach((chk) => chk.addEventListener('change', updatePlayground));
+      copySnippet.addEventListener('click', () => copyText(pgCode.textContent));
+      updatePlayground();
+
+      // 55-class Reference Gallery Filter
+      const galSearch = document.getElementById('galSearch');
+      const galBtns = document.querySelectorAll('.gal-filter');
+      const galRows = document.querySelectorAll('.gallery-row');
+      const galEmpty = document.getElementById('galEmpty');
+      let activeFam = 'all';
+
+      function normalize(s) {
+        return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function filterGallery() {
+        const q = normalize(galSearch.value.trim());
+        let visible = 0;
+        galRows.forEach((row) => {
+          const okFam = activeFam === 'all' || row.dataset.family === activeFam;
+          const okQ = !q || normalize(row.dataset.search).includes(q);
+          const show = okFam && okQ;
+          row.classList.toggle('d-none', !show);
+          if (show) visible++;
+        });
+        galEmpty.classList.toggle('d-none', visible > 0);
+      }
+
+      galBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFam = btn.dataset.family;
+          galBtns.forEach((b) => {
+            const isAct = b === btn;
+            b.classList.toggle('active', isAct);
+            b.classList.toggle('btn-dark', isAct);
+            b.classList.toggle('btn-outline-dark', !isAct);
+          });
+          filterGallery();
+        });
+      });
+      galSearch.addEventListener('input', filterGallery);
+    })();
+  </script>
+</body>
+</html>

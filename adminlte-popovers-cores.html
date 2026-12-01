@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplos de Popovers — AdminLTE Colors Plus (83 Cores)</title>
+  <link rel="stylesheet" href="static/bs/css/bootstrap.min.css">
+  <link rel="stylesheet" href="static/bs-5.3.8-lr/adminlte-colors-plus.css">
+  <style>
+    body {
+      padding-bottom: 4rem;
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 0.375rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    /* Ponte CSS reutilizável: conecta --lte-card-variant-* (.card-*) de adminlte-colors-plus.css às variáveis de .popover */
+    .card-black-fallback {
+      --lte-card-variant-bg: #000;
+      --lte-card-variant-bg-rgb: 0, 0, 0;
+      --lte-card-variant-color: #fff;
+      --lte-card-variant-color-rgb: 255, 255, 255;
+    }
+    .popover.pop-header {
+      --bs-popover-border-color: var(--lte-card-variant-bg);
+      --bs-popover-header-bg: var(--lte-card-variant-bg);
+      --bs-popover-header-color: var(--lte-card-variant-color);
+    }
+    .popover.pop-solid {
+      --bs-popover-bg: var(--lte-card-variant-bg);
+      --bs-popover-border-color: var(--lte-card-variant-bg);
+      --bs-popover-body-color: var(--lte-card-variant-color);
+      --bs-popover-header-bg: rgba(0, 0, 0, 0.14);
+      --bs-popover-header-color: var(--lte-card-variant-color);
+    }
+    .popover.pop-subtle {
+      --bs-popover-bg: color-mix(in srgb, var(--lte-card-variant-bg) 15%, var(--bs-body-bg));
+      --bs-popover-border-color: var(--lte-card-variant-bg);
+      --bs-popover-header-bg: color-mix(in srgb, var(--lte-card-variant-bg) 28%, var(--bs-body-bg));
+      --bs-popover-header-color: var(--bs-body-color);
+      --bs-popover-body-color: var(--bs-body-color);
+    }
+    .static-pop-wrap .popover {
+      position: relative;
+      display: block;
+      z-index: 1;
+      max-width: 100%;
+    }
+    .code-box {
+      background: var(--bs-tertiary-bg);
+      border: 1px solid var(--bs-border-color);
+      font-family: var(--bs-font-monospace);
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-pill {
+      background: var(--bs-tertiary-bg);
+      color: var(--bs-body-color);
+      border: 1px solid var(--bs-border-color);
+      border-radius: 0.25rem;
+      font-family: var(--bs-font-monospace);
+      font-size: 0.72rem;
+      padding: 0.12rem 0.45rem;
+      cursor: pointer;
+    }
+    .copy-pill:hover {
+      background: var(--bs-secondary-bg);
+    }
+    .copy-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1080;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="py-4 border-bottom bg-body-tertiary mb-4">
+    <div class="container-xxl">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Popovers com AdminLTE Colors Plus (83 Cores)</h1>
+          <p class="mb-0 text-body-secondary small">
+            Exemplos de <code>.popover</code> usando <code>data-bs-custom-class</code> conectado às variáveis <code>--lte-card-variant-*</code> de <code>adminlte-colors-plus.css</code>.
+          </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="adminlte-colors-plus.html" class="btn btn-outline-primary btn-sm">Catálogo</a>
+          <a href="adminlte-tabelas-cores.html" class="btn btn-outline-secondary btn-sm">Tabelas</a>
+          <a href="adminlte-formularios-cores.html" class="btn btn-outline-secondary btn-sm">Formulários</a>
+          <a href="adminlte-cards-cores.html" class="btn btn-outline-secondary btn-sm">Cards</a>
+          <a href="adminlte-modal-cores.html" class="btn btn-outline-secondary btn-sm">Modal</a>
+          <a href="adminlte-navbar-cores.html" class="btn btn-outline-secondary btn-sm">Navbar</a>
+          <a href="adminlte-pagination-cores.html" class="btn btn-outline-secondary btn-sm">Pagination</a>
+          <button type="button" id="toggleTheme" class="btn btn-dark btn-sm">Alternar Tema Escuro</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-xxl d-flex flex-column gap-5">
+
+    <!-- =========================================================
+         1. CONSTRUTOR INTERATIVO DE POPOVER
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-teal">1</span>
+        <h2 class="h4 fw-bold mb-0">Construtor Interativo de Popover</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-5">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Personalização</div>
+            <div class="card-body d-flex flex-column gap-3">
+              <div>
+                <label for="pgColor" class="form-label small fw-bold mb-1">Cor (todas as 83 cores)</label>
+                <select id="pgColor" class="form-select form-select-sm"><optgroup label="AdminLTE v4 (14)">
+              <option value="orange">Orange (#c84e10)</option>
+              <option value="amber">Amber (#a56710)</option>
+              <option value="olive">Olive (#5f7f0f)</option>
+              <option value="teal" selected>Teal (#12827d)</option>
+              <option value="sky">Sky (#127caf)</option>
+              <option value="indigo">Indigo (#6f60ea)</option>
+              <option value="violet">Violet (#9553db)</option>
+              <option value="fuchsia">Fuchsia (#b347be)</option>
+              <option value="pink">Pink (#cd388d)</option>
+              <option value="navy">Navy (#1d2d4c)</option>
+              <option value="steel">Steel (#3a4860)</option>
+              <option value="slate">Slate (#566577)</option>
+              <option value="graphite">Graphite (#32363c)</option>
+              <option value="midnight">Midnight (#1e1d2d)</option>
+              </optgroup>
+              <optgroup label="AdminLTE 3 Compat (14)">
+              <option value="lightblue">Lightblue (#3c8dbc)</option>
+              <option value="lime">Lime (#01ff70)</option>
+              <option value="maroon">Maroon (#d81b60)</option>
+              <option value="blue">Blue (#007bff)</option>
+              <option value="purple">Purple (#6f42c1)</option>
+              <option value="red">Red (#dc3545)</option>
+              <option value="yellow">Yellow (#ffc107)</option>
+              <option value="green">Green (#28a745)</option>
+              <option value="cyan">Cyan (#17a2b8)</option>
+              <option value="gray">Gray (#6c757d)</option>
+              <option value="gray-dark">Gray Dark (#343a40)</option>
+              <option value="gray-light">Gray Light (#f2f4f5)</option>
+              <option value="white">White (#ffffff)</option>
+              <option value="black">Black (#000000)</option>
+              </optgroup>
+              <optgroup label="Plus — Vermelhos (6)">
+              <option value="coral-vibrante">Coral Vibrante (#ff7851)</option>
+              <option value="coral-rosado">Coral Rosado (#eb6864)</option>
+              <option value="vermelho-tomate">Vermelho Tomate (#ff4136)</option>
+              <option value="carmesim-classico">Carmesim Clássico (#dc3545)</option>
+              <option value="vermelho-cinabrio">Vermelho Cinábrio (#df382c)</option>
+              <option value="vermelho-sangue">Vermelho Sangue (#cc0000)</option>
+              </optgroup>
+              <optgroup label="Plus — Laranjas (6)">
+              <option value="damasco-dourado">Damasco Dourado (#f0ad4e)</option>
+              <option value="laranja-vibrante">Laranja Vibrante (#fd7e14)</option>
+              <option value="laranja-chama">Laranja Chama (#e95420)</option>
+              <option value="laranja-ambar">Laranja Âmbar (#ff9800)</option>
+              <option value="laranja-terracota">Laranja Terracota (#df6919)</option>
+              <option value="laranja-ocre">Laranja Ocre (#d9831f)</option>
+              </optgroup>
+              <optgroup label="Plus — Amarelos (3)">
+              <option value="amarelo-limao">Amarelo Limão (#f5e625)</option>
+              <option value="amarelo-ambar">Amarelo Âmbar (#ffc107)</option>
+              <option value="amarelo-mostarda">Amarelo Mostarda (#b58900)</option>
+              </optgroup>
+              <optgroup label="Plus — Verdes (7)">
+              <option value="verde-menta-neon">Verde Menta Neon (#3cf281)</option>
+              <option value="verde-pistache">Verde Pistache (#93c54b)</option>
+              <option value="verde-primavera">Verde Primavera (#4bbf73)</option>
+              <option value="verde-maca">Verde Maçã (#73a839)</option>
+              <option value="verde-floresta-claro">Verde Floresta Claro (#28a745)</option>
+              <option value="verde-lima-vivo">Verde Lima Vivo (#3fb618)</option>
+              <option value="verde-musgo">Verde Musgo (#469408)</option>
+              </optgroup>
+              <optgroup label="Plus — Verde-água / Teal (3)">
+              <option value="turquesa-neon">Turquesa Neon (#32fbe2)</option>
+              <option value="verde-agua-classico">Verde-água Clássico (#20c997)</option>
+              <option value="verde-mar">Verde-mar (#2aa198)</option>
+              </optgroup>
+              <optgroup label="Plus — Cianos (4)">
+              <option value="azul-ceu-claro">Azul Céu Claro (#75caeb)</option>
+              <option value="azul-celeste">Azul Celeste (#29abe0)</option>
+              <option value="ciano-petroleo-claro">Ciano Petróleo Claro (#17a2b8)</option>
+              <option value="azul-ceruleo-escuro">Azul Cerúleo Escuro (#008cba)</option>
+              </optgroup>
+              <optgroup label="Plus — Azuis (8)">
+              <option value="azul-pervinca">Azul Pervinca (#686dc3)</option>
+              <option value="azul-royal-vivo">Azul Royal Vivo (#3459e6)</option>
+              <option value="azul-material">Azul Material (#2196f3)</option>
+              <option value="azul-eletrico">Azul Elétrico (#007bff)</option>
+              <option value="azul-jeans">Azul Jeans (#446e9b)</option>
+              <option value="azul-cadete">Azul Cadete (#375a7f)</option>
+              <option value="azul-meia-noite">Azul Meia-noite (#2c3e50)</option>
+              <option value="azul-marinho-profundo">Azul Marinho Profundo (#033c73)</option>
+              </optgroup>
+              <optgroup label="Plus — Índigos e Roxos (6)">
+              <option value="roxo-ametista">Roxo Ametista (#9954bb)</option>
+              <option value="indigo-classico">Índigo Clássico (#6f42c1)</option>
+              <option value="violeta-eletrico">Violeta Elétrico (#6610f2)</option>
+              <option value="roxo-purpura">Roxo Púrpura (#9c27b0)</option>
+              <option value="roxo-real">Roxo Real (#593196)</option>
+              <option value="roxo-berinjela">Roxo Berinjela (#613d7c)</option>
+              </optgroup>
+              <optgroup label="Plus — Rosas e Magentas (4)">
+              <option value="rosa-morango">Rosa Morango (#fc346f)</option>
+              <option value="rosa-choque">Rosa Choque (#e83e8c)</option>
+              <option value="magenta-neon">Magenta Neon (#ea39b8)</option>
+              <option value="vinho-borgonha">Vinho Borgonha (#772953)</option>
+              </optgroup>
+              <optgroup label="Plus — Neutros / Escala de Cinza (8)">
+              <option value="branco">Branco (#ffffff)</option>
+              <option value="cinza-nevoa">Cinza Névoa (#dee2e6)</option>
+              <option value="cinza-prata">Cinza Prata (#b4bcc2)</option>
+              <option value="cinza-concreto">Cinza Concreto (#95a5a6)</option>
+              <option value="cinza-chumbo-claro">Cinza Chumbo Claro (#7b8a8b)</option>
+              <option value="cinza-grafite">Cinza Grafite (#343a40)</option>
+              <option value="cinza-onix">Cinza Ônix (#212529)</option>
+              <option value="preto">Preto (#000000)</option>
+              </optgroup></select>
+              </div>
+              <div class="row g-2">
+                <div class="col-6">
+                  <label for="pgStyle" class="form-label small fw-bold mb-1">Estilo</label>
+                  <select id="pgStyle" class="form-select form-select-sm">
+                    <option value="pop-header" selected>Cabeçalho Colorido</option>
+                    <option value="pop-solid">Popover Sólido</option>
+                    <option value="pop-subtle">Popover Sutil</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label for="pgPlace" class="form-label small fw-bold mb-1">Posição</label>
+                  <select id="pgPlace" class="form-select form-select-sm">
+                    <option value="top" selected>Topo (top)</option>
+                    <option value="right">Direita (right)</option>
+                    <option value="bottom">Abaixo (bottom)</option>
+                    <option value="left">Esquerda (left)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row g-2">
+                <div class="col-6">
+                  <label for="pgTrigger" class="form-label small fw-bold mb-1">Disparo</label>
+                  <select id="pgTrigger" class="form-select form-select-sm">
+                    <option value="click" selected>Clique (click)</option>
+                    <option value="focus">Dispensar fora (focus)</option>
+                    <option value="hover focus">Hover / Foco</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label for="pgTitle" class="form-label small fw-bold mb-1">Título</label>
+                  <input type="text" id="pgTitle" class="form-control form-control-sm" value="Dica Rápida">
+                </div>
+              </div>
+              <div>
+                <label for="pgBody" class="form-label small fw-bold mb-1">Conteúdo</label>
+                <input type="text" id="pgBody" class="form-control form-control-sm" value="Popover estilizado com contraste automático.">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-7 d-flex flex-column gap-3">
+          <div class="card shadow-sm">
+            <div class="card-header fw-bold">Pré-visualização ao Vivo (clique no botão)</div>
+            <div class="card-body py-5 d-flex align-items-center justify-content-center" id="pgPreview"></div>
+          </div>
+          <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center py-2">
+              <span class="small fw-bold text-body-secondary">Código HTML gerado</span>
+              <button type="button" id="copyPgHtml" class="btn btn-sm btn-outline-secondary py-0">Copiar HTML</button>
+            </div>
+            <div class="card-body p-2">
+              <pre id="pgCode" class="code-box p-3 rounded-1 mb-0"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. DIREÇÕES, DISPAROS & COMPARATIVO ESTÁTICO
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-indigo">2</span>
+        <h2 class="h4 fw-bold mb-0">Direções, Disparos e Comparativo dos 3 Estilos</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">4 Posições + Hover + Conteúdo HTML</div>
+            <div class="card-body d-flex flex-column gap-3">
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-navy btn-sm" data-bs-toggle="popover" data-bs-placement="top" data-bs-custom-class="pop-header card-navy" data-bs-title="Topo (Navy)" data-bs-content="Popover posicionado acima do botão.">Topo</button>
+                <button type="button" class="btn btn-teal btn-sm" data-bs-toggle="popover" data-bs-placement="right" data-bs-custom-class="pop-solid card-teal" data-bs-title="Direita (Teal)" data-bs-content="Popover sólido à direita.">Direita</button>
+                <button type="button" class="btn btn-indigo btn-sm" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-custom-class="pop-subtle card-indigo" data-bs-title="Abaixo (Indigo)" data-bs-content="Popover sutil posicionado abaixo.">Abaixo</button>
+                <button type="button" class="btn btn-orange btn-sm" data-bs-toggle="popover" data-bs-placement="left" data-bs-custom-class="pop-header card-orange" data-bs-title="Esquerda (Orange)" data-bs-content="Popover posicionado à esquerda.">Esquerda</button>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <a tabindex="0" class="btn btn-coral-vibrante btn-sm" role="button" data-bs-toggle="popover" data-bs-trigger="focus" data-bs-custom-class="pop-solid card-coral-vibrante" data-bs-title="Dispensar ao clicar fora" data-bs-content="Clique em qualquer outro lugar da página para fechar automaticamente.">Dispensar no Foco</a>
+                <button type="button" class="btn btn-outline-roxo-real btn-sm" data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-custom-class="pop-header card-roxo-real" data-bs-title="Hover Popover" data-bs-content="Abre ao passar o mouse sem precisar clicar.">Passe o Mouse (Hover)</button>
+                <button type="button" class="btn btn-verde-floresta-claro btn-sm" data-bs-toggle="popover" data-bs-html="true" data-bs-custom-class="pop-header card-verde-floresta-claro" data-bs-title="Conteúdo HTML" data-bs-content="Status: <span class='badge text-bg-verde-floresta-claro'>Online</span><br><small>Latência média: <strong>14 ms</strong></small>">Com HTML Rico</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Prévia Estática dos 3 Estilos</div>
+            <div class="card-body static-pop-wrap">
+              <div class="row g-3">
+                <div class="col-12 col-sm-4">
+                  <div class="popover bs-popover-top pop-header card-navy shadow-sm">
+                    <h3 class="popover-header fw-bold small">Header Sólido</h3>
+                    <div class="popover-body small"><code>.pop-header</code> + <code>.card-navy</code></div>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-4">
+                  <div class="popover bs-popover-top pop-solid card-teal shadow-sm">
+                    <h3 class="popover-header fw-bold small">Sólido</h3>
+                    <div class="popover-body small"><code>.pop-solid</code> + <code>.card-teal</code></div>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-4">
+                  <div class="popover bs-popover-top pop-subtle card-roxo-ametista shadow-sm">
+                    <h3 class="popover-header fw-bold small">Sutil</h3>
+                    <div class="popover-body small"><code>.pop-subtle</code> + <code>.card-roxo</code></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. GALERIA COMPLETA DAS 83 CORES EM POPOVERS
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="section-num text-bg-rosa-choque">3</span>
+          <h2 class="h4 fw-bold mb-0">Galeria das 83 Cores em Popovers (Clique para Abrir)</h2>
+        </div>
+        <div class="btn-group btn-group-sm" role="group" aria-label="Estilo dos popovers">
+          <button type="button" class="btn btn-dark gal-mode active" data-mode="pop-header">Header Colorido</button>
+          <button type="button" class="btn btn-outline-dark gal-mode" data-mode="pop-solid">Sólido</button>
+          <button type="button" class="btn btn-outline-dark gal-mode" data-mode="pop-subtle">Sutil</button>
+        </div>
+      </div>
+
+      <div class="row g-2 align-items-center mb-3">
+        <div class="col-12 col-md-4">
+          <input type="search" id="galSearch" class="form-control form-control-sm" placeholder="Filtrar por nome, grupo ou HEX (ex: navy, coral, #12827d)...">
+        </div>
+        <div class="col-12 col-md-8 d-flex flex-wrap gap-1">
+          <button type="button" class="btn btn-sm btn-dark gal-filter active" data-group="all">Todas (83)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="lte4">AdminLTE v4 (14)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="lte3">AdminLTE 3 (14)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-vermelhos">Vermelhos (6)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-laranjas">Laranjas (6)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-amarelos">Amarelos (3)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-verdes">Verdes (7)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-verde-agua">Verde-água / Teal (3)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-cianos">Cianos (4)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-azuis">Azuis (8)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-indigos-e-roxos">Índigos e Roxos (6)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-rosas-e-magentas">Rosas e Magentas (4)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-neutros">Neutros / Escala de Cinza (8)</button>
+        </div>
+      </div>
+
+      <div class="row g-2" id="galleryGrid">
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Orange orange #c84e10 AdminLTE v4" data-slug="orange" data-name="Orange" data-hex="#c84e10">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-orange btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-orange"
+                data-bs-title="Orange (#c84e10)"
+                data-bs-content="Popover estilizado com a cor .orange de adminlte-colors-plus.css.">
+                Orange
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-orange" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Amber amber #a56710 AdminLTE v4" data-slug="amber" data-name="Amber" data-hex="#a56710">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-amber btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-amber"
+                data-bs-title="Amber (#a56710)"
+                data-bs-content="Popover estilizado com a cor .amber de adminlte-colors-plus.css.">
+                Amber
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-amber" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Olive olive #5f7f0f AdminLTE v4" data-slug="olive" data-name="Olive" data-hex="#5f7f0f">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-olive btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-olive"
+                data-bs-title="Olive (#5f7f0f)"
+                data-bs-content="Popover estilizado com a cor .olive de adminlte-colors-plus.css.">
+                Olive
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-olive" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Teal teal #12827d AdminLTE v4" data-slug="teal" data-name="Teal" data-hex="#12827d">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-teal btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-teal"
+                data-bs-title="Teal (#12827d)"
+                data-bs-content="Popover estilizado com a cor .teal de adminlte-colors-plus.css.">
+                Teal
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-teal" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Sky sky #127caf AdminLTE v4" data-slug="sky" data-name="Sky" data-hex="#127caf">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-sky btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-sky"
+                data-bs-title="Sky (#127caf)"
+                data-bs-content="Popover estilizado com a cor .sky de adminlte-colors-plus.css.">
+                Sky
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-sky" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Indigo indigo #6f60ea AdminLTE v4" data-slug="indigo" data-name="Indigo" data-hex="#6f60ea">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-indigo btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-indigo"
+                data-bs-title="Indigo (#6f60ea)"
+                data-bs-content="Popover estilizado com a cor .indigo de adminlte-colors-plus.css.">
+                Indigo
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-indigo" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Violet violet #9553db AdminLTE v4" data-slug="violet" data-name="Violet" data-hex="#9553db">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-violet btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-violet"
+                data-bs-title="Violet (#9553db)"
+                data-bs-content="Popover estilizado com a cor .violet de adminlte-colors-plus.css.">
+                Violet
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-violet" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Fuchsia fuchsia #b347be AdminLTE v4" data-slug="fuchsia" data-name="Fuchsia" data-hex="#b347be">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-fuchsia btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-fuchsia"
+                data-bs-title="Fuchsia (#b347be)"
+                data-bs-content="Popover estilizado com a cor .fuchsia de adminlte-colors-plus.css.">
+                Fuchsia
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-fuchsia" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Pink pink #cd388d AdminLTE v4" data-slug="pink" data-name="Pink" data-hex="#cd388d">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-pink btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-pink"
+                data-bs-title="Pink (#cd388d)"
+                data-bs-content="Popover estilizado com a cor .pink de adminlte-colors-plus.css.">
+                Pink
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-pink" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Navy navy #1d2d4c AdminLTE v4" data-slug="navy" data-name="Navy" data-hex="#1d2d4c">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-navy btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-navy"
+                data-bs-title="Navy (#1d2d4c)"
+                data-bs-content="Popover estilizado com a cor .navy de adminlte-colors-plus.css.">
+                Navy
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-navy" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Steel steel #3a4860 AdminLTE v4" data-slug="steel" data-name="Steel" data-hex="#3a4860">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-steel btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-steel"
+                data-bs-title="Steel (#3a4860)"
+                data-bs-content="Popover estilizado com a cor .steel de adminlte-colors-plus.css.">
+                Steel
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-steel" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Slate slate #566577 AdminLTE v4" data-slug="slate" data-name="Slate" data-hex="#566577">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-slate btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-slate"
+                data-bs-title="Slate (#566577)"
+                data-bs-content="Popover estilizado com a cor .slate de adminlte-colors-plus.css.">
+                Slate
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-slate" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Graphite graphite #32363c AdminLTE v4" data-slug="graphite" data-name="Graphite" data-hex="#32363c">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-graphite btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-graphite"
+                data-bs-title="Graphite (#32363c)"
+                data-bs-content="Popover estilizado com a cor .graphite de adminlte-colors-plus.css.">
+                Graphite
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-graphite" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Midnight midnight #1e1d2d AdminLTE v4" data-slug="midnight" data-name="Midnight" data-hex="#1e1d2d">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-midnight btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-midnight"
+                data-bs-title="Midnight (#1e1d2d)"
+                data-bs-content="Popover estilizado com a cor .midnight de adminlte-colors-plus.css.">
+                Midnight
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-midnight" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Lightblue lightblue #3c8dbc AdminLTE 3" data-slug="lightblue" data-name="Lightblue" data-hex="#3c8dbc">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-lightblue btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-lightblue"
+                data-bs-title="Lightblue (#3c8dbc)"
+                data-bs-content="Popover estilizado com a cor .lightblue de adminlte-colors-plus.css.">
+                Lightblue
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-lightblue" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Lime lime #01ff70 AdminLTE 3" data-slug="lime" data-name="Lime" data-hex="#01ff70">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-lime btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-lime"
+                data-bs-title="Lime (#01ff70)"
+                data-bs-content="Popover estilizado com a cor .lime de adminlte-colors-plus.css.">
+                Lime
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-lime" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Maroon maroon #d81b60 AdminLTE 3" data-slug="maroon" data-name="Maroon" data-hex="#d81b60">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-maroon btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-maroon"
+                data-bs-title="Maroon (#d81b60)"
+                data-bs-content="Popover estilizado com a cor .maroon de adminlte-colors-plus.css.">
+                Maroon
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-maroon" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Blue blue #007bff AdminLTE 3" data-slug="blue" data-name="Blue" data-hex="#007bff">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-blue btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-blue"
+                data-bs-title="Blue (#007bff)"
+                data-bs-content="Popover estilizado com a cor .blue de adminlte-colors-plus.css.">
+                Blue
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-blue" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Purple purple #6f42c1 AdminLTE 3" data-slug="purple" data-name="Purple" data-hex="#6f42c1">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-purple btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-purple"
+                data-bs-title="Purple (#6f42c1)"
+                data-bs-content="Popover estilizado com a cor .purple de adminlte-colors-plus.css.">
+                Purple
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-purple" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Red red #dc3545 AdminLTE 3" data-slug="red" data-name="Red" data-hex="#dc3545">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-red btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-red"
+                data-bs-title="Red (#dc3545)"
+                data-bs-content="Popover estilizado com a cor .red de adminlte-colors-plus.css.">
+                Red
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-red" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Yellow yellow #ffc107 AdminLTE 3" data-slug="yellow" data-name="Yellow" data-hex="#ffc107">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-yellow btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-yellow"
+                data-bs-title="Yellow (#ffc107)"
+                data-bs-content="Popover estilizado com a cor .yellow de adminlte-colors-plus.css.">
+                Yellow
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-yellow" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Green green #28a745 AdminLTE 3" data-slug="green" data-name="Green" data-hex="#28a745">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-green btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-green"
+                data-bs-title="Green (#28a745)"
+                data-bs-content="Popover estilizado com a cor .green de adminlte-colors-plus.css.">
+                Green
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-green" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Cyan cyan #17a2b8 AdminLTE 3" data-slug="cyan" data-name="Cyan" data-hex="#17a2b8">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-cyan btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-cyan"
+                data-bs-title="Cyan (#17a2b8)"
+                data-bs-content="Popover estilizado com a cor .cyan de adminlte-colors-plus.css.">
+                Cyan
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-cyan" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Gray gray #6c757d AdminLTE 3" data-slug="gray" data-name="Gray" data-hex="#6c757d">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-gray btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-gray"
+                data-bs-title="Gray (#6c757d)"
+                data-bs-content="Popover estilizado com a cor .gray de adminlte-colors-plus.css.">
+                Gray
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-gray" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Gray Dark gray-dark #343a40 AdminLTE 3" data-slug="gray-dark" data-name="Gray Dark" data-hex="#343a40">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-gray-dark btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-gray-dark"
+                data-bs-title="Gray Dark (#343a40)"
+                data-bs-content="Popover estilizado com a cor .gray-dark de adminlte-colors-plus.css.">
+                Gray Dark
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-gray-dark" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Gray Light gray-light #f2f4f5 AdminLTE 3" data-slug="gray-light" data-name="Gray Light" data-hex="#f2f4f5">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-gray-light btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-gray-light"
+                data-bs-title="Gray Light (#f2f4f5)"
+                data-bs-content="Popover estilizado com a cor .gray-light de adminlte-colors-plus.css.">
+                Gray Light
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-gray-light" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="White white #ffffff AdminLTE 3" data-slug="white" data-name="White" data-hex="#ffffff">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-white border btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-white"
+                data-bs-title="White (#ffffff)"
+                data-bs-content="Popover estilizado com a cor .white de adminlte-colors-plus.css.">
+                White
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-white" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Black black #000000 AdminLTE 3" data-slug="black" data-name="Black" data-hex="#000000">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-black btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-black-fallback"
+                data-bs-title="Black (#000000)"
+                data-bs-content="Popover estilizado com a cor .black de adminlte-colors-plus.css.">
+                Black
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-black-fallback" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Coral Vibrante coral-vibrante #ff7851 Vermelhos" data-slug="coral-vibrante" data-name="Coral Vibrante" data-hex="#ff7851">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-coral-vibrante btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-coral-vibrante"
+                data-bs-title="Coral Vibrante (#ff7851)"
+                data-bs-content="Popover estilizado com a cor .coral-vibrante de adminlte-colors-plus.css.">
+                Coral Vibrante
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-coral-vibrante" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Coral Rosado coral-rosado #eb6864 Vermelhos" data-slug="coral-rosado" data-name="Coral Rosado" data-hex="#eb6864">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-coral-rosado btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-coral-rosado"
+                data-bs-title="Coral Rosado (#eb6864)"
+                data-bs-content="Popover estilizado com a cor .coral-rosado de adminlte-colors-plus.css.">
+                Coral Rosado
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-coral-rosado" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Vermelho Tomate vermelho-tomate #ff4136 Vermelhos" data-slug="vermelho-tomate" data-name="Vermelho Tomate" data-hex="#ff4136">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-vermelho-tomate btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-vermelho-tomate"
+                data-bs-title="Vermelho Tomate (#ff4136)"
+                data-bs-content="Popover estilizado com a cor .vermelho-tomate de adminlte-colors-plus.css.">
+                Vermelho Tomate
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-vermelho-tomate" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Carmesim Clássico carmesim-classico #dc3545 Vermelhos" data-slug="carmesim-classico" data-name="Carmesim Clássico" data-hex="#dc3545">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-carmesim-classico btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-carmesim-classico"
+                data-bs-title="Carmesim Clássico (#dc3545)"
+                data-bs-content="Popover estilizado com a cor .carmesim-classico de adminlte-colors-plus.css.">
+                Carmesim Clássico
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-carmesim-classico" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Vermelho Cinábrio vermelho-cinabrio #df382c Vermelhos" data-slug="vermelho-cinabrio" data-name="Vermelho Cinábrio" data-hex="#df382c">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-vermelho-cinabrio btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-vermelho-cinabrio"
+                data-bs-title="Vermelho Cinábrio (#df382c)"
+                data-bs-content="Popover estilizado com a cor .vermelho-cinabrio de adminlte-colors-plus.css.">
+                Vermelho Cinábrio
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-vermelho-cinabrio" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Vermelho Sangue vermelho-sangue #cc0000 Vermelhos" data-slug="vermelho-sangue" data-name="Vermelho Sangue" data-hex="#cc0000">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-vermelho-sangue btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-vermelho-sangue"
+                data-bs-title="Vermelho Sangue (#cc0000)"
+                data-bs-content="Popover estilizado com a cor .vermelho-sangue de adminlte-colors-plus.css.">
+                Vermelho Sangue
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-vermelho-sangue" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Damasco Dourado damasco-dourado #f0ad4e Laranjas" data-slug="damasco-dourado" data-name="Damasco Dourado" data-hex="#f0ad4e">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-damasco-dourado btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-damasco-dourado"
+                data-bs-title="Damasco Dourado (#f0ad4e)"
+                data-bs-content="Popover estilizado com a cor .damasco-dourado de adminlte-colors-plus.css.">
+                Damasco Dourado
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-damasco-dourado" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Vibrante laranja-vibrante #fd7e14 Laranjas" data-slug="laranja-vibrante" data-name="Laranja Vibrante" data-hex="#fd7e14">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-laranja-vibrante btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-laranja-vibrante"
+                data-bs-title="Laranja Vibrante (#fd7e14)"
+                data-bs-content="Popover estilizado com a cor .laranja-vibrante de adminlte-colors-plus.css.">
+                Laranja Vibrante
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-laranja-vibrante" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Chama laranja-chama #e95420 Laranjas" data-slug="laranja-chama" data-name="Laranja Chama" data-hex="#e95420">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-laranja-chama btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-laranja-chama"
+                data-bs-title="Laranja Chama (#e95420)"
+                data-bs-content="Popover estilizado com a cor .laranja-chama de adminlte-colors-plus.css.">
+                Laranja Chama
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-laranja-chama" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Âmbar laranja-ambar #ff9800 Laranjas" data-slug="laranja-ambar" data-name="Laranja Âmbar" data-hex="#ff9800">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-laranja-ambar btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-laranja-ambar"
+                data-bs-title="Laranja Âmbar (#ff9800)"
+                data-bs-content="Popover estilizado com a cor .laranja-ambar de adminlte-colors-plus.css.">
+                Laranja Âmbar
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-laranja-ambar" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Terracota laranja-terracota #df6919 Laranjas" data-slug="laranja-terracota" data-name="Laranja Terracota" data-hex="#df6919">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-laranja-terracota btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-laranja-terracota"
+                data-bs-title="Laranja Terracota (#df6919)"
+                data-bs-content="Popover estilizado com a cor .laranja-terracota de adminlte-colors-plus.css.">
+                Laranja Terracota
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-laranja-terracota" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Ocre laranja-ocre #d9831f Laranjas" data-slug="laranja-ocre" data-name="Laranja Ocre" data-hex="#d9831f">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-laranja-ocre btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-laranja-ocre"
+                data-bs-title="Laranja Ocre (#d9831f)"
+                data-bs-content="Popover estilizado com a cor .laranja-ocre de adminlte-colors-plus.css.">
+                Laranja Ocre
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-laranja-ocre" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-amarelos" data-search="Amarelo Limão amarelo-limao #f5e625 Amarelos" data-slug="amarelo-limao" data-name="Amarelo Limão" data-hex="#f5e625">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-amarelo-limao btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-amarelo-limao"
+                data-bs-title="Amarelo Limão (#f5e625)"
+                data-bs-content="Popover estilizado com a cor .amarelo-limao de adminlte-colors-plus.css.">
+                Amarelo Limão
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-amarelo-limao" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-amarelos" data-search="Amarelo Âmbar amarelo-ambar #ffc107 Amarelos" data-slug="amarelo-ambar" data-name="Amarelo Âmbar" data-hex="#ffc107">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-amarelo-ambar btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-amarelo-ambar"
+                data-bs-title="Amarelo Âmbar (#ffc107)"
+                data-bs-content="Popover estilizado com a cor .amarelo-ambar de adminlte-colors-plus.css.">
+                Amarelo Âmbar
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-amarelo-ambar" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-amarelos" data-search="Amarelo Mostarda amarelo-mostarda #b58900 Amarelos" data-slug="amarelo-mostarda" data-name="Amarelo Mostarda" data-hex="#b58900">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-amarelo-mostarda btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-amarelo-mostarda"
+                data-bs-title="Amarelo Mostarda (#b58900)"
+                data-bs-content="Popover estilizado com a cor .amarelo-mostarda de adminlte-colors-plus.css.">
+                Amarelo Mostarda
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-amarelo-mostarda" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Menta Neon verde-menta-neon #3cf281 Verdes" data-slug="verde-menta-neon" data-name="Verde Menta Neon" data-hex="#3cf281">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-verde-menta-neon btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-verde-menta-neon"
+                data-bs-title="Verde Menta Neon (#3cf281)"
+                data-bs-content="Popover estilizado com a cor .verde-menta-neon de adminlte-colors-plus.css.">
+                Verde Menta Neon
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-verde-menta-neon" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Pistache verde-pistache #93c54b Verdes" data-slug="verde-pistache" data-name="Verde Pistache" data-hex="#93c54b">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-verde-pistache btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-verde-pistache"
+                data-bs-title="Verde Pistache (#93c54b)"
+                data-bs-content="Popover estilizado com a cor .verde-pistache de adminlte-colors-plus.css.">
+                Verde Pistache
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-verde-pistache" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Primavera verde-primavera #4bbf73 Verdes" data-slug="verde-primavera" data-name="Verde Primavera" data-hex="#4bbf73">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-verde-primavera btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-verde-primavera"
+                data-bs-title="Verde Primavera (#4bbf73)"
+                data-bs-content="Popover estilizado com a cor .verde-primavera de adminlte-colors-plus.css.">
+                Verde Primavera
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-verde-primavera" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Maçã verde-maca #73a839 Verdes" data-slug="verde-maca" data-name="Verde Maçã" data-hex="#73a839">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-verde-maca btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-verde-maca"
+                data-bs-title="Verde Maçã (#73a839)"
+                data-bs-content="Popover estilizado com a cor .verde-maca de adminlte-colors-plus.css.">
+                Verde Maçã
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-verde-maca" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Floresta Claro verde-floresta-claro #28a745 Verdes" data-slug="verde-floresta-claro" data-name="Verde Floresta Claro" data-hex="#28a745">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-verde-floresta-claro btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-verde-floresta-claro"
+                data-bs-title="Verde Floresta Claro (#28a745)"
+                data-bs-content="Popover estilizado com a cor .verde-floresta-claro de adminlte-colors-plus.css.">
+                Verde Floresta Claro
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-verde-floresta-claro" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Lima Vivo verde-lima-vivo #3fb618 Verdes" data-slug="verde-lima-vivo" data-name="Verde Lima Vivo" data-hex="#3fb618">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-verde-lima-vivo btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-verde-lima-vivo"
+                data-bs-title="Verde Lima Vivo (#3fb618)"
+                data-bs-content="Popover estilizado com a cor .verde-lima-vivo de adminlte-colors-plus.css.">
+                Verde Lima Vivo
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-verde-lima-vivo" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Musgo verde-musgo #469408 Verdes" data-slug="verde-musgo" data-name="Verde Musgo" data-hex="#469408">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-verde-musgo btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-verde-musgo"
+                data-bs-title="Verde Musgo (#469408)"
+                data-bs-content="Popover estilizado com a cor .verde-musgo de adminlte-colors-plus.css.">
+                Verde Musgo
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-verde-musgo" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verde-agua" data-search="Turquesa Neon turquesa-neon #32fbe2 Verde-água / Teal" data-slug="turquesa-neon" data-name="Turquesa Neon" data-hex="#32fbe2">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-turquesa-neon btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-turquesa-neon"
+                data-bs-title="Turquesa Neon (#32fbe2)"
+                data-bs-content="Popover estilizado com a cor .turquesa-neon de adminlte-colors-plus.css.">
+                Turquesa Neon
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-turquesa-neon" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verde-agua" data-search="Verde-água Clássico verde-agua-classico #20c997 Verde-água / Teal" data-slug="verde-agua-classico" data-name="Verde-água Clássico" data-hex="#20c997">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-verde-agua-classico btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-verde-agua-classico"
+                data-bs-title="Verde-água Clássico (#20c997)"
+                data-bs-content="Popover estilizado com a cor .verde-agua-classico de adminlte-colors-plus.css.">
+                Verde-água Clássico
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-verde-agua-classico" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verde-agua" data-search="Verde-mar verde-mar #2aa198 Verde-água / Teal" data-slug="verde-mar" data-name="Verde-mar" data-hex="#2aa198">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-verde-mar btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-verde-mar"
+                data-bs-title="Verde-mar (#2aa198)"
+                data-bs-content="Popover estilizado com a cor .verde-mar de adminlte-colors-plus.css.">
+                Verde-mar
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-verde-mar" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-cianos" data-search="Azul Céu Claro azul-ceu-claro #75caeb Cianos" data-slug="azul-ceu-claro" data-name="Azul Céu Claro" data-hex="#75caeb">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-azul-ceu-claro btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-azul-ceu-claro"
+                data-bs-title="Azul Céu Claro (#75caeb)"
+                data-bs-content="Popover estilizado com a cor .azul-ceu-claro de adminlte-colors-plus.css.">
+                Azul Céu Claro
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-azul-ceu-claro" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-cianos" data-search="Azul Celeste azul-celeste #29abe0 Cianos" data-slug="azul-celeste" data-name="Azul Celeste" data-hex="#29abe0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-azul-celeste btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-azul-celeste"
+                data-bs-title="Azul Celeste (#29abe0)"
+                data-bs-content="Popover estilizado com a cor .azul-celeste de adminlte-colors-plus.css.">
+                Azul Celeste
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-azul-celeste" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-cianos" data-search="Ciano Petróleo Claro ciano-petroleo-claro #17a2b8 Cianos" data-slug="ciano-petroleo-claro" data-name="Ciano Petróleo Claro" data-hex="#17a2b8">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-ciano-petroleo-claro btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-ciano-petroleo-claro"
+                data-bs-title="Ciano Petróleo Claro (#17a2b8)"
+                data-bs-content="Popover estilizado com a cor .ciano-petroleo-claro de adminlte-colors-plus.css.">
+                Ciano Petróleo Claro
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-ciano-petroleo-claro" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-cianos" data-search="Azul Cerúleo Escuro azul-ceruleo-escuro #008cba Cianos" data-slug="azul-ceruleo-escuro" data-name="Azul Cerúleo Escuro" data-hex="#008cba">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-azul-ceruleo-escuro btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-azul-ceruleo-escuro"
+                data-bs-title="Azul Cerúleo Escuro (#008cba)"
+                data-bs-content="Popover estilizado com a cor .azul-ceruleo-escuro de adminlte-colors-plus.css.">
+                Azul Cerúleo Escuro
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-azul-ceruleo-escuro" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Pervinca azul-pervinca #686dc3 Azuis" data-slug="azul-pervinca" data-name="Azul Pervinca" data-hex="#686dc3">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-azul-pervinca btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-azul-pervinca"
+                data-bs-title="Azul Pervinca (#686dc3)"
+                data-bs-content="Popover estilizado com a cor .azul-pervinca de adminlte-colors-plus.css.">
+                Azul Pervinca
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-azul-pervinca" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Royal Vivo azul-royal-vivo #3459e6 Azuis" data-slug="azul-royal-vivo" data-name="Azul Royal Vivo" data-hex="#3459e6">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-azul-royal-vivo btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-azul-royal-vivo"
+                data-bs-title="Azul Royal Vivo (#3459e6)"
+                data-bs-content="Popover estilizado com a cor .azul-royal-vivo de adminlte-colors-plus.css.">
+                Azul Royal Vivo
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-azul-royal-vivo" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Material azul-material #2196f3 Azuis" data-slug="azul-material" data-name="Azul Material" data-hex="#2196f3">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-azul-material btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-azul-material"
+                data-bs-title="Azul Material (#2196f3)"
+                data-bs-content="Popover estilizado com a cor .azul-material de adminlte-colors-plus.css.">
+                Azul Material
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-azul-material" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Elétrico azul-eletrico #007bff Azuis" data-slug="azul-eletrico" data-name="Azul Elétrico" data-hex="#007bff">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-azul-eletrico btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-azul-eletrico"
+                data-bs-title="Azul Elétrico (#007bff)"
+                data-bs-content="Popover estilizado com a cor .azul-eletrico de adminlte-colors-plus.css.">
+                Azul Elétrico
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-azul-eletrico" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Jeans azul-jeans #446e9b Azuis" data-slug="azul-jeans" data-name="Azul Jeans" data-hex="#446e9b">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-azul-jeans btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-azul-jeans"
+                data-bs-title="Azul Jeans (#446e9b)"
+                data-bs-content="Popover estilizado com a cor .azul-jeans de adminlte-colors-plus.css.">
+                Azul Jeans
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-azul-jeans" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Cadete azul-cadete #375a7f Azuis" data-slug="azul-cadete" data-name="Azul Cadete" data-hex="#375a7f">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-azul-cadete btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-azul-cadete"
+                data-bs-title="Azul Cadete (#375a7f)"
+                data-bs-content="Popover estilizado com a cor .azul-cadete de adminlte-colors-plus.css.">
+                Azul Cadete
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-azul-cadete" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Meia-noite azul-meia-noite #2c3e50 Azuis" data-slug="azul-meia-noite" data-name="Azul Meia-noite" data-hex="#2c3e50">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-azul-meia-noite btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-azul-meia-noite"
+                data-bs-title="Azul Meia-noite (#2c3e50)"
+                data-bs-content="Popover estilizado com a cor .azul-meia-noite de adminlte-colors-plus.css.">
+                Azul Meia-noite
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-azul-meia-noite" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Marinho Profundo azul-marinho-profundo #033c73 Azuis" data-slug="azul-marinho-profundo" data-name="Azul Marinho Profundo" data-hex="#033c73">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-azul-marinho-profundo btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-azul-marinho-profundo"
+                data-bs-title="Azul Marinho Profundo (#033c73)"
+                data-bs-content="Popover estilizado com a cor .azul-marinho-profundo de adminlte-colors-plus.css.">
+                Azul Marinho Profundo
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-azul-marinho-profundo" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Ametista roxo-ametista #9954bb Índigos e Roxos" data-slug="roxo-ametista" data-name="Roxo Ametista" data-hex="#9954bb">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-roxo-ametista btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-roxo-ametista"
+                data-bs-title="Roxo Ametista (#9954bb)"
+                data-bs-content="Popover estilizado com a cor .roxo-ametista de adminlte-colors-plus.css.">
+                Roxo Ametista
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-roxo-ametista" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Índigo Clássico indigo-classico #6f42c1 Índigos e Roxos" data-slug="indigo-classico" data-name="Índigo Clássico" data-hex="#6f42c1">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-indigo-classico btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-indigo-classico"
+                data-bs-title="Índigo Clássico (#6f42c1)"
+                data-bs-content="Popover estilizado com a cor .indigo-classico de adminlte-colors-plus.css.">
+                Índigo Clássico
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-indigo-classico" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Violeta Elétrico violeta-eletrico #6610f2 Índigos e Roxos" data-slug="violeta-eletrico" data-name="Violeta Elétrico" data-hex="#6610f2">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-violeta-eletrico btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-violeta-eletrico"
+                data-bs-title="Violeta Elétrico (#6610f2)"
+                data-bs-content="Popover estilizado com a cor .violeta-eletrico de adminlte-colors-plus.css.">
+                Violeta Elétrico
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-violeta-eletrico" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Púrpura roxo-purpura #9c27b0 Índigos e Roxos" data-slug="roxo-purpura" data-name="Roxo Púrpura" data-hex="#9c27b0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-roxo-purpura btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-roxo-purpura"
+                data-bs-title="Roxo Púrpura (#9c27b0)"
+                data-bs-content="Popover estilizado com a cor .roxo-purpura de adminlte-colors-plus.css.">
+                Roxo Púrpura
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-roxo-purpura" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Real roxo-real #593196 Índigos e Roxos" data-slug="roxo-real" data-name="Roxo Real" data-hex="#593196">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-roxo-real btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-roxo-real"
+                data-bs-title="Roxo Real (#593196)"
+                data-bs-content="Popover estilizado com a cor .roxo-real de adminlte-colors-plus.css.">
+                Roxo Real
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-roxo-real" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Berinjela roxo-berinjela #613d7c Índigos e Roxos" data-slug="roxo-berinjela" data-name="Roxo Berinjela" data-hex="#613d7c">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-roxo-berinjela btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-roxo-berinjela"
+                data-bs-title="Roxo Berinjela (#613d7c)"
+                data-bs-content="Popover estilizado com a cor .roxo-berinjela de adminlte-colors-plus.css.">
+                Roxo Berinjela
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-roxo-berinjela" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-rosas-e-magentas" data-search="Rosa Morango rosa-morango #fc346f Rosas e Magentas" data-slug="rosa-morango" data-name="Rosa Morango" data-hex="#fc346f">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-rosa-morango btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-rosa-morango"
+                data-bs-title="Rosa Morango (#fc346f)"
+                data-bs-content="Popover estilizado com a cor .rosa-morango de adminlte-colors-plus.css.">
+                Rosa Morango
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-rosa-morango" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-rosas-e-magentas" data-search="Rosa Choque rosa-choque #e83e8c Rosas e Magentas" data-slug="rosa-choque" data-name="Rosa Choque" data-hex="#e83e8c">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-rosa-choque btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-rosa-choque"
+                data-bs-title="Rosa Choque (#e83e8c)"
+                data-bs-content="Popover estilizado com a cor .rosa-choque de adminlte-colors-plus.css.">
+                Rosa Choque
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-rosa-choque" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-rosas-e-magentas" data-search="Magenta Neon magenta-neon #ea39b8 Rosas e Magentas" data-slug="magenta-neon" data-name="Magenta Neon" data-hex="#ea39b8">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-magenta-neon btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-magenta-neon"
+                data-bs-title="Magenta Neon (#ea39b8)"
+                data-bs-content="Popover estilizado com a cor .magenta-neon de adminlte-colors-plus.css.">
+                Magenta Neon
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-magenta-neon" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-rosas-e-magentas" data-search="Vinho Borgonha vinho-borgonha #772953 Rosas e Magentas" data-slug="vinho-borgonha" data-name="Vinho Borgonha" data-hex="#772953">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-vinho-borgonha btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-vinho-borgonha"
+                data-bs-title="Vinho Borgonha (#772953)"
+                data-bs-content="Popover estilizado com a cor .vinho-borgonha de adminlte-colors-plus.css.">
+                Vinho Borgonha
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-vinho-borgonha" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Branco branco #ffffff Neutros / Escala de Cinza" data-slug="branco" data-name="Branco" data-hex="#ffffff">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-branco border btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-branco"
+                data-bs-title="Branco (#ffffff)"
+                data-bs-content="Popover estilizado com a cor .branco de adminlte-colors-plus.css.">
+                Branco
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-branco" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Névoa cinza-nevoa #dee2e6 Neutros / Escala de Cinza" data-slug="cinza-nevoa" data-name="Cinza Névoa" data-hex="#dee2e6">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-cinza-nevoa btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-cinza-nevoa"
+                data-bs-title="Cinza Névoa (#dee2e6)"
+                data-bs-content="Popover estilizado com a cor .cinza-nevoa de adminlte-colors-plus.css.">
+                Cinza Névoa
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-cinza-nevoa" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Prata cinza-prata #b4bcc2 Neutros / Escala de Cinza" data-slug="cinza-prata" data-name="Cinza Prata" data-hex="#b4bcc2">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-cinza-prata btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-cinza-prata"
+                data-bs-title="Cinza Prata (#b4bcc2)"
+                data-bs-content="Popover estilizado com a cor .cinza-prata de adminlte-colors-plus.css.">
+                Cinza Prata
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-cinza-prata" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Concreto cinza-concreto #95a5a6 Neutros / Escala de Cinza" data-slug="cinza-concreto" data-name="Cinza Concreto" data-hex="#95a5a6">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-cinza-concreto btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-cinza-concreto"
+                data-bs-title="Cinza Concreto (#95a5a6)"
+                data-bs-content="Popover estilizado com a cor .cinza-concreto de adminlte-colors-plus.css.">
+                Cinza Concreto
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-cinza-concreto" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Chumbo Claro cinza-chumbo-claro #7b8a8b Neutros / Escala de Cinza" data-slug="cinza-chumbo-claro" data-name="Cinza Chumbo Claro" data-hex="#7b8a8b">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-cinza-chumbo-claro btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-cinza-chumbo-claro"
+                data-bs-title="Cinza Chumbo Claro (#7b8a8b)"
+                data-bs-content="Popover estilizado com a cor .cinza-chumbo-claro de adminlte-colors-plus.css.">
+                Cinza Chumbo Claro
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-cinza-chumbo-claro" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Grafite cinza-grafite #343a40 Neutros / Escala de Cinza" data-slug="cinza-grafite" data-name="Cinza Grafite" data-hex="#343a40">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-cinza-grafite btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-cinza-grafite"
+                data-bs-title="Cinza Grafite (#343a40)"
+                data-bs-content="Popover estilizado com a cor .cinza-grafite de adminlte-colors-plus.css.">
+                Cinza Grafite
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-cinza-grafite" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Ônix cinza-onix #212529 Neutros / Escala de Cinza" data-slug="cinza-onix" data-name="Cinza Ônix" data-hex="#212529">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-cinza-onix btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-cinza-onix"
+                data-bs-title="Cinza Ônix (#212529)"
+                data-bs-content="Popover estilizado com a cor .cinza-onix de adminlte-colors-plus.css.">
+                Cinza Ônix
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-cinza-onix" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Preto preto #000000 Neutros / Escala de Cinza" data-slug="preto" data-name="Preto" data-hex="#000000">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <button type="button" class="btn btn-preto btn-sm text-truncate gal-pop-btn"
+                data-bs-toggle="popover"
+                data-bs-trigger="focus"
+                data-bs-placement="top"
+                data-bs-custom-class="pop-header card-preto"
+                data-bs-title="Preto (#000000)"
+                data-bs-content="Popover estilizado com a cor .preto de adminlte-colors-plus.css.">
+                Preto
+              </button>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="pop-header card-preto" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="galEmpty" class="alert alert-warning mt-3 d-none">
+        Nenhuma cor corresponde ao filtro informado.
+      </div>
+    </section>
+  </main>
+
+  <div id="copyToast" class="copy-toast alert alert-dark py-2 px-3 mb-0 small fw-semibold" role="status" aria-live="polite">
+    Copiado!
+  </div>
+
+  <script src="static/bs/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      // Theme toggle
+      const toggleTheme = document.getElementById('toggleTheme');
+      toggleTheme.addEventListener('click', () => {
+        const htmlEl = document.documentElement;
+        const next = htmlEl.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-bs-theme', next);
+        toggleTheme.textContent = next === 'dark' ? 'Alternar Tema Claro' : 'Alternar Tema Escuro';
+      });
+
+      // Copy toast
+      const toast = document.getElementById('copyToast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1700);
+      }
+      function copyText(val) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(() => showToast('Copiado: ' + val));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = val;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast('Copiado: ' + val);
+        }
+      }
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-copy]');
+        if (btn) copyText(btn.dataset.copy);
+      });
+
+      // Initialize all static/gallery popovers
+      function initPopovers(root) {
+        (root || document).querySelectorAll('[data-bs-toggle="popover"]').forEach((el) => {
+          const old = bootstrap.Popover.getInstance(el);
+          if (old) old.dispose();
+          new bootstrap.Popover(el);
+        });
+      }
+      initPopovers(document);
+
+      // 1. Interactive Playground
+      const pgColor = document.getElementById('pgColor');
+      const pgStyle = document.getElementById('pgStyle');
+      const pgPlace = document.getElementById('pgPlace');
+      const pgTrigger = document.getElementById('pgTrigger');
+      const pgTitle = document.getElementById('pgTitle');
+      const pgBody = document.getElementById('pgBody');
+      const pgPreview = document.getElementById('pgPreview');
+      const pgCode = document.getElementById('pgCode');
+      const copyPgHtml = document.getElementById('copyPgHtml');
+
+      function escAttr(s) {
+        return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function renderPlayground() {
+        const prevBtn = pgPreview.querySelector('[data-bs-toggle="popover"]');
+        if (prevBtn) {
+          const inst = bootstrap.Popover.getInstance(prevBtn);
+          if (inst) inst.dispose();
+        }
+
+        const c = pgColor.value;
+        const st = pgStyle.value;
+        const pl = pgPlace.value;
+        const tr = pgTrigger.value;
+        const ttl = escAttr(pgTitle.value.trim() || 'Título');
+        const bdy = escAttr(pgBody.value.trim() || 'Conteúdo do popover');
+        const cardCls = c === 'black' ? 'card-black-fallback' : `card-${c}`;
+        const bw = (c === 'white' || c === 'branco') ? ' border' : '';
+        const customCls = `${st} ${cardCls}`;
+
+        const htmlOut =
+`<button type="button" class="btn btn-${c}${bw}"
+  data-bs-toggle="popover"
+  data-bs-placement="${pl}"
+  data-bs-trigger="${tr}"
+  data-bs-custom-class="${customCls}"
+  data-bs-title="${ttl}"
+  data-bs-content="${bdy}">
+  Abrir Popover (${c})
+</button>`;
+
+        pgPreview.innerHTML = htmlOut;
+        pgCode.textContent = htmlOut;
+        initPopovers(pgPreview);
+      }
+
+      [pgColor, pgStyle, pgPlace, pgTrigger].forEach((el) => el.addEventListener('change', renderPlayground));
+      [pgTitle, pgBody].forEach((el) => el.addEventListener('input', renderPlayground));
+      copyPgHtml.addEventListener('click', () => copyText(pgCode.textContent));
+      renderPlayground();
+
+      // 3. 83-color Gallery Filter + Mode Switcher
+      const galSearch = document.getElementById('galSearch');
+      const galBtns = document.querySelectorAll('.gal-filter');
+      const galCards = document.querySelectorAll('.gal-card');
+      const galEmpty = document.getElementById('galEmpty');
+      const galModeBtns = document.querySelectorAll('.gal-mode');
+      let activeGroup = 'all';
+
+      function normalize(s) {
+        return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function filterGallery() {
+        const q = normalize(galSearch.value.trim());
+        let visible = 0;
+        galCards.forEach((card) => {
+          const okGrp = activeGroup === 'all' || card.dataset.group === activeGroup;
+          const okQ = !q || normalize(card.dataset.search).includes(q);
+          const show = okGrp && okQ;
+          card.classList.toggle('d-none', !show);
+          if (show) visible++;
+        });
+        galEmpty.classList.toggle('d-none', visible > 0);
+      }
+
+      galBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeGroup = btn.dataset.group;
+          galBtns.forEach((b) => {
+            const isAct = b === btn;
+            b.classList.toggle('active', isAct);
+            b.classList.toggle('btn-dark', isAct);
+            b.classList.toggle('btn-outline-dark', !isAct);
+          });
+          filterGallery();
+        });
+      });
+      galSearch.addEventListener('input', filterGallery);
+
+      galModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.mode;
+          galModeBtns.forEach((b) => {
+            const isAct = b === btn;
+            b.classList.toggle('active', isAct);
+            b.classList.toggle('btn-dark', isAct);
+            b.classList.toggle('btn-outline-dark', !isAct);
+          });
+          galCards.forEach((card) => {
+            const s = card.dataset.slug;
+            const cardCls = s === 'black' ? 'card-black-fallback' : `card-${s}`;
+            const popBtn = card.querySelector('.gal-pop-btn');
+            const copyBtn = card.querySelector('[data-copy]');
+            const customCls = `${mode} ${cardCls}`;
+            popBtn.setAttribute('data-bs-custom-class', customCls);
+            copyBtn.dataset.copy = customCls;
+            const old = bootstrap.Popover.getInstance(popBtn);
+            if (old) old.dispose();
+            new bootstrap.Popover(popBtn);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
