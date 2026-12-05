@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplos de List Group — AdminLTE Colors Plus (83 Cores)</title>
+  <link rel="stylesheet" href="../static/bs/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/bs-5.3.8-lr/adminlte-colors-plus.css">
+  <style>
+    body {
+      padding-bottom: 4rem;
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 0.375rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .code-box {
+      background: var(--bs-tertiary-bg);
+      border: 1px solid var(--bs-border-color);
+      font-family: var(--bs-font-monospace);
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-tag {
+      background: rgba(0, 0, 0, 0.12);
+      color: inherit;
+      border: 1px solid currentColor;
+      border-radius: 0.25rem;
+      font-family: var(--bs-font-monospace);
+      font-size: 0.72rem;
+      padding: 0.12rem 0.45rem;
+      cursor: pointer;
+    }
+    .copy-tag:hover {
+      background: rgba(0, 0, 0, 0.24);
+    }
+    .copy-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1080;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="py-4 border-bottom bg-body-tertiary mb-4">
+    <div class="container-xxl">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <h1 class="h3 fw-bold mb-1">List Group com AdminLTE Colors Plus (83 Cores)</h1>
+          <p class="mb-0 text-body-secondary small">
+            Exemplos de <code>.list-group</code> usando <code>data-lte-primary</code> (<code>.active</code> e <code>.list-group-item-primary</code>), <code>.text-bg-*</code>, <code>.bg-gradient-*</code> e <code>.border-*</code> de <code>adminlte-colors-plus.css</code>.
+          </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" id="toggleTheme" class="btn btn-dark btn-sm">Alternar Tema Escuro</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-xxl d-flex flex-column gap-5">
+
+    <!-- =========================================================
+         1. CONSTRUTOR INTERATIVO DE LIST GROUP
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-teal">1</span>
+        <h2 class="h4 fw-bold mb-0">Construtor Interativo de List Group</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-5">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Personalização</div>
+            <div class="card-body d-flex flex-column gap-3">
+              <div>
+                <label for="pgColor" class="form-label small fw-bold mb-1">Cor (69 cores com <code>data-lte-primary</code>)</label>
+                <select id="pgColor" class="form-select form-select-sm"><optgroup label="AdminLTE v4 (14)">
+              <option value="orange">Orange (#c84e10)</option>
+              <option value="amber">Amber (#a56710)</option>
+              <option value="olive">Olive (#5f7f0f)</option>
+              <option value="teal" selected>Teal (#12827d)</option>
+              <option value="sky">Sky (#127caf)</option>
+              <option value="indigo">Indigo (#6f60ea)</option>
+              <option value="violet">Violet (#9553db)</option>
+              <option value="fuchsia">Fuchsia (#b347be)</option>
+              <option value="pink">Pink (#cd388d)</option>
+              <option value="navy">Navy (#1d2d4c)</option>
+              <option value="steel">Steel (#3a4860)</option>
+              <option value="slate">Slate (#566577)</option>
+              <option value="graphite">Graphite (#32363c)</option>
+              <option value="midnight">Midnight (#1e1d2d)</option>
+              </optgroup>
+              <optgroup label="Plus — Vermelhos (6)">
+              <option value="coral-vibrante">Coral Vibrante (#ff7851)</option>
+              <option value="coral-rosado">Coral Rosado (#eb6864)</option>
+              <option value="vermelho-tomate">Vermelho Tomate (#ff4136)</option>
+              <option value="carmesim-classico">Carmesim Clássico (#dc3545)</option>
+              <option value="vermelho-cinabrio">Vermelho Cinábrio (#df382c)</option>
+              <option value="vermelho-sangue">Vermelho Sangue (#cc0000)</option>
+              </optgroup>
+              <optgroup label="Plus — Laranjas (6)">
+              <option value="damasco-dourado">Damasco Dourado (#f0ad4e)</option>
+              <option value="laranja-vibrante">Laranja Vibrante (#fd7e14)</option>
+              <option value="laranja-chama">Laranja Chama (#e95420)</option>
+              <option value="laranja-ambar">Laranja Âmbar (#ff9800)</option>
+              <option value="laranja-terracota">Laranja Terracota (#df6919)</option>
+              <option value="laranja-ocre">Laranja Ocre (#d9831f)</option>
+              </optgroup>
+              <optgroup label="Plus — Amarelos (3)">
+              <option value="amarelo-limao">Amarelo Limão (#f5e625)</option>
+              <option value="amarelo-ambar">Amarelo Âmbar (#ffc107)</option>
+              <option value="amarelo-mostarda">Amarelo Mostarda (#b58900)</option>
+              </optgroup>
+              <optgroup label="Plus — Verdes (7)">
+              <option value="verde-menta-neon">Verde Menta Neon (#3cf281)</option>
+              <option value="verde-pistache">Verde Pistache (#93c54b)</option>
+              <option value="verde-primavera">Verde Primavera (#4bbf73)</option>
+              <option value="verde-maca">Verde Maçã (#73a839)</option>
+              <option value="verde-floresta-claro">Verde Floresta Claro (#28a745)</option>
+              <option value="verde-lima-vivo">Verde Lima Vivo (#3fb618)</option>
+              <option value="verde-musgo">Verde Musgo (#469408)</option>
+              </optgroup>
+              <optgroup label="Plus — Verde-água / Teal (3)">
+              <option value="turquesa-neon">Turquesa Neon (#32fbe2)</option>
+              <option value="verde-agua-classico">Verde-água Clássico (#20c997)</option>
+              <option value="verde-mar">Verde-mar (#2aa198)</option>
+              </optgroup>
+              <optgroup label="Plus — Cianos (4)">
+              <option value="azul-ceu-claro">Azul Céu Claro (#75caeb)</option>
+              <option value="azul-celeste">Azul Celeste (#29abe0)</option>
+              <option value="ciano-petroleo-claro">Ciano Petróleo Claro (#17a2b8)</option>
+              <option value="azul-ceruleo-escuro">Azul Cerúleo Escuro (#008cba)</option>
+              </optgroup>
+              <optgroup label="Plus — Azuis (8)">
+              <option value="azul-pervinca">Azul Pervinca (#686dc3)</option>
+              <option value="azul-royal-vivo">Azul Royal Vivo (#3459e6)</option>
+              <option value="azul-material">Azul Material (#2196f3)</option>
+              <option value="azul-eletrico">Azul Elétrico (#007bff)</option>
+              <option value="azul-jeans">Azul Jeans (#446e9b)</option>
+              <option value="azul-cadete">Azul Cadete (#375a7f)</option>
+              <option value="azul-meia-noite">Azul Meia-noite (#2c3e50)</option>
+              <option value="azul-marinho-profundo">Azul Marinho Profundo (#033c73)</option>
+              </optgroup>
+              <optgroup label="Plus — Índigos e Roxos (6)">
+              <option value="roxo-ametista">Roxo Ametista (#9954bb)</option>
+              <option value="indigo-classico">Índigo Clássico (#6f42c1)</option>
+              <option value="violeta-eletrico">Violeta Elétrico (#6610f2)</option>
+              <option value="roxo-purpura">Roxo Púrpura (#9c27b0)</option>
+              <option value="roxo-real">Roxo Real (#593196)</option>
+              <option value="roxo-berinjela">Roxo Berinjela (#613d7c)</option>
+              </optgroup>
+              <optgroup label="Plus — Rosas e Magentas (4)">
+              <option value="rosa-morango">Rosa Morango (#fc346f)</option>
+              <option value="rosa-choque">Rosa Choque (#e83e8c)</option>
+              <option value="magenta-neon">Magenta Neon (#ea39b8)</option>
+              <option value="vinho-borgonha">Vinho Borgonha (#772953)</option>
+              </optgroup>
+              <optgroup label="Plus — Neutros / Escala de Cinza (8)">
+              <option value="branco">Branco (#ffffff)</option>
+              <option value="cinza-nevoa">Cinza Névoa (#dee2e6)</option>
+              <option value="cinza-prata">Cinza Prata (#b4bcc2)</option>
+              <option value="cinza-concreto">Cinza Concreto (#95a5a6)</option>
+              <option value="cinza-chumbo-claro">Cinza Chumbo Claro (#7b8a8b)</option>
+              <option value="cinza-grafite">Cinza Grafite (#343a40)</option>
+              <option value="cinza-onix">Cinza Ônix (#212529)</option>
+              <option value="preto">Preto (#000000)</option>
+              </optgroup></select>
+              </div>
+              <div>
+                <label for="pgStyle" class="form-label small fw-bold mb-1">Estilo dos Itens</label>
+                <select id="pgStyle" class="form-select form-select-sm">
+                  <option value="active" selected>Item .active colorido (data-lte-primary)</option>
+                  <option value="subtle">Todos Sutis (.list-group-item-primary)</option>
+                  <option value="accent">Borda Lateral de Acento (.border-start.border-4)</option>
+                  <option value="solid">Sólidos (.text-bg-*)</option>
+                  <option value="gradient">Gradiente (.bg-gradient-*)</option>
+                </select>
+              </div>
+              <div class="d-flex flex-wrap gap-3 pt-1">
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="optFlush">
+                  <label class="form-check-label small" for="optFlush"><code>.list-group-flush</code></label>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="optNumbered">
+                  <label class="form-check-label small" for="optNumbered"><code>.list-group-numbered</code></label>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="optHoriz">
+                  <label class="form-check-label small" for="optHoriz">Horizontal (md+)</label>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="optBadges" checked>
+                  <label class="form-check-label small" for="optBadges">Badges contadores</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-7 d-flex flex-column gap-3">
+          <div class="card shadow-sm">
+            <div class="card-header fw-bold">Pré-visualização ao Vivo (clique nos itens)</div>
+            <div class="card-body" id="pgPreview"></div>
+          </div>
+          <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center py-2">
+              <span class="small fw-bold text-body-secondary">Código HTML gerado</span>
+              <button type="button" id="copyPgHtml" class="btn btn-sm btn-outline-secondary py-0">Copiar HTML</button>
+            </div>
+            <div class="card-body p-2">
+              <pre id="pgCode" class="code-box p-3 rounded-1 mb-0" style="max-height:185px;overflow:auto;"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. NAVEGAÇÃO POR ABAS (LIST TAB), NUMERADO & CHECKLIST
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-indigo">2</span>
+        <h2 class="h4 fw-bold mb-0">Abas com List Group, Lista Numerada &amp; Checklist</h2>
+      </div>
+
+      <div class="row g-4">
+        <!-- Tabbed List Group -->
+        <div class="col-12 col-lg-6">
+          <div class="card shadow-sm h-100" data-lte-primary="teal">
+            <div class="card-header fw-bold">Navegação por Painéis (<code>data-bs-toggle="list"</code>)</div>
+            <div class="card-body">
+              <div class="row g-3">
+                <div class="col-12 col-sm-5">
+                  <div class="list-group list-group-sm" role="tablist">
+                    <a class="list-group-item list-group-item-action active small fw-semibold" data-bs-toggle="list" href="#lg-home" role="tab">Visão Geral</a>
+                    <a class="list-group-item list-group-item-action small fw-semibold" data-bs-toggle="list" href="#lg-sec" role="tab">Segurança</a>
+                    <a class="list-group-item list-group-item-action small fw-semibold" data-bs-toggle="list" href="#lg-api" role="tab">Integrações</a>
+                    <a class="list-group-item list-group-item-action small fw-semibold" data-bs-toggle="list" href="#lg-bill" role="tab">Faturamento</a>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-7">
+                  <div class="tab-content small p-3 rounded border bg-body-tertiary h-100">
+                    <div class="tab-pane fade show active" id="lg-home" role="tabpanel">
+                      <h6 class="fw-bold text-teal">Visão Geral</h6>
+                      <p class="mb-0">O item ativo da lista herda automaticamente <code>--bs-list-group-active-bg</code> do atributo <code>data-lte-primary="teal"</code>.</p>
+                    </div>
+                    <div class="tab-pane fade" id="lg-sec" role="tabpanel">
+                      <h6 class="fw-bold text-teal">Segurança</h6>
+                      <p class="mb-0">Autenticação em 2 fatores habilitada para 100% das contas administrativas.</p>
+                    </div>
+                    <div class="tab-pane fade" id="lg-api" role="tabpanel">
+                      <h6 class="fw-bold text-teal">Integrações</h6>
+                      <p class="mb-0">3 webhooks ativos enviando eventos em tempo real com assinatura HMAC.</p>
+                    </div>
+                    <div class="tab-pane fade" id="lg-bill" role="tabpanel">
+                      <h6 class="fw-bold text-teal">Faturamento</h6>
+                      <p class="mb-0">Próxima fatura prevista para 15/12 sem pendências anteriores.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Numbered & Checklist -->
+        <div class="col-12 col-lg-3">
+          <div class="card shadow-sm h-100">
+            <div class="card-header text-bg-indigo fw-bold small">Lista Numerada + Badges</div>
+            <ol class="list-group list-group-flush list-group-numbered small">
+              <li class="list-group-item d-flex justify-content-between align-items-start">
+                <div class="ms-2 me-auto">
+                  <div class="fw-bold">Checkout API</div>
+                  Latência 14 ms
+                </div>
+                <span class="badge text-bg-verde-floresta-claro rounded-pill">99,9%</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-start">
+                <div class="ms-2 me-auto">
+                  <div class="fw-bold">Worker Filas</div>
+                  120 jobs/min
+                </div>
+                <span class="badge text-bg-azul-celeste rounded-pill">OK</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-start">
+                <div class="ms-2 me-auto">
+                  <div class="fw-bold">Gateway SMS</div>
+                  2 retentativas
+                </div>
+                <span class="badge text-bg-amarelo-ambar rounded-pill">Aviso</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-3">
+          <div class="card shadow-sm h-100" data-lte-primary="roxo-ametista">
+            <div class="card-header text-bg-roxo-ametista fw-bold small">Checklist (<code>roxo-ametista</code>)</div>
+            <ul class="list-group list-group-flush small">
+              <li class="list-group-item">
+                <input class="form-check-input me-2" type="checkbox" id="ck1" checked>
+                <label class="form-check-label stretched-link" for="ck1">Validar tokens CSS</label>
+              </li>
+              <li class="list-group-item">
+                <input class="form-check-input me-2" type="checkbox" id="ck2" checked>
+                <label class="form-check-label stretched-link" for="ck2">Testar modo escuro</label>
+              </li>
+              <li class="list-group-item">
+                <input class="form-check-input me-2" type="checkbox" id="ck3">
+                <label class="form-check-label stretched-link" for="ck3">Publicar release</label>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. FEED RICO SEMÂNTICO & LIST GROUP HORIZONTAL
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-orange">3</span>
+        <h2 class="h4 fw-bold mb-0">Feed Rico Semântico &amp; Barra Horizontal</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-7">
+          <div class="list-group shadow-sm">
+            <a href="#" class="list-group-item list-group-item-action list-group-item-primary border-start border-4 border-verde-floresta-claro" data-lte-primary="verde-floresta-claro" onclick="return false;">
+              <div class="d-flex w-100 justify-content-between">
+                <h6 class="mb-1 fw-bold">Backup diário concluído</h6>
+                <small>há 3 min</small>
+              </div>
+              <p class="mb-0 small">Snapshot completo salvo e verificado sem inconsistências.</p>
+            </a>
+            <a href="#" class="list-group-item list-group-item-action list-group-item-primary border-start border-4 border-sky" data-lte-primary="sky" onclick="return false;">
+              <div class="d-flex w-100 justify-content-between">
+                <h6 class="mb-1 fw-bold">Nova versão disponível (v5.3.9)</h6>
+                <small>há 25 min</small>
+              </div>
+              <p class="mb-0 small">Atualização de segurança recomendada para todos os ambientes.</p>
+            </a>
+            <a href="#" class="list-group-item list-group-item-action list-group-item-primary border-start border-4 border-amarelo-ambar" data-lte-primary="amarelo-ambar" onclick="return false;">
+              <div class="d-flex w-100 justify-content-between">
+                <h6 class="mb-1 fw-bold">Cota de API acima de 80%</h6>
+                <small>há 1 h</small>
+              </div>
+              <p class="mb-0 small">Considere habilitar cache de borda para reduzir chamadas redundantes.</p>
+            </a>
+            <a href="#" class="list-group-item list-group-item-action list-group-item-primary border-start border-4 border-carmesim-classico" data-lte-primary="carmesim-classico" onclick="return false;">
+              <div class="d-flex w-100 justify-content-between">
+                <h6 class="mb-1 fw-bold">Falha no webhook de faturamento</h6>
+                <small>há 2 h</small>
+              </div>
+              <p class="mb-0 small">3 tentativas consecutivas retornaram timeout (HTTP 504).</p>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-5 d-flex flex-column gap-3">
+          <div class="card shadow-sm">
+            <div class="card-header fw-bold small">List Group Horizontal Colorido</div>
+            <div class="card-body">
+              <ul class="list-group list-group-horizontal-sm text-center small mb-3">
+                <li class="list-group-item flex-fill text-bg-navy fw-bold">42<div class="fw-normal opacity-75">Abertos</div></li>
+                <li class="list-group-item flex-fill text-bg-teal fw-bold">18<div class="fw-normal opacity-75">Em Curso</div></li>
+                <li class="list-group-item flex-fill text-bg-amarelo-ambar fw-bold">7<div class="fw-normal opacity-75">Revisão</div></li>
+                <li class="list-group-item flex-fill text-bg-verde-floresta-claro fw-bold">129<div class="fw-normal opacity-75">Feitos</div></li>
+              </ul>
+              <ul class="list-group list-group-horizontal-sm text-center small">
+                <li class="list-group-item flex-fill bg-gradient-indigo fw-semibold">Plano Starter</li>
+                <li class="list-group-item flex-fill bg-gradient-roxo-real fw-semibold">Plano Pro</li>
+                <li class="list-group-item flex-fill bg-gradient-fuchsia fw-semibold">Enterprise</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. GALERIA COMPLETA DAS 83 CORES EM LIST GROUP
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="section-num text-bg-rosa-choque">4</span>
+          <h2 class="h4 fw-bold mb-0">Galeria das 83 Cores em List Group</h2>
+        </div>
+        <div class="btn-group btn-group-sm" role="group" aria-label="Modo da galeria">
+          <button type="button" class="btn btn-dark gal-mode active" data-mode="subtle">Sutil</button>
+          <button type="button" class="btn btn-outline-dark gal-mode" data-mode="active">Item .active</button>
+          <button type="button" class="btn btn-outline-dark gal-mode" data-mode="solid">Sólido</button>
+          <button type="button" class="btn btn-outline-dark gal-mode" data-mode="gradient">Gradiente</button>
+          <button type="button" class="btn btn-outline-dark gal-mode" data-mode="accent">Borda Lateral</button>
+        </div>
+      </div>
+
+      <div class="row g-2 align-items-center mb-3">
+        <div class="col-12 col-md-4">
+          <input type="search" id="galSearch" class="form-control form-control-sm" placeholder="Filtrar por nome, grupo ou HEX (ex: navy, coral, #12827d)...">
+        </div>
+        <div class="col-12 col-md-8 d-flex flex-wrap gap-1">
+          <button type="button" class="btn btn-sm btn-dark gal-filter active" data-group="all">Todas (83)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="lte4">AdminLTE v4 (14)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="lte3">AdminLTE 3 (14)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-vermelhos">Vermelhos (6)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-laranjas">Laranjas (6)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-amarelos">Amarelos (3)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-verdes">Verdes (7)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-verde-agua">Verde-água / Teal (3)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-cianos">Cianos (4)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-azuis">Azuis (8)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-indigos-e-roxos">Índigos e Roxos (6)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-rosas-e-magentas">Rosas e Magentas (4)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-neutros">Neutros / Escala de Cinza (8)</button>
+        </div>
+      </div>
+
+      <div class="row g-2" id="galleryGrid">
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte4" data-search="Orange orange #c84e10 AdminLTE v4" data-slug="orange" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="orange">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Orange</div>
+                <div class="small font-monospace opacity-75">#c84e10 · .orange</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="orange"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte4" data-search="Amber amber #a56710 AdminLTE v4" data-slug="amber" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="amber">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Amber</div>
+                <div class="small font-monospace opacity-75">#a56710 · .amber</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="amber"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte4" data-search="Olive olive #5f7f0f AdminLTE v4" data-slug="olive" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="olive">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Olive</div>
+                <div class="small font-monospace opacity-75">#5f7f0f · .olive</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="olive"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte4" data-search="Teal teal #12827d AdminLTE v4" data-slug="teal" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="teal">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Teal</div>
+                <div class="small font-monospace opacity-75">#12827d · .teal</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="teal"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte4" data-search="Sky sky #127caf AdminLTE v4" data-slug="sky" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="sky">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Sky</div>
+                <div class="small font-monospace opacity-75">#127caf · .sky</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="sky"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte4" data-search="Indigo indigo #6f60ea AdminLTE v4" data-slug="indigo" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="indigo">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Indigo</div>
+                <div class="small font-monospace opacity-75">#6f60ea · .indigo</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="indigo"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte4" data-search="Violet violet #9553db AdminLTE v4" data-slug="violet" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="violet">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Violet</div>
+                <div class="small font-monospace opacity-75">#9553db · .violet</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="violet"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte4" data-search="Fuchsia fuchsia #b347be AdminLTE v4" data-slug="fuchsia" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="fuchsia">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Fuchsia</div>
+                <div class="small font-monospace opacity-75">#b347be · .fuchsia</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="fuchsia"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte4" data-search="Pink pink #cd388d AdminLTE v4" data-slug="pink" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="pink">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Pink</div>
+                <div class="small font-monospace opacity-75">#cd388d · .pink</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="pink"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte4" data-search="Navy navy #1d2d4c AdminLTE v4" data-slug="navy" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="navy">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Navy</div>
+                <div class="small font-monospace opacity-75">#1d2d4c · .navy</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="navy"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte4" data-search="Steel steel #3a4860 AdminLTE v4" data-slug="steel" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="steel">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Steel</div>
+                <div class="small font-monospace opacity-75">#3a4860 · .steel</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="steel"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte4" data-search="Slate slate #566577 AdminLTE v4" data-slug="slate" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="slate">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Slate</div>
+                <div class="small font-monospace opacity-75">#566577 · .slate</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="slate"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte4" data-search="Graphite graphite #32363c AdminLTE v4" data-slug="graphite" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="graphite">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Graphite</div>
+                <div class="small font-monospace opacity-75">#32363c · .graphite</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="graphite"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte4" data-search="Midnight midnight #1e1d2d AdminLTE v4" data-slug="midnight" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="midnight">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Midnight</div>
+                <div class="small font-monospace opacity-75">#1e1d2d · .midnight</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="midnight"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte3" data-search="Lightblue lightblue #3c8dbc AdminLTE 3" data-slug="lightblue" data-v3="1">
+          <div class="list-group shadow-sm">
+            <div class="list-group-item text-bg-lightblue gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Lightblue <span class="opacity-75">(v3)</span></div>
+                <div class="small font-monospace opacity-75">#3c8dbc · .lightblue</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy="list-group-item text-bg-lightblue" title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte3" data-search="Lime lime #01ff70 AdminLTE 3" data-slug="lime" data-v3="1">
+          <div class="list-group shadow-sm">
+            <div class="list-group-item text-bg-lime gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Lime <span class="opacity-75">(v3)</span></div>
+                <div class="small font-monospace opacity-75">#01ff70 · .lime</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy="list-group-item text-bg-lime" title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte3" data-search="Maroon maroon #d81b60 AdminLTE 3" data-slug="maroon" data-v3="1">
+          <div class="list-group shadow-sm">
+            <div class="list-group-item text-bg-maroon gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Maroon <span class="opacity-75">(v3)</span></div>
+                <div class="small font-monospace opacity-75">#d81b60 · .maroon</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy="list-group-item text-bg-maroon" title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte3" data-search="Blue blue #007bff AdminLTE 3" data-slug="blue" data-v3="1">
+          <div class="list-group shadow-sm">
+            <div class="list-group-item text-bg-blue gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Blue <span class="opacity-75">(v3)</span></div>
+                <div class="small font-monospace opacity-75">#007bff · .blue</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy="list-group-item text-bg-blue" title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte3" data-search="Purple purple #6f42c1 AdminLTE 3" data-slug="purple" data-v3="1">
+          <div class="list-group shadow-sm">
+            <div class="list-group-item text-bg-purple gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Purple <span class="opacity-75">(v3)</span></div>
+                <div class="small font-monospace opacity-75">#6f42c1 · .purple</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy="list-group-item text-bg-purple" title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte3" data-search="Red red #dc3545 AdminLTE 3" data-slug="red" data-v3="1">
+          <div class="list-group shadow-sm">
+            <div class="list-group-item text-bg-red gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Red <span class="opacity-75">(v3)</span></div>
+                <div class="small font-monospace opacity-75">#dc3545 · .red</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy="list-group-item text-bg-red" title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte3" data-search="Yellow yellow #ffc107 AdminLTE 3" data-slug="yellow" data-v3="1">
+          <div class="list-group shadow-sm">
+            <div class="list-group-item text-bg-yellow gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Yellow <span class="opacity-75">(v3)</span></div>
+                <div class="small font-monospace opacity-75">#ffc107 · .yellow</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy="list-group-item text-bg-yellow" title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte3" data-search="Green green #28a745 AdminLTE 3" data-slug="green" data-v3="1">
+          <div class="list-group shadow-sm">
+            <div class="list-group-item text-bg-green gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Green <span class="opacity-75">(v3)</span></div>
+                <div class="small font-monospace opacity-75">#28a745 · .green</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy="list-group-item text-bg-green" title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte3" data-search="Cyan cyan #17a2b8 AdminLTE 3" data-slug="cyan" data-v3="1">
+          <div class="list-group shadow-sm">
+            <div class="list-group-item text-bg-cyan gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Cyan <span class="opacity-75">(v3)</span></div>
+                <div class="small font-monospace opacity-75">#17a2b8 · .cyan</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy="list-group-item text-bg-cyan" title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte3" data-search="Gray gray #6c757d AdminLTE 3" data-slug="gray" data-v3="1">
+          <div class="list-group shadow-sm">
+            <div class="list-group-item text-bg-gray gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Gray <span class="opacity-75">(v3)</span></div>
+                <div class="small font-monospace opacity-75">#6c757d · .gray</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy="list-group-item text-bg-gray" title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte3" data-search="Gray Dark gray-dark #343a40 AdminLTE 3" data-slug="gray-dark" data-v3="1">
+          <div class="list-group shadow-sm">
+            <div class="list-group-item text-bg-gray-dark gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Gray Dark <span class="opacity-75">(v3)</span></div>
+                <div class="small font-monospace opacity-75">#343a40 · .gray-dark</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy="list-group-item text-bg-gray-dark" title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte3" data-search="Gray Light gray-light #f2f4f5 AdminLTE 3" data-slug="gray-light" data-v3="1">
+          <div class="list-group shadow-sm">
+            <div class="list-group-item text-bg-gray-light gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Gray Light <span class="opacity-75">(v3)</span></div>
+                <div class="small font-monospace opacity-75">#f2f4f5 · .gray-light</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy="list-group-item text-bg-gray-light" title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte3" data-search="White white #ffffff AdminLTE 3" data-slug="white" data-v3="1">
+          <div class="list-group shadow-sm">
+            <div class="list-group-item text-bg-white gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">White <span class="opacity-75">(v3)</span></div>
+                <div class="small font-monospace opacity-75">#ffffff · .white</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy="list-group-item text-bg-white" title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="lte3" data-search="Black black #000000 AdminLTE 3" data-slug="black" data-v3="1">
+          <div class="list-group shadow-sm">
+            <div class="list-group-item bg-black text-white gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Black <span class="opacity-75">(v3)</span></div>
+                <div class="small font-monospace opacity-75">#000000 · .black</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy="list-group-item bg-black text-white" title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-vermelhos" data-search="Coral Vibrante coral-vibrante #ff7851 Vermelhos" data-slug="coral-vibrante" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="coral-vibrante">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Coral Vibrante</div>
+                <div class="small font-monospace opacity-75">#ff7851 · .coral-vibrante</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="coral-vibrante"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-vermelhos" data-search="Coral Rosado coral-rosado #eb6864 Vermelhos" data-slug="coral-rosado" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="coral-rosado">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Coral Rosado</div>
+                <div class="small font-monospace opacity-75">#eb6864 · .coral-rosado</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="coral-rosado"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-vermelhos" data-search="Vermelho Tomate vermelho-tomate #ff4136 Vermelhos" data-slug="vermelho-tomate" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="vermelho-tomate">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Vermelho Tomate</div>
+                <div class="small font-monospace opacity-75">#ff4136 · .vermelho-tomate</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="vermelho-tomate"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-vermelhos" data-search="Carmesim Clássico carmesim-classico #dc3545 Vermelhos" data-slug="carmesim-classico" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="carmesim-classico">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Carmesim Clássico</div>
+                <div class="small font-monospace opacity-75">#dc3545 · .carmesim-classico</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="carmesim-classico"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-vermelhos" data-search="Vermelho Cinábrio vermelho-cinabrio #df382c Vermelhos" data-slug="vermelho-cinabrio" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="vermelho-cinabrio">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Vermelho Cinábrio</div>
+                <div class="small font-monospace opacity-75">#df382c · .vermelho-cinabrio</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="vermelho-cinabrio"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-vermelhos" data-search="Vermelho Sangue vermelho-sangue #cc0000 Vermelhos" data-slug="vermelho-sangue" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="vermelho-sangue">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Vermelho Sangue</div>
+                <div class="small font-monospace opacity-75">#cc0000 · .vermelho-sangue</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="vermelho-sangue"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-laranjas" data-search="Damasco Dourado damasco-dourado #f0ad4e Laranjas" data-slug="damasco-dourado" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="damasco-dourado">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Damasco Dourado</div>
+                <div class="small font-monospace opacity-75">#f0ad4e · .damasco-dourado</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="damasco-dourado"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-laranjas" data-search="Laranja Vibrante laranja-vibrante #fd7e14 Laranjas" data-slug="laranja-vibrante" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="laranja-vibrante">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Laranja Vibrante</div>
+                <div class="small font-monospace opacity-75">#fd7e14 · .laranja-vibrante</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="laranja-vibrante"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-laranjas" data-search="Laranja Chama laranja-chama #e95420 Laranjas" data-slug="laranja-chama" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="laranja-chama">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Laranja Chama</div>
+                <div class="small font-monospace opacity-75">#e95420 · .laranja-chama</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="laranja-chama"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-laranjas" data-search="Laranja Âmbar laranja-ambar #ff9800 Laranjas" data-slug="laranja-ambar" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="laranja-ambar">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Laranja Âmbar</div>
+                <div class="small font-monospace opacity-75">#ff9800 · .laranja-ambar</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="laranja-ambar"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-laranjas" data-search="Laranja Terracota laranja-terracota #df6919 Laranjas" data-slug="laranja-terracota" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="laranja-terracota">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Laranja Terracota</div>
+                <div class="small font-monospace opacity-75">#df6919 · .laranja-terracota</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="laranja-terracota"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-laranjas" data-search="Laranja Ocre laranja-ocre #d9831f Laranjas" data-slug="laranja-ocre" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="laranja-ocre">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Laranja Ocre</div>
+                <div class="small font-monospace opacity-75">#d9831f · .laranja-ocre</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="laranja-ocre"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-amarelos" data-search="Amarelo Limão amarelo-limao #f5e625 Amarelos" data-slug="amarelo-limao" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="amarelo-limao">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Amarelo Limão</div>
+                <div class="small font-monospace opacity-75">#f5e625 · .amarelo-limao</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="amarelo-limao"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-amarelos" data-search="Amarelo Âmbar amarelo-ambar #ffc107 Amarelos" data-slug="amarelo-ambar" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="amarelo-ambar">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Amarelo Âmbar</div>
+                <div class="small font-monospace opacity-75">#ffc107 · .amarelo-ambar</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="amarelo-ambar"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-amarelos" data-search="Amarelo Mostarda amarelo-mostarda #b58900 Amarelos" data-slug="amarelo-mostarda" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="amarelo-mostarda">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Amarelo Mostarda</div>
+                <div class="small font-monospace opacity-75">#b58900 · .amarelo-mostarda</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="amarelo-mostarda"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-verdes" data-search="Verde Menta Neon verde-menta-neon #3cf281 Verdes" data-slug="verde-menta-neon" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="verde-menta-neon">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Verde Menta Neon</div>
+                <div class="small font-monospace opacity-75">#3cf281 · .verde-menta-neon</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="verde-menta-neon"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-verdes" data-search="Verde Pistache verde-pistache #93c54b Verdes" data-slug="verde-pistache" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="verde-pistache">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Verde Pistache</div>
+                <div class="small font-monospace opacity-75">#93c54b · .verde-pistache</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="verde-pistache"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-verdes" data-search="Verde Primavera verde-primavera #4bbf73 Verdes" data-slug="verde-primavera" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="verde-primavera">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Verde Primavera</div>
+                <div class="small font-monospace opacity-75">#4bbf73 · .verde-primavera</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="verde-primavera"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-verdes" data-search="Verde Maçã verde-maca #73a839 Verdes" data-slug="verde-maca" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="verde-maca">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Verde Maçã</div>
+                <div class="small font-monospace opacity-75">#73a839 · .verde-maca</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="verde-maca"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-verdes" data-search="Verde Floresta Claro verde-floresta-claro #28a745 Verdes" data-slug="verde-floresta-claro" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="verde-floresta-claro">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Verde Floresta Claro</div>
+                <div class="small font-monospace opacity-75">#28a745 · .verde-floresta-claro</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="verde-floresta-claro"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-verdes" data-search="Verde Lima Vivo verde-lima-vivo #3fb618 Verdes" data-slug="verde-lima-vivo" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="verde-lima-vivo">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Verde Lima Vivo</div>
+                <div class="small font-monospace opacity-75">#3fb618 · .verde-lima-vivo</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="verde-lima-vivo"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-verdes" data-search="Verde Musgo verde-musgo #469408 Verdes" data-slug="verde-musgo" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="verde-musgo">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Verde Musgo</div>
+                <div class="small font-monospace opacity-75">#469408 · .verde-musgo</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="verde-musgo"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-verde-agua" data-search="Turquesa Neon turquesa-neon #32fbe2 Verde-água / Teal" data-slug="turquesa-neon" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="turquesa-neon">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Turquesa Neon</div>
+                <div class="small font-monospace opacity-75">#32fbe2 · .turquesa-neon</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="turquesa-neon"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-verde-agua" data-search="Verde-água Clássico verde-agua-classico #20c997 Verde-água / Teal" data-slug="verde-agua-classico" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="verde-agua-classico">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Verde-água Clássico</div>
+                <div class="small font-monospace opacity-75">#20c997 · .verde-agua-classico</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="verde-agua-classico"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-verde-agua" data-search="Verde-mar verde-mar #2aa198 Verde-água / Teal" data-slug="verde-mar" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="verde-mar">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Verde-mar</div>
+                <div class="small font-monospace opacity-75">#2aa198 · .verde-mar</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="verde-mar"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-cianos" data-search="Azul Céu Claro azul-ceu-claro #75caeb Cianos" data-slug="azul-ceu-claro" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="azul-ceu-claro">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Azul Céu Claro</div>
+                <div class="small font-monospace opacity-75">#75caeb · .azul-ceu-claro</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="azul-ceu-claro"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-cianos" data-search="Azul Celeste azul-celeste #29abe0 Cianos" data-slug="azul-celeste" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="azul-celeste">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Azul Celeste</div>
+                <div class="small font-monospace opacity-75">#29abe0 · .azul-celeste</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="azul-celeste"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-cianos" data-search="Ciano Petróleo Claro ciano-petroleo-claro #17a2b8 Cianos" data-slug="ciano-petroleo-claro" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="ciano-petroleo-claro">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Ciano Petróleo Claro</div>
+                <div class="small font-monospace opacity-75">#17a2b8 · .ciano-petroleo-claro</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="ciano-petroleo-claro"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-cianos" data-search="Azul Cerúleo Escuro azul-ceruleo-escuro #008cba Cianos" data-slug="azul-ceruleo-escuro" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="azul-ceruleo-escuro">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Azul Cerúleo Escuro</div>
+                <div class="small font-monospace opacity-75">#008cba · .azul-ceruleo-escuro</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="azul-ceruleo-escuro"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-azuis" data-search="Azul Pervinca azul-pervinca #686dc3 Azuis" data-slug="azul-pervinca" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="azul-pervinca">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Azul Pervinca</div>
+                <div class="small font-monospace opacity-75">#686dc3 · .azul-pervinca</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="azul-pervinca"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-azuis" data-search="Azul Royal Vivo azul-royal-vivo #3459e6 Azuis" data-slug="azul-royal-vivo" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="azul-royal-vivo">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Azul Royal Vivo</div>
+                <div class="small font-monospace opacity-75">#3459e6 · .azul-royal-vivo</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="azul-royal-vivo"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-azuis" data-search="Azul Material azul-material #2196f3 Azuis" data-slug="azul-material" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="azul-material">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Azul Material</div>
+                <div class="small font-monospace opacity-75">#2196f3 · .azul-material</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="azul-material"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-azuis" data-search="Azul Elétrico azul-eletrico #007bff Azuis" data-slug="azul-eletrico" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="azul-eletrico">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Azul Elétrico</div>
+                <div class="small font-monospace opacity-75">#007bff · .azul-eletrico</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="azul-eletrico"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-azuis" data-search="Azul Jeans azul-jeans #446e9b Azuis" data-slug="azul-jeans" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="azul-jeans">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Azul Jeans</div>
+                <div class="small font-monospace opacity-75">#446e9b · .azul-jeans</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="azul-jeans"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-azuis" data-search="Azul Cadete azul-cadete #375a7f Azuis" data-slug="azul-cadete" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="azul-cadete">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Azul Cadete</div>
+                <div class="small font-monospace opacity-75">#375a7f · .azul-cadete</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="azul-cadete"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-azuis" data-search="Azul Meia-noite azul-meia-noite #2c3e50 Azuis" data-slug="azul-meia-noite" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="azul-meia-noite">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Azul Meia-noite</div>
+                <div class="small font-monospace opacity-75">#2c3e50 · .azul-meia-noite</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="azul-meia-noite"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-azuis" data-search="Azul Marinho Profundo azul-marinho-profundo #033c73 Azuis" data-slug="azul-marinho-profundo" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="azul-marinho-profundo">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Azul Marinho Profundo</div>
+                <div class="small font-monospace opacity-75">#033c73 · .azul-marinho-profundo</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="azul-marinho-profundo"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Ametista roxo-ametista #9954bb Índigos e Roxos" data-slug="roxo-ametista" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="roxo-ametista">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Roxo Ametista</div>
+                <div class="small font-monospace opacity-75">#9954bb · .roxo-ametista</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="roxo-ametista"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-indigos-e-roxos" data-search="Índigo Clássico indigo-classico #6f42c1 Índigos e Roxos" data-slug="indigo-classico" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="indigo-classico">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Índigo Clássico</div>
+                <div class="small font-monospace opacity-75">#6f42c1 · .indigo-classico</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="indigo-classico"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-indigos-e-roxos" data-search="Violeta Elétrico violeta-eletrico #6610f2 Índigos e Roxos" data-slug="violeta-eletrico" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="violeta-eletrico">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Violeta Elétrico</div>
+                <div class="small font-monospace opacity-75">#6610f2 · .violeta-eletrico</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="violeta-eletrico"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Púrpura roxo-purpura #9c27b0 Índigos e Roxos" data-slug="roxo-purpura" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="roxo-purpura">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Roxo Púrpura</div>
+                <div class="small font-monospace opacity-75">#9c27b0 · .roxo-purpura</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="roxo-purpura"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Real roxo-real #593196 Índigos e Roxos" data-slug="roxo-real" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="roxo-real">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Roxo Real</div>
+                <div class="small font-monospace opacity-75">#593196 · .roxo-real</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="roxo-real"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Berinjela roxo-berinjela #613d7c Índigos e Roxos" data-slug="roxo-berinjela" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="roxo-berinjela">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Roxo Berinjela</div>
+                <div class="small font-monospace opacity-75">#613d7c · .roxo-berinjela</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="roxo-berinjela"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-rosas-e-magentas" data-search="Rosa Morango rosa-morango #fc346f Rosas e Magentas" data-slug="rosa-morango" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="rosa-morango">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Rosa Morango</div>
+                <div class="small font-monospace opacity-75">#fc346f · .rosa-morango</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="rosa-morango"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-rosas-e-magentas" data-search="Rosa Choque rosa-choque #e83e8c Rosas e Magentas" data-slug="rosa-choque" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="rosa-choque">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Rosa Choque</div>
+                <div class="small font-monospace opacity-75">#e83e8c · .rosa-choque</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="rosa-choque"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-rosas-e-magentas" data-search="Magenta Neon magenta-neon #ea39b8 Rosas e Magentas" data-slug="magenta-neon" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="magenta-neon">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Magenta Neon</div>
+                <div class="small font-monospace opacity-75">#ea39b8 · .magenta-neon</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="magenta-neon"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-rosas-e-magentas" data-search="Vinho Borgonha vinho-borgonha #772953 Rosas e Magentas" data-slug="vinho-borgonha" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="vinho-borgonha">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Vinho Borgonha</div>
+                <div class="small font-monospace opacity-75">#772953 · .vinho-borgonha</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="vinho-borgonha"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-neutros" data-search="Branco branco #ffffff Neutros / Escala de Cinza" data-slug="branco" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="branco">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Branco</div>
+                <div class="small font-monospace opacity-75">#ffffff · .branco</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="branco"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-neutros" data-search="Cinza Névoa cinza-nevoa #dee2e6 Neutros / Escala de Cinza" data-slug="cinza-nevoa" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="cinza-nevoa">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Cinza Névoa</div>
+                <div class="small font-monospace opacity-75">#dee2e6 · .cinza-nevoa</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="cinza-nevoa"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-neutros" data-search="Cinza Prata cinza-prata #b4bcc2 Neutros / Escala de Cinza" data-slug="cinza-prata" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="cinza-prata">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Cinza Prata</div>
+                <div class="small font-monospace opacity-75">#b4bcc2 · .cinza-prata</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="cinza-prata"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-neutros" data-search="Cinza Concreto cinza-concreto #95a5a6 Neutros / Escala de Cinza" data-slug="cinza-concreto" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="cinza-concreto">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Cinza Concreto</div>
+                <div class="small font-monospace opacity-75">#95a5a6 · .cinza-concreto</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="cinza-concreto"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-neutros" data-search="Cinza Chumbo Claro cinza-chumbo-claro #7b8a8b Neutros / Escala de Cinza" data-slug="cinza-chumbo-claro" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="cinza-chumbo-claro">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Cinza Chumbo Claro</div>
+                <div class="small font-monospace opacity-75">#7b8a8b · .cinza-chumbo-claro</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="cinza-chumbo-claro"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-neutros" data-search="Cinza Grafite cinza-grafite #343a40 Neutros / Escala de Cinza" data-slug="cinza-grafite" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="cinza-grafite">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Cinza Grafite</div>
+                <div class="small font-monospace opacity-75">#343a40 · .cinza-grafite</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="cinza-grafite"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-neutros" data-search="Cinza Ônix cinza-onix #212529 Neutros / Escala de Cinza" data-slug="cinza-onix" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="cinza-onix">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Cinza Ônix</div>
+                <div class="small font-monospace opacity-75">#212529 · .cinza-onix</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="cinza-onix"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4 gal-card" data-group="plus-neutros" data-search="Preto preto #000000 Neutros / Escala de Cinza" data-slug="preto" data-v3="0">
+          <div class="list-group shadow-sm" data-lte-primary="preto">
+            <div class="list-group-item list-group-item-primary gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3">
+              <div class="min-w-0">
+                <div class="fw-bold small text-truncate">Preto</div>
+                <div class="small font-monospace opacity-75">#000000 · .preto</div>
+              </div>
+              <button type="button" class="copy-tag flex-shrink-0" data-copy='data-lte-primary="preto"' title="Copiar">Copiar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="galEmpty" class="alert alert-warning mt-3 d-none">
+        Nenhuma cor corresponde ao filtro informado.
+      </div>
+    </section>
+  </main>
+
+  <div id="copyToast" class="copy-toast alert alert-dark py-2 px-3 mb-0 small fw-semibold" role="status" aria-live="polite">
+    Copiado!
+  </div>
+
+  <script src="../static/bs/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      // Theme toggle
+      const toggleTheme = document.getElementById('toggleTheme');
+      toggleTheme.addEventListener('click', () => {
+        const htmlEl = document.documentElement;
+        const next = htmlEl.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-bs-theme', next);
+        toggleTheme.textContent = next === 'dark' ? 'Alternar Tema Claro' : 'Alternar Tema Escuro';
+      });
+
+      // Copy toast
+      const toast = document.getElementById('copyToast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1700);
+      }
+      function copyText(val) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(() => showToast('Copiado: ' + val));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = val;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast('Copiado: ' + val);
+        }
+      }
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-copy]');
+        if (btn) copyText(btn.dataset.copy);
+      });
+
+      // 1. Interactive Playground
+      const pgColor = document.getElementById('pgColor');
+      const pgStyle = document.getElementById('pgStyle');
+      const optFlush = document.getElementById('optFlush');
+      const optNumbered = document.getElementById('optNumbered');
+      const optHoriz = document.getElementById('optHoriz');
+      const optBadges = document.getElementById('optBadges');
+      const pgPreview = document.getElementById('pgPreview');
+      const pgCode = document.getElementById('pgCode');
+      const copyPgHtml = document.getElementById('copyPgHtml');
+
+      function renderPlayground() {
+        const c = pgColor.value;
+        const st = pgStyle.value;
+        const flush = optFlush.checked;
+        const num = optNumbered.checked;
+        const horiz = optHoriz.checked;
+        const badges = optBadges.checked;
+
+        const tag = num ? 'ol' : 'ul';
+        const ulCls = ['list-group'];
+        if (flush && !horiz) ulCls.push('list-group-flush');
+        if (num) ulCls.push('list-group-numbered');
+        if (horiz) ulCls.push('list-group-horizontal-md');
+
+        const labels = [
+          ['Painel Principal', '14'],
+          ['Relatórios Mensais', '6'],
+          ['Configurações', '2'],
+        ];
+
+        const itemsHtml = labels.map(([txt, cnt], i) => {
+          let liCls = 'list-group-item list-group-item-action d-flex justify-content-between align-items-center';
+          if (st === 'active') {
+            if (i === 0) liCls += ' active';
+          } else if (st === 'subtle') {
+            liCls += ' list-group-item-primary';
+          } else if (st === 'accent') {
+            liCls += ` border-start border-4 border-${c}`;
+          } else if (st === 'solid') {
+            liCls += ` text-bg-${c}`;
+          } else if (st === 'gradient') {
+            liCls += ` bg-gradient-${c}`;
+          }
+          const bCls = (st === 'active' && i === 0) || st === 'solid' || st === 'gradient'
+            ? 'badge rounded-pill text-bg-light text-dark'
+            : `badge rounded-pill text-bg-${c}`;
+          const bHtml = badges ? `<span class="${bCls}">${cnt}</span>` : '';
+          return `  <li class="${liCls}">${txt}${bHtml}</li>`;
+        }).join('\n');
+
+        const htmlOut = [
+          `<${tag} class="${ulCls.join(' ')}" data-lte-primary="${c}">`,
+          itemsHtml,
+          `</${tag}>`,
+        ].join('\n');
+        pgPreview.innerHTML = htmlOut;
+        pgCode.textContent = htmlOut;
+
+        // Allow clicking items in "active" mode
+        if (st === 'active') {
+          const lis = pgPreview.querySelectorAll('.list-group-item');
+          lis.forEach((li) => {
+            li.style.cursor = 'pointer';
+            li.addEventListener('click', () => {
+              lis.forEach((x) => x.classList.remove('active'));
+              li.classList.add('active');
+            });
+          });
+        }
+      }
+
+      [pgColor, pgStyle, optFlush, optNumbered, optHoriz, optBadges].forEach((el) => el.addEventListener('change', renderPlayground));
+      copyPgHtml.addEventListener('click', () => copyText(pgCode.textContent));
+      renderPlayground();
+
+      // 4. 83-color Gallery Filter + Mode Switcher
+      const galSearch = document.getElementById('galSearch');
+      const galBtns = document.querySelectorAll('.gal-filter');
+      const galCards = document.querySelectorAll('.gal-card');
+      const galEmpty = document.getElementById('galEmpty');
+      const galModeBtns = document.querySelectorAll('.gal-mode');
+      let activeGroup = 'all';
+
+      function normalize(s) {
+        return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function filterGallery() {
+        const q = normalize(galSearch.value.trim());
+        let visible = 0;
+        galCards.forEach((card) => {
+          const okGrp = activeGroup === 'all' || card.dataset.group === activeGroup;
+          const okQ = !q || normalize(card.dataset.search).includes(q);
+          const show = okGrp && okQ;
+          card.classList.toggle('d-none', !show);
+          if (show) visible++;
+        });
+        galEmpty.classList.toggle('d-none', visible > 0);
+      }
+
+      galBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeGroup = btn.dataset.group;
+          galBtns.forEach((b) => {
+            const isAct = b === btn;
+            b.classList.toggle('active', isAct);
+            b.classList.toggle('btn-dark', isAct);
+            b.classList.toggle('btn-outline-dark', !isAct);
+          });
+          filterGallery();
+        });
+      });
+      galSearch.addEventListener('input', filterGallery);
+
+      function applyGalleryMode(mode) {
+        galCards.forEach((card) => {
+          const s = card.dataset.slug;
+          const isV3 = card.dataset.v3 === '1';
+          const lg = card.querySelector('.list-group');
+          const li = card.querySelector('.gal-li');
+          const copyBtn = card.querySelector('[data-copy]');
+          const base = 'list-group-item gal-li d-flex justify-content-between align-items-center gap-2 py-2 px-3';
+          const solidCls = s === 'black' ? 'bg-black text-white' : `text-bg-${s}`;
+          const gradCls = s === 'black' ? 'bg-black text-white' : `bg-gradient-${s}`;
+
+          if (mode === 'subtle') {
+            if (!isV3) {
+              lg.setAttribute('data-lte-primary', s);
+              li.className = `${base} list-group-item-primary`;
+              copyBtn.dataset.copy = `data-lte-primary="${s}" + list-group-item-primary`;
+            } else {
+              li.className = `${base} ${solidCls}`;
+              copyBtn.dataset.copy = `list-group-item ${solidCls}`;
+            }
+          } else if (mode === 'active') {
+            if (!isV3) {
+              lg.setAttribute('data-lte-primary', s);
+              li.className = `${base} active`;
+              copyBtn.dataset.copy = `data-lte-primary="${s}" + list-group-item active`;
+            } else {
+              li.className = `${base} ${solidCls}`;
+              copyBtn.dataset.copy = `list-group-item ${solidCls}`;
+            }
+          } else if (mode === 'solid') {
+            li.className = `${base} ${solidCls}`;
+            copyBtn.dataset.copy = `list-group-item ${solidCls}`;
+          } else if (mode === 'gradient') {
+            li.className = `${base} ${gradCls}`;
+            copyBtn.dataset.copy = `list-group-item ${gradCls}`;
+          } else if (mode === 'accent') {
+            const b = s === 'black' ? 'border-dark' : (s === 'white' || s === 'branco' ? 'border' : `border-${s}`);
+            li.className = `${base} border-start border-4 ${b}`;
+            copyBtn.dataset.copy = `list-group-item border-start border-4 ${b}`;
+          }
+        });
+      }
+
+      galModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          galModeBtns.forEach((b) => {
+            const isAct = b === btn;
+            b.classList.toggle('active', isAct);
+            b.classList.toggle('btn-dark', isAct);
+            b.classList.toggle('btn-outline-dark', !isAct);
+          });
+          applyGalleryMode(btn.dataset.mode);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

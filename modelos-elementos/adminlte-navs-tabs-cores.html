@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplos de Navs &amp; Tabs — AdminLTE Colors Plus (83 Cores)</title>
+  <link rel="stylesheet" href="../static/bs/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/bs-5.3.8-lr/adminlte-colors-plus.css">
+  <style>
+    body {
+      padding-bottom: 4rem;
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 0.375rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    /* Melhora nav-underline e nav-tabs dentro de data-lte-primary */
+    [data-lte-primary] .nav-underline .nav-link.active {
+      color: var(--bs-link-color);
+      border-bottom-color: var(--bs-primary);
+    }
+    [data-lte-primary] .nav-tabs .nav-link.active {
+      color: var(--bs-link-color);
+      border-top: 3px solid var(--bs-primary);
+    }
+    /* Nav sobre barra sólida/gradiente */
+    .nav-on-color .nav-link {
+      color: inherit;
+      opacity: 0.78;
+    }
+    .nav-on-color .nav-link:hover,
+    .nav-on-color .nav-link.active {
+      color: inherit;
+      opacity: 1;
+      background-color: rgba(255, 255, 255, 0.18);
+    }
+    .code-box {
+      background: var(--bs-tertiary-bg);
+      border: 1px solid var(--bs-border-color);
+      font-family: var(--bs-font-monospace);
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-pill {
+      background: var(--bs-tertiary-bg);
+      color: var(--bs-body-color);
+      border: 1px solid var(--bs-border-color);
+      border-radius: 0.25rem;
+      font-family: var(--bs-font-monospace);
+      font-size: 0.72rem;
+      padding: 0.12rem 0.45rem;
+      cursor: pointer;
+    }
+    .copy-pill:hover {
+      background: var(--bs-secondary-bg);
+    }
+    .copy-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1080;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="py-4 border-bottom bg-body-tertiary mb-4">
+    <div class="container-xxl">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Navs &amp; Tabs com AdminLTE Colors Plus (83 Cores)</h1>
+          <p class="mb-0 text-body-secondary small">
+            Exemplos de <code>.nav-pills</code>, <code>.nav-tabs</code>, <code>.nav-underline</code>, abas verticais e barras coloridas usando <code>data-lte-primary</code> de <code>adminlte-colors-plus.css</code>.
+          </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" id="toggleTheme" class="btn btn-dark btn-sm">Alternar Tema Escuro</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-xxl d-flex flex-column gap-5">
+
+    <!-- =========================================================
+         1. CONSTRUTOR INTERATIVO DE NAVS & TABS
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-teal">1</span>
+        <h2 class="h4 fw-bold mb-0">Construtor Interativo de Navs &amp; Tabs</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Personalização</div>
+            <div class="card-body d-flex flex-column gap-3">
+              <div>
+                <label for="pgColor" class="form-label small fw-bold mb-1">Cor (<code>data-lte-primary</code>)</label>
+                <select id="pgColor" class="form-select form-select-sm"><optgroup label="AdminLTE v4 (14)">
+              <option value="orange">Orange (#c84e10)</option>
+              <option value="amber">Amber (#a56710)</option>
+              <option value="olive">Olive (#5f7f0f)</option>
+              <option value="teal" selected>Teal (#12827d)</option>
+              <option value="sky">Sky (#127caf)</option>
+              <option value="indigo">Indigo (#6f60ea)</option>
+              <option value="violet">Violet (#9553db)</option>
+              <option value="fuchsia">Fuchsia (#b347be)</option>
+              <option value="pink">Pink (#cd388d)</option>
+              <option value="navy">Navy (#1d2d4c)</option>
+              <option value="steel">Steel (#3a4860)</option>
+              <option value="slate">Slate (#566577)</option>
+              <option value="graphite">Graphite (#32363c)</option>
+              <option value="midnight">Midnight (#1e1d2d)</option>
+              </optgroup>
+              <optgroup label="Plus — Vermelhos (6)">
+              <option value="coral-vibrante">Coral Vibrante (#ff7851)</option>
+              <option value="coral-rosado">Coral Rosado (#eb6864)</option>
+              <option value="vermelho-tomate">Vermelho Tomate (#ff4136)</option>
+              <option value="carmesim-classico">Carmesim Clássico (#dc3545)</option>
+              <option value="vermelho-cinabrio">Vermelho Cinábrio (#df382c)</option>
+              <option value="vermelho-sangue">Vermelho Sangue (#cc0000)</option>
+              </optgroup>
+              <optgroup label="Plus — Laranjas (6)">
+              <option value="damasco-dourado">Damasco Dourado (#f0ad4e)</option>
+              <option value="laranja-vibrante">Laranja Vibrante (#fd7e14)</option>
+              <option value="laranja-chama">Laranja Chama (#e95420)</option>
+              <option value="laranja-ambar">Laranja Âmbar (#ff9800)</option>
+              <option value="laranja-terracota">Laranja Terracota (#df6919)</option>
+              <option value="laranja-ocre">Laranja Ocre (#d9831f)</option>
+              </optgroup>
+              <optgroup label="Plus — Amarelos (3)">
+              <option value="amarelo-limao">Amarelo Limão (#f5e625)</option>
+              <option value="amarelo-ambar">Amarelo Âmbar (#ffc107)</option>
+              <option value="amarelo-mostarda">Amarelo Mostarda (#b58900)</option>
+              </optgroup>
+              <optgroup label="Plus — Verdes (7)">
+              <option value="verde-menta-neon">Verde Menta Neon (#3cf281)</option>
+              <option value="verde-pistache">Verde Pistache (#93c54b)</option>
+              <option value="verde-primavera">Verde Primavera (#4bbf73)</option>
+              <option value="verde-maca">Verde Maçã (#73a839)</option>
+              <option value="verde-floresta-claro">Verde Floresta Claro (#28a745)</option>
+              <option value="verde-lima-vivo">Verde Lima Vivo (#3fb618)</option>
+              <option value="verde-musgo">Verde Musgo (#469408)</option>
+              </optgroup>
+              <optgroup label="Plus — Verde-água / Teal (3)">
+              <option value="turquesa-neon">Turquesa Neon (#32fbe2)</option>
+              <option value="verde-agua-classico">Verde-água Clássico (#20c997)</option>
+              <option value="verde-mar">Verde-mar (#2aa198)</option>
+              </optgroup>
+              <optgroup label="Plus — Cianos (4)">
+              <option value="azul-ceu-claro">Azul Céu Claro (#75caeb)</option>
+              <option value="azul-celeste">Azul Celeste (#29abe0)</option>
+              <option value="ciano-petroleo-claro">Ciano Petróleo Claro (#17a2b8)</option>
+              <option value="azul-ceruleo-escuro">Azul Cerúleo Escuro (#008cba)</option>
+              </optgroup>
+              <optgroup label="Plus — Azuis (8)">
+              <option value="azul-pervinca">Azul Pervinca (#686dc3)</option>
+              <option value="azul-royal-vivo">Azul Royal Vivo (#3459e6)</option>
+              <option value="azul-material">Azul Material (#2196f3)</option>
+              <option value="azul-eletrico">Azul Elétrico (#007bff)</option>
+              <option value="azul-jeans">Azul Jeans (#446e9b)</option>
+              <option value="azul-cadete">Azul Cadete (#375a7f)</option>
+              <option value="azul-meia-noite">Azul Meia-noite (#2c3e50)</option>
+              <option value="azul-marinho-profundo">Azul Marinho Profundo (#033c73)</option>
+              </optgroup>
+              <optgroup label="Plus — Índigos e Roxos (6)">
+              <option value="roxo-ametista">Roxo Ametista (#9954bb)</option>
+              <option value="indigo-classico">Índigo Clássico (#6f42c1)</option>
+              <option value="violeta-eletrico">Violeta Elétrico (#6610f2)</option>
+              <option value="roxo-purpura">Roxo Púrpura (#9c27b0)</option>
+              <option value="roxo-real">Roxo Real (#593196)</option>
+              <option value="roxo-berinjela">Roxo Berinjela (#613d7c)</option>
+              </optgroup>
+              <optgroup label="Plus — Rosas e Magentas (4)">
+              <option value="rosa-morango">Rosa Morango (#fc346f)</option>
+              <option value="rosa-choque">Rosa Choque (#e83e8c)</option>
+              <option value="magenta-neon">Magenta Neon (#ea39b8)</option>
+              <option value="vinho-borgonha">Vinho Borgonha (#772953)</option>
+              </optgroup>
+              <optgroup label="Plus — Neutros / Escala de Cinza (8)">
+              <option value="branco">Branco (#ffffff)</option>
+              <option value="cinza-nevoa">Cinza Névoa (#dee2e6)</option>
+              <option value="cinza-prata">Cinza Prata (#b4bcc2)</option>
+              <option value="cinza-concreto">Cinza Concreto (#95a5a6)</option>
+              <option value="cinza-chumbo-claro">Cinza Chumbo Claro (#7b8a8b)</option>
+              <option value="cinza-grafite">Cinza Grafite (#343a40)</option>
+              <option value="cinza-onix">Cinza Ônix (#212529)</option>
+              <option value="preto">Preto (#000000)</option>
+              </optgroup></select>
+              </div>
+              <div>
+                <label for="pgVariant" class="form-label small fw-bold mb-1">Estilo</label>
+                <select id="pgVariant" class="form-select form-select-sm">
+                  <option value="pills" selected>Pills (.nav-pills)</option>
+                  <option value="tabs">Tabs (.nav-tabs)</option>
+                  <option value="underline">Underline (.nav-underline)</option>
+                  <option value="bar">Barra Sólida (.text-bg-*)</option>
+                </select>
+              </div>
+              <div>
+                <label for="pgLayout" class="form-label small fw-bold mb-1">Distribuição</label>
+                <select id="pgLayout" class="form-select form-select-sm">
+                  <option value="" selected>Padrão (esquerda)</option>
+                  <option value="justify-content-center">Centralizado</option>
+                  <option value="nav-fill">Preencher (.nav-fill)</option>
+                  <option value="nav-justified">Justificado (.nav-justified)</option>
+                  <option value="flex-column">Vertical (.flex-column)</option>
+                </select>
+              </div>
+              <div class="d-flex flex-wrap gap-3 pt-1">
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="optBadges" checked>
+                  <label class="form-check-label small" for="optBadges">Badges</label>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="optDropdown">
+                  <label class="form-check-label small" for="optDropdown">Dropdown</label>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="optPanes" checked>
+                  <label class="form-check-label small" for="optPanes">Painéis de conteúdo</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-8 d-flex flex-column gap-3">
+          <div class="card shadow-sm">
+            <div class="card-header fw-bold">Pré-visualização ao Vivo</div>
+            <div class="card-body" id="pgPreview"></div>
+          </div>
+          <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center py-2">
+              <span class="small fw-bold text-body-secondary">Código HTML gerado</span>
+              <button type="button" id="copyPgHtml" class="btn btn-sm btn-outline-secondary py-0">Copiar HTML</button>
+            </div>
+            <div class="card-body p-2">
+              <pre id="pgCode" class="code-box p-3 rounded-1 mb-0" style="max-height:190px;overflow:auto;"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. PILLS, TABS, UNDERLINE E BARRAS COLORIDAS
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-indigo">2</span>
+        <h2 class="h4 fw-bold mb-0">Variações: Pills, Tabs em Card, Underline e Barra Gradiente</h2>
+      </div>
+
+      <div class="row g-4">
+        <!-- Card with Tabs + Dropdown -->
+        <div class="col-12 col-lg-6">
+          <div class="card shadow-sm h-100" data-lte-primary="indigo">
+            <div class="card-header">
+              <ul class="nav nav-tabs card-header-tabs" role="tablist">
+                <li class="nav-item"><button class="nav-link active small fw-semibold" data-bs-toggle="tab" data-bs-target="#ct1" type="button">Geral</button></li>
+                <li class="nav-item"><button class="nav-link small fw-semibold" data-bs-toggle="tab" data-bs-target="#ct2" type="button">Métricas <span class="badge text-bg-indigo ms-1">4</span></button></li>
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle small fw-semibold" data-bs-toggle="dropdown" href="#" role="button">Mais</a>
+                  <ul class="dropdown-menu">
+                    <li><a class="dropdown-item active" href="#" onclick="return false;">Exportar JSON</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="return false;">Histórico</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+            <div class="card-body tab-content small">
+              <div class="tab-pane fade show active" id="ct1">
+                <strong>Card com <code>.nav-tabs</code> + <code>data-lte-primary="indigo"</code>:</strong> a aba ativa destaca com barra superior e texto na cor escolhida.
+              </div>
+              <div class="tab-pane fade" id="ct2">
+                <strong>Métricas:</strong> 99,98% de disponibilidade e tempo médio de resposta em 21 ms.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nav Underline + Gradient Bar -->
+        <div class="col-12 col-lg-6 d-flex flex-column gap-3">
+          <div class="card shadow-sm" data-lte-primary="roxo-ametista">
+            <div class="card-body">
+              <div class="small fw-bold text-body-secondary mb-2"><code>.nav-underline</code> com <code>data-lte-primary="roxo-ametista"</code></div>
+              <ul class="nav nav-underline small" role="tablist">
+                <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#ul1" type="button">Visão Geral</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#ul2" type="button">Atividade</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#ul3" type="button">Permissões</button></li>
+              </ul>
+              <div class="tab-content small pt-2 text-body-secondary">
+                <div class="tab-pane fade show active" id="ul1">Sublinhado minimalista herdando <code>--bs-primary</code> e <code>--bs-link-color</code>.</div>
+                <div class="tab-pane fade" id="ul2">12 eventos registrados na última hora.</div>
+                <div class="tab-pane fade" id="ul3">4 perfis configurados com acesso RBAC.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2 p-2 bg-gradient-azul-marinho-profundo shadow-sm">
+            <ul class="nav nav-pills nav-on-color small" id="gradNav">
+              <li class="nav-item"><a class="nav-link active" href="#" onclick="return false;">Dashboard</a></li>
+              <li class="nav-item"><a class="nav-link" href="#" onclick="return false;">Projetos</a></li>
+              <li class="nav-item"><a class="nav-link" href="#" onclick="return false;">Equipe</a></li>
+              <li class="nav-item ms-auto"><a class="nav-link" href="#" onclick="return false;">Ajuda</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. TABS VERTICAIS (SIDEBAR)
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-roxo-real">3</span>
+        <h2 class="h4 fw-bold mb-0">Abas Verticais (Sidebar Pills)</h2>
+      </div>
+
+      <div class="card shadow-sm" data-lte-primary="roxo-real">
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-12 col-md-3">
+              <div class="nav flex-column nav-pills small" role="tablist" aria-orientation="vertical">
+                <button class="nav-link active text-start" data-bs-toggle="pill" data-bs-target="#vp1" type="button" role="tab">1. Perfil da Conta</button>
+                <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#vp2" type="button" role="tab">2. Chaves de API</button>
+                <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#vp3" type="button" role="tab">3. Notificações</button>
+                <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#vp4" type="button" role="tab">4. Faturamento</button>
+              </div>
+            </div>
+            <div class="col-12 col-md-9">
+              <div class="tab-content p-3 rounded border bg-body-tertiary h-100 small">
+                <div class="tab-pane fade show active" id="vp1" role="tabpanel">
+                  <h5 class="h6 fw-bold text-roxo-real">Perfil da Conta</h5>
+                  <p class="mb-0">Navegação vertical limpa usando <code>.nav.flex-column.nav-pills</code> controlada por <code>data-lte-primary="roxo-real"</code>.</p>
+                </div>
+                <div class="tab-pane fade" id="vp2" role="tabpanel">
+                  <h5 class="h6 fw-bold text-roxo-real">Chaves de API</h5>
+                  <p class="mb-0">2 chaves ativas com escopo de leitura/escrita e rotação automática habilitada.</p>
+                </div>
+                <div class="tab-pane fade" id="vp3" role="tabpanel">
+                  <h5 class="h6 fw-bold text-roxo-real">Notificações</h5>
+                  <p class="mb-0">Alertas críticos enviados via e-mail e webhook em tempo real.</p>
+                </div>
+                <div class="tab-pane fade" id="vp4" role="tabpanel">
+                  <h5 class="h6 fw-bold text-roxo-real">Faturamento</h5>
+                  <p class="mb-0">Plano Corporativo ativo · próxima cobrança em 15/12/2026.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. GALERIA COMPLETA DAS 83 CORES EM NAVS & TABS
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="section-num text-bg-rosa-choque">4</span>
+          <h2 class="h4 fw-bold mb-0">Galeria das 83 Cores em Navs &amp; Tabs</h2>
+        </div>
+        <div class="btn-group btn-group-sm" role="group" aria-label="Estilo das abas">
+          <button type="button" class="btn btn-dark gal-mode active" data-mode="pills">Pills</button>
+          <button type="button" class="btn btn-outline-dark gal-mode" data-mode="underline">Underline</button>
+          <button type="button" class="btn btn-outline-dark gal-mode" data-mode="tabs">Tabs</button>
+          <button type="button" class="btn btn-outline-dark gal-mode" data-mode="bar">Barra Sólida</button>
+        </div>
+      </div>
+
+      <div class="row g-2 align-items-center mb-3">
+        <div class="col-12 col-md-4">
+          <input type="search" id="galSearch" class="form-control form-control-sm" placeholder="Filtrar por nome, grupo ou HEX (ex: navy, coral, #12827d)...">
+        </div>
+        <div class="col-12 col-md-8 d-flex flex-wrap gap-1">
+          <button type="button" class="btn btn-sm btn-dark gal-filter active" data-group="all">Todas (83)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="lte4">AdminLTE v4 (14)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="lte3">AdminLTE 3 (14)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-vermelhos">Vermelhos (6)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-laranjas">Laranjas (6)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-amarelos">Amarelos (3)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-verdes">Verdes (7)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-verde-agua">Verde-água / Teal (3)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-cianos">Cianos (4)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-azuis">Azuis (8)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-indigos-e-roxos">Índigos e Roxos (6)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-rosas-e-magentas">Rosas e Magentas (4)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-neutros">Neutros / Escala de Cinza (8)</button>
+        </div>
+      </div>
+
+      <div class="row g-3" id="galleryGrid">
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Orange orange #c84e10 AdminLTE v4" data-slug="orange" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Orange</span>
+                <span class="font-monospace small text-body-secondary">#c84e10</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="orange">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.orange</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="orange" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Amber amber #a56710 AdminLTE v4" data-slug="amber" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Amber</span>
+                <span class="font-monospace small text-body-secondary">#a56710</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="amber">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.amber</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="amber" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Olive olive #5f7f0f AdminLTE v4" data-slug="olive" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Olive</span>
+                <span class="font-monospace small text-body-secondary">#5f7f0f</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="olive">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.olive</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="olive" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Teal teal #12827d AdminLTE v4" data-slug="teal" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Teal</span>
+                <span class="font-monospace small text-body-secondary">#12827d</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="teal">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.teal</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="teal" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Sky sky #127caf AdminLTE v4" data-slug="sky" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Sky</span>
+                <span class="font-monospace small text-body-secondary">#127caf</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="sky">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.sky</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="sky" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Indigo indigo #6f60ea AdminLTE v4" data-slug="indigo" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Indigo</span>
+                <span class="font-monospace small text-body-secondary">#6f60ea</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="indigo">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.indigo</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="indigo" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Violet violet #9553db AdminLTE v4" data-slug="violet" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Violet</span>
+                <span class="font-monospace small text-body-secondary">#9553db</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="violet">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.violet</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="violet" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Fuchsia fuchsia #b347be AdminLTE v4" data-slug="fuchsia" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Fuchsia</span>
+                <span class="font-monospace small text-body-secondary">#b347be</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="fuchsia">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.fuchsia</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="fuchsia" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Pink pink #cd388d AdminLTE v4" data-slug="pink" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Pink</span>
+                <span class="font-monospace small text-body-secondary">#cd388d</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="pink">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.pink</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="pink" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Navy navy #1d2d4c AdminLTE v4" data-slug="navy" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Navy</span>
+                <span class="font-monospace small text-body-secondary">#1d2d4c</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="navy">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.navy</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="navy" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Steel steel #3a4860 AdminLTE v4" data-slug="steel" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Steel</span>
+                <span class="font-monospace small text-body-secondary">#3a4860</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="steel">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.steel</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="steel" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Slate slate #566577 AdminLTE v4" data-slug="slate" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Slate</span>
+                <span class="font-monospace small text-body-secondary">#566577</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="slate">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.slate</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="slate" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Graphite graphite #32363c AdminLTE v4" data-slug="graphite" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Graphite</span>
+                <span class="font-monospace small text-body-secondary">#32363c</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="graphite">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.graphite</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="graphite" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Midnight midnight #1e1d2d AdminLTE v4" data-slug="midnight" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Midnight</span>
+                <span class="font-monospace small text-body-secondary">#1e1d2d</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="midnight">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.midnight</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="midnight" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Lightblue lightblue #3c8dbc AdminLTE 3" data-slug="lightblue" data-v3="1">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Lightblue</span>
+                <span class="font-monospace small text-body-secondary">#3c8dbc</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav">
+                <li class="nav-item"><a class="nav-link active text-bg-lightblue py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.lightblue</span>
+                <button type="button" class="copy-pill" data-copy='nav-link active text-bg-lightblue' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Lime lime #01ff70 AdminLTE 3" data-slug="lime" data-v3="1">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Lime</span>
+                <span class="font-monospace small text-body-secondary">#01ff70</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav">
+                <li class="nav-item"><a class="nav-link active text-bg-lime py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.lime</span>
+                <button type="button" class="copy-pill" data-copy='nav-link active text-bg-lime' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Maroon maroon #d81b60 AdminLTE 3" data-slug="maroon" data-v3="1">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Maroon</span>
+                <span class="font-monospace small text-body-secondary">#d81b60</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav">
+                <li class="nav-item"><a class="nav-link active text-bg-maroon py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.maroon</span>
+                <button type="button" class="copy-pill" data-copy='nav-link active text-bg-maroon' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Blue blue #007bff AdminLTE 3" data-slug="blue" data-v3="1">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Blue</span>
+                <span class="font-monospace small text-body-secondary">#007bff</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav">
+                <li class="nav-item"><a class="nav-link active text-bg-blue py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.blue</span>
+                <button type="button" class="copy-pill" data-copy='nav-link active text-bg-blue' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Purple purple #6f42c1 AdminLTE 3" data-slug="purple" data-v3="1">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Purple</span>
+                <span class="font-monospace small text-body-secondary">#6f42c1</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav">
+                <li class="nav-item"><a class="nav-link active text-bg-purple py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.purple</span>
+                <button type="button" class="copy-pill" data-copy='nav-link active text-bg-purple' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Red red #dc3545 AdminLTE 3" data-slug="red" data-v3="1">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Red</span>
+                <span class="font-monospace small text-body-secondary">#dc3545</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav">
+                <li class="nav-item"><a class="nav-link active text-bg-red py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.red</span>
+                <button type="button" class="copy-pill" data-copy='nav-link active text-bg-red' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Yellow yellow #ffc107 AdminLTE 3" data-slug="yellow" data-v3="1">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Yellow</span>
+                <span class="font-monospace small text-body-secondary">#ffc107</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav">
+                <li class="nav-item"><a class="nav-link active text-bg-yellow py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.yellow</span>
+                <button type="button" class="copy-pill" data-copy='nav-link active text-bg-yellow' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Green green #28a745 AdminLTE 3" data-slug="green" data-v3="1">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Green</span>
+                <span class="font-monospace small text-body-secondary">#28a745</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav">
+                <li class="nav-item"><a class="nav-link active text-bg-green py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.green</span>
+                <button type="button" class="copy-pill" data-copy='nav-link active text-bg-green' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Cyan cyan #17a2b8 AdminLTE 3" data-slug="cyan" data-v3="1">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Cyan</span>
+                <span class="font-monospace small text-body-secondary">#17a2b8</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav">
+                <li class="nav-item"><a class="nav-link active text-bg-cyan py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.cyan</span>
+                <button type="button" class="copy-pill" data-copy='nav-link active text-bg-cyan' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Gray gray #6c757d AdminLTE 3" data-slug="gray" data-v3="1">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Gray</span>
+                <span class="font-monospace small text-body-secondary">#6c757d</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav">
+                <li class="nav-item"><a class="nav-link active text-bg-gray py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.gray</span>
+                <button type="button" class="copy-pill" data-copy='nav-link active text-bg-gray' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Gray Dark gray-dark #343a40 AdminLTE 3" data-slug="gray-dark" data-v3="1">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Gray Dark</span>
+                <span class="font-monospace small text-body-secondary">#343a40</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav">
+                <li class="nav-item"><a class="nav-link active text-bg-gray-dark py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.gray-dark</span>
+                <button type="button" class="copy-pill" data-copy='nav-link active text-bg-gray-dark' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Gray Light gray-light #f2f4f5 AdminLTE 3" data-slug="gray-light" data-v3="1">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Gray Light</span>
+                <span class="font-monospace small text-body-secondary">#f2f4f5</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav">
+                <li class="nav-item"><a class="nav-link active text-bg-gray-light py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.gray-light</span>
+                <button type="button" class="copy-pill" data-copy='nav-link active text-bg-gray-light' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="White white #ffffff AdminLTE 3" data-slug="white" data-v3="1">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">White</span>
+                <span class="font-monospace small text-body-secondary">#ffffff</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav">
+                <li class="nav-item"><a class="nav-link active text-bg-white py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.white</span>
+                <button type="button" class="copy-pill" data-copy='nav-link active text-bg-white' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Black black #000000 AdminLTE 3" data-slug="black" data-v3="1">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Black</span>
+                <span class="font-monospace small text-body-secondary">#000000</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav">
+                <li class="nav-item"><a class="nav-link active bg-black text-white py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.black</span>
+                <button type="button" class="copy-pill" data-copy='nav-link active bg-black text-white' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Coral Vibrante coral-vibrante #ff7851 Vermelhos" data-slug="coral-vibrante" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Coral Vibrante</span>
+                <span class="font-monospace small text-body-secondary">#ff7851</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="coral-vibrante">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.coral-vibrante</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="coral-vibrante" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Coral Rosado coral-rosado #eb6864 Vermelhos" data-slug="coral-rosado" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Coral Rosado</span>
+                <span class="font-monospace small text-body-secondary">#eb6864</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="coral-rosado">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.coral-rosado</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="coral-rosado" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Vermelho Tomate vermelho-tomate #ff4136 Vermelhos" data-slug="vermelho-tomate" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Vermelho Tomate</span>
+                <span class="font-monospace small text-body-secondary">#ff4136</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="vermelho-tomate">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.vermelho-tomate</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="vermelho-tomate" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Carmesim Clássico carmesim-classico #dc3545 Vermelhos" data-slug="carmesim-classico" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Carmesim Clássico</span>
+                <span class="font-monospace small text-body-secondary">#dc3545</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="carmesim-classico">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.carmesim-classico</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="carmesim-classico" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Vermelho Cinábrio vermelho-cinabrio #df382c Vermelhos" data-slug="vermelho-cinabrio" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Vermelho Cinábrio</span>
+                <span class="font-monospace small text-body-secondary">#df382c</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="vermelho-cinabrio">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.vermelho-cinabrio</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="vermelho-cinabrio" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Vermelho Sangue vermelho-sangue #cc0000 Vermelhos" data-slug="vermelho-sangue" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Vermelho Sangue</span>
+                <span class="font-monospace small text-body-secondary">#cc0000</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="vermelho-sangue">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.vermelho-sangue</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="vermelho-sangue" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Damasco Dourado damasco-dourado #f0ad4e Laranjas" data-slug="damasco-dourado" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Damasco Dourado</span>
+                <span class="font-monospace small text-body-secondary">#f0ad4e</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="damasco-dourado">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.damasco-dourado</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="damasco-dourado" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Vibrante laranja-vibrante #fd7e14 Laranjas" data-slug="laranja-vibrante" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Laranja Vibrante</span>
+                <span class="font-monospace small text-body-secondary">#fd7e14</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="laranja-vibrante">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.laranja-vibrante</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="laranja-vibrante" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Chama laranja-chama #e95420 Laranjas" data-slug="laranja-chama" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Laranja Chama</span>
+                <span class="font-monospace small text-body-secondary">#e95420</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="laranja-chama">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.laranja-chama</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="laranja-chama" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Âmbar laranja-ambar #ff9800 Laranjas" data-slug="laranja-ambar" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Laranja Âmbar</span>
+                <span class="font-monospace small text-body-secondary">#ff9800</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="laranja-ambar">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.laranja-ambar</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="laranja-ambar" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Terracota laranja-terracota #df6919 Laranjas" data-slug="laranja-terracota" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Laranja Terracota</span>
+                <span class="font-monospace small text-body-secondary">#df6919</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="laranja-terracota">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.laranja-terracota</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="laranja-terracota" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Ocre laranja-ocre #d9831f Laranjas" data-slug="laranja-ocre" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Laranja Ocre</span>
+                <span class="font-monospace small text-body-secondary">#d9831f</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="laranja-ocre">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.laranja-ocre</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="laranja-ocre" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-amarelos" data-search="Amarelo Limão amarelo-limao #f5e625 Amarelos" data-slug="amarelo-limao" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Amarelo Limão</span>
+                <span class="font-monospace small text-body-secondary">#f5e625</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="amarelo-limao">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.amarelo-limao</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="amarelo-limao" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-amarelos" data-search="Amarelo Âmbar amarelo-ambar #ffc107 Amarelos" data-slug="amarelo-ambar" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Amarelo Âmbar</span>
+                <span class="font-monospace small text-body-secondary">#ffc107</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="amarelo-ambar">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.amarelo-ambar</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="amarelo-ambar" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-amarelos" data-search="Amarelo Mostarda amarelo-mostarda #b58900 Amarelos" data-slug="amarelo-mostarda" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Amarelo Mostarda</span>
+                <span class="font-monospace small text-body-secondary">#b58900</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="amarelo-mostarda">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.amarelo-mostarda</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="amarelo-mostarda" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Menta Neon verde-menta-neon #3cf281 Verdes" data-slug="verde-menta-neon" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Verde Menta Neon</span>
+                <span class="font-monospace small text-body-secondary">#3cf281</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="verde-menta-neon">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.verde-menta-neon</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="verde-menta-neon" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Pistache verde-pistache #93c54b Verdes" data-slug="verde-pistache" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Verde Pistache</span>
+                <span class="font-monospace small text-body-secondary">#93c54b</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="verde-pistache">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.verde-pistache</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="verde-pistache" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Primavera verde-primavera #4bbf73 Verdes" data-slug="verde-primavera" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Verde Primavera</span>
+                <span class="font-monospace small text-body-secondary">#4bbf73</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="verde-primavera">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.verde-primavera</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="verde-primavera" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Maçã verde-maca #73a839 Verdes" data-slug="verde-maca" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Verde Maçã</span>
+                <span class="font-monospace small text-body-secondary">#73a839</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="verde-maca">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.verde-maca</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="verde-maca" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Floresta Claro verde-floresta-claro #28a745 Verdes" data-slug="verde-floresta-claro" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Verde Floresta Claro</span>
+                <span class="font-monospace small text-body-secondary">#28a745</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="verde-floresta-claro">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.verde-floresta-claro</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="verde-floresta-claro" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Lima Vivo verde-lima-vivo #3fb618 Verdes" data-slug="verde-lima-vivo" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Verde Lima Vivo</span>
+                <span class="font-monospace small text-body-secondary">#3fb618</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="verde-lima-vivo">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.verde-lima-vivo</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="verde-lima-vivo" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Musgo verde-musgo #469408 Verdes" data-slug="verde-musgo" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Verde Musgo</span>
+                <span class="font-monospace small text-body-secondary">#469408</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="verde-musgo">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.verde-musgo</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="verde-musgo" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verde-agua" data-search="Turquesa Neon turquesa-neon #32fbe2 Verde-água / Teal" data-slug="turquesa-neon" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Turquesa Neon</span>
+                <span class="font-monospace small text-body-secondary">#32fbe2</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="turquesa-neon">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.turquesa-neon</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="turquesa-neon" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verde-agua" data-search="Verde-água Clássico verde-agua-classico #20c997 Verde-água / Teal" data-slug="verde-agua-classico" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Verde-água Clássico</span>
+                <span class="font-monospace small text-body-secondary">#20c997</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="verde-agua-classico">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.verde-agua-classico</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="verde-agua-classico" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verde-agua" data-search="Verde-mar verde-mar #2aa198 Verde-água / Teal" data-slug="verde-mar" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Verde-mar</span>
+                <span class="font-monospace small text-body-secondary">#2aa198</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="verde-mar">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.verde-mar</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="verde-mar" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-cianos" data-search="Azul Céu Claro azul-ceu-claro #75caeb Cianos" data-slug="azul-ceu-claro" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Céu Claro</span>
+                <span class="font-monospace small text-body-secondary">#75caeb</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="azul-ceu-claro">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.azul-ceu-claro</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="azul-ceu-claro" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-cianos" data-search="Azul Celeste azul-celeste #29abe0 Cianos" data-slug="azul-celeste" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Celeste</span>
+                <span class="font-monospace small text-body-secondary">#29abe0</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="azul-celeste">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.azul-celeste</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="azul-celeste" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-cianos" data-search="Ciano Petróleo Claro ciano-petroleo-claro #17a2b8 Cianos" data-slug="ciano-petroleo-claro" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Ciano Petróleo Claro</span>
+                <span class="font-monospace small text-body-secondary">#17a2b8</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="ciano-petroleo-claro">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.ciano-petroleo-claro</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="ciano-petroleo-claro" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-cianos" data-search="Azul Cerúleo Escuro azul-ceruleo-escuro #008cba Cianos" data-slug="azul-ceruleo-escuro" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Cerúleo Escuro</span>
+                <span class="font-monospace small text-body-secondary">#008cba</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="azul-ceruleo-escuro">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.azul-ceruleo-escuro</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="azul-ceruleo-escuro" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Pervinca azul-pervinca #686dc3 Azuis" data-slug="azul-pervinca" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Pervinca</span>
+                <span class="font-monospace small text-body-secondary">#686dc3</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="azul-pervinca">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.azul-pervinca</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="azul-pervinca" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Royal Vivo azul-royal-vivo #3459e6 Azuis" data-slug="azul-royal-vivo" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Royal Vivo</span>
+                <span class="font-monospace small text-body-secondary">#3459e6</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="azul-royal-vivo">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.azul-royal-vivo</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="azul-royal-vivo" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Material azul-material #2196f3 Azuis" data-slug="azul-material" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Material</span>
+                <span class="font-monospace small text-body-secondary">#2196f3</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="azul-material">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.azul-material</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="azul-material" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Elétrico azul-eletrico #007bff Azuis" data-slug="azul-eletrico" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Elétrico</span>
+                <span class="font-monospace small text-body-secondary">#007bff</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="azul-eletrico">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.azul-eletrico</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="azul-eletrico" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Jeans azul-jeans #446e9b Azuis" data-slug="azul-jeans" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Jeans</span>
+                <span class="font-monospace small text-body-secondary">#446e9b</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="azul-jeans">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.azul-jeans</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="azul-jeans" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Cadete azul-cadete #375a7f Azuis" data-slug="azul-cadete" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Cadete</span>
+                <span class="font-monospace small text-body-secondary">#375a7f</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="azul-cadete">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.azul-cadete</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="azul-cadete" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Meia-noite azul-meia-noite #2c3e50 Azuis" data-slug="azul-meia-noite" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Meia-noite</span>
+                <span class="font-monospace small text-body-secondary">#2c3e50</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="azul-meia-noite">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.azul-meia-noite</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="azul-meia-noite" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Marinho Profundo azul-marinho-profundo #033c73 Azuis" data-slug="azul-marinho-profundo" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Marinho Profundo</span>
+                <span class="font-monospace small text-body-secondary">#033c73</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="azul-marinho-profundo">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.azul-marinho-profundo</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="azul-marinho-profundo" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Ametista roxo-ametista #9954bb Índigos e Roxos" data-slug="roxo-ametista" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Roxo Ametista</span>
+                <span class="font-monospace small text-body-secondary">#9954bb</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="roxo-ametista">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.roxo-ametista</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="roxo-ametista" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Índigo Clássico indigo-classico #6f42c1 Índigos e Roxos" data-slug="indigo-classico" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Índigo Clássico</span>
+                <span class="font-monospace small text-body-secondary">#6f42c1</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="indigo-classico">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.indigo-classico</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="indigo-classico" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Violeta Elétrico violeta-eletrico #6610f2 Índigos e Roxos" data-slug="violeta-eletrico" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Violeta Elétrico</span>
+                <span class="font-monospace small text-body-secondary">#6610f2</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="violeta-eletrico">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.violeta-eletrico</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="violeta-eletrico" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Púrpura roxo-purpura #9c27b0 Índigos e Roxos" data-slug="roxo-purpura" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Roxo Púrpura</span>
+                <span class="font-monospace small text-body-secondary">#9c27b0</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="roxo-purpura">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.roxo-purpura</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="roxo-purpura" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Real roxo-real #593196 Índigos e Roxos" data-slug="roxo-real" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Roxo Real</span>
+                <span class="font-monospace small text-body-secondary">#593196</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="roxo-real">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.roxo-real</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="roxo-real" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Berinjela roxo-berinjela #613d7c Índigos e Roxos" data-slug="roxo-berinjela" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Roxo Berinjela</span>
+                <span class="font-monospace small text-body-secondary">#613d7c</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="roxo-berinjela">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.roxo-berinjela</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="roxo-berinjela" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-rosas-e-magentas" data-search="Rosa Morango rosa-morango #fc346f Rosas e Magentas" data-slug="rosa-morango" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Rosa Morango</span>
+                <span class="font-monospace small text-body-secondary">#fc346f</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="rosa-morango">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.rosa-morango</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="rosa-morango" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-rosas-e-magentas" data-search="Rosa Choque rosa-choque #e83e8c Rosas e Magentas" data-slug="rosa-choque" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Rosa Choque</span>
+                <span class="font-monospace small text-body-secondary">#e83e8c</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="rosa-choque">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.rosa-choque</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="rosa-choque" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-rosas-e-magentas" data-search="Magenta Neon magenta-neon #ea39b8 Rosas e Magentas" data-slug="magenta-neon" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Magenta Neon</span>
+                <span class="font-monospace small text-body-secondary">#ea39b8</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="magenta-neon">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.magenta-neon</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="magenta-neon" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-rosas-e-magentas" data-search="Vinho Borgonha vinho-borgonha #772953 Rosas e Magentas" data-slug="vinho-borgonha" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Vinho Borgonha</span>
+                <span class="font-monospace small text-body-secondary">#772953</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="vinho-borgonha">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.vinho-borgonha</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="vinho-borgonha" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Branco branco #ffffff Neutros / Escala de Cinza" data-slug="branco" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Branco</span>
+                <span class="font-monospace small text-body-secondary">#ffffff</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="branco">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.branco</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="branco" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Névoa cinza-nevoa #dee2e6 Neutros / Escala de Cinza" data-slug="cinza-nevoa" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Cinza Névoa</span>
+                <span class="font-monospace small text-body-secondary">#dee2e6</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="cinza-nevoa">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.cinza-nevoa</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="cinza-nevoa" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Prata cinza-prata #b4bcc2 Neutros / Escala de Cinza" data-slug="cinza-prata" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Cinza Prata</span>
+                <span class="font-monospace small text-body-secondary">#b4bcc2</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="cinza-prata">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.cinza-prata</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="cinza-prata" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Concreto cinza-concreto #95a5a6 Neutros / Escala de Cinza" data-slug="cinza-concreto" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Cinza Concreto</span>
+                <span class="font-monospace small text-body-secondary">#95a5a6</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="cinza-concreto">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.cinza-concreto</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="cinza-concreto" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Chumbo Claro cinza-chumbo-claro #7b8a8b Neutros / Escala de Cinza" data-slug="cinza-chumbo-claro" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Cinza Chumbo Claro</span>
+                <span class="font-monospace small text-body-secondary">#7b8a8b</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="cinza-chumbo-claro">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.cinza-chumbo-claro</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="cinza-chumbo-claro" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Grafite cinza-grafite #343a40 Neutros / Escala de Cinza" data-slug="cinza-grafite" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Cinza Grafite</span>
+                <span class="font-monospace small text-body-secondary">#343a40</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="cinza-grafite">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.cinza-grafite</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="cinza-grafite" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Ônix cinza-onix #212529 Neutros / Escala de Cinza" data-slug="cinza-onix" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Cinza Ônix</span>
+                <span class="font-monospace small text-body-secondary">#212529</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="cinza-onix">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.cinza-onix</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="cinza-onix" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Preto preto #000000 Neutros / Escala de Cinza" data-slug="preto" data-v3="0">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Preto</span>
+                <span class="font-monospace small text-body-secondary">#000000</span>
+              </div>
+              <div class="gal-nav-slot">
+              <ul class="nav nav-pills nav-fill small gal-nav" data-lte-primary="preto">
+                <li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>
+                <li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>
+              </ul>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <span class="small font-monospace text-body-secondary text-truncate">.preto</span>
+                <button type="button" class="copy-pill" data-copy='data-lte-primary="preto" + nav-pills' title="Copiar">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="galEmpty" class="alert alert-warning mt-3 d-none">
+        Nenhuma cor corresponde ao filtro informado.
+      </div>
+    </section>
+  </main>
+
+  <div id="copyToast" class="copy-toast alert alert-dark py-2 px-3 mb-0 small fw-semibold" role="status" aria-live="polite">
+    Copiado!
+  </div>
+
+  <script src="../static/bs/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      // Theme toggle
+      const toggleTheme = document.getElementById('toggleTheme');
+      toggleTheme.addEventListener('click', () => {
+        const htmlEl = document.documentElement;
+        const next = htmlEl.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-bs-theme', next);
+        toggleTheme.textContent = next === 'dark' ? 'Alternar Tema Claro' : 'Alternar Tema Escuro';
+      });
+
+      // Copy toast
+      const toast = document.getElementById('copyToast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1700);
+      }
+      function copyText(val) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(() => showToast('Copiado: ' + val));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = val;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast('Copiado: ' + val);
+        }
+      }
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-copy]');
+        if (btn) copyText(btn.dataset.copy);
+      });
+
+      // Interactive active toggle for gradient bar & gallery navs
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('.gal-nav .nav-link, #gradNav .nav-link');
+        if (!link) return;
+        e.preventDefault();
+        const nav = link.closest('.nav');
+        const solidBg = link.dataset.solidBg || '';
+        nav.querySelectorAll('.nav-link').forEach((l) => {
+          l.classList.remove('active');
+          if (l.dataset.solidBg) {
+            l.dataset.solidBg.split(' ').forEach((cl) => l.classList.remove(cl));
+            l.classList.add('text-body');
+          }
+        });
+        link.classList.add('active');
+        if (solidBg) {
+          link.classList.remove('text-body');
+          solidBg.split(' ').forEach((cl) => link.classList.add(cl));
+        }
+      });
+
+      // 1. Interactive Playground
+      const pgColor = document.getElementById('pgColor');
+      const pgVariant = document.getElementById('pgVariant');
+      const pgLayout = document.getElementById('pgLayout');
+      const optBadges = document.getElementById('optBadges');
+      const optDropdown = document.getElementById('optDropdown');
+      const optPanes = document.getElementById('optPanes');
+      const pgPreview = document.getElementById('pgPreview');
+      const pgCode = document.getElementById('pgCode');
+      const copyPgHtml = document.getElementById('copyPgHtml');
+
+      function renderPlayground() {
+        const c = pgColor.value;
+        const vr = pgVariant.value;
+        const lay = pgLayout.value;
+        const badges = optBadges.checked;
+        const dd = optDropdown.checked;
+        const panes = optPanes.checked;
+        const isVert = lay === 'flex-column';
+
+        const navCls = ['nav'];
+        if (vr === 'pills' || vr === 'bar') navCls.push('nav-pills');
+        else if (vr === 'tabs') navCls.push('nav-tabs');
+        else if (vr === 'underline') navCls.push('nav-underline');
+        if (lay) navCls.push(lay);
+        if (vr === 'bar') navCls.push('nav-on-color', `text-bg-${c}`, 'p-2', 'rounded-2');
+
+        const bdg1 = badges ? ` <span class="badge rounded-pill text-bg-light text-dark ms-1">8</span>` : '';
+        const bdg2 = badges ? ` <span class="badge rounded-pill text-bg-${c} ms-1">3</span>` : '';
+        const ddHtml = dd
+          ? `
+    <li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">Opções</a>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item active" href="#" onclick="return false;">Subitem 1</a></li>
+        <li><a class="dropdown-item" href="#" onclick="return false;">Subitem 2</a></li>
+      </ul>
+    </li>`
+          : '';
+
+        const navHtml =
+`  <ul class="${navCls.join(' ')}" role="tablist">
+    <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#pgPane1" type="button" role="tab">Visão Geral${bdg1}</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pgPane2" type="button" role="tab">Detalhes${bdg2}</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pgPane3" type="button" role="tab">Configurações</button></li>${ddHtml}
+  </ul>`;
+
+        const panesHtml = panes
+          ? `
+  <div class="tab-content small p-3 border rounded-2 bg-body-tertiary ${isVert ? 'flex-grow-1' : 'mt-3'}">
+    <div class="tab-pane fade show active" id="pgPane1" role="tabpanel"><strong>Visão Geral:</strong> navegação estilizada com <code>data-lte-primary="${c}"</code>.</div>
+    <div class="tab-pane fade" id="pgPane2" role="tabpanel"><strong>Detalhes:</strong> métricas e informações adicionais da aba selecionada.</div>
+    <div class="tab-pane fade" id="pgPane3" role="tabpanel"><strong>Configurações:</strong> preferências e ajustes do componente.</div>
+  </div>`
+          : '';
+
+        const wrapCls = isVert && panes ? 'd-flex flex-column flex-sm-row gap-3' : '';
+        const htmlOut = `<div${wrapCls ? ` class="${wrapCls}"` : ''} data-lte-primary="${c}">
+${navHtml}${panesHtml}
+</div>`;
+
+        pgPreview.innerHTML = htmlOut;
+        pgCode.textContent = htmlOut;
+      }
+
+      [pgColor, pgVariant, pgLayout, optBadges, optDropdown, optPanes].forEach((el) => el.addEventListener('change', renderPlayground));
+      copyPgHtml.addEventListener('click', () => copyText(pgCode.textContent));
+      renderPlayground();
+
+      // 4. 83-color Gallery Filter + Mode Switcher
+      const galSearch = document.getElementById('galSearch');
+      const galBtns = document.querySelectorAll('.gal-filter');
+      const galCards = document.querySelectorAll('.gal-card');
+      const galEmpty = document.getElementById('galEmpty');
+      const galModeBtns = document.querySelectorAll('.gal-mode');
+      let activeGroup = 'all';
+
+      function normalize(s) {
+        return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function filterGallery() {
+        const q = normalize(galSearch.value.trim());
+        let visible = 0;
+        galCards.forEach((card) => {
+          const okGrp = activeGroup === 'all' || card.dataset.group === activeGroup;
+          const okQ = !q || normalize(card.dataset.search).includes(q);
+          const show = okGrp && okQ;
+          card.classList.toggle('d-none', !show);
+          if (show) visible++;
+        });
+        galEmpty.classList.toggle('d-none', visible > 0);
+      }
+
+      galBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeGroup = btn.dataset.group;
+          galBtns.forEach((b) => {
+            const isAct = b === btn;
+            b.classList.toggle('active', isAct);
+            b.classList.toggle('btn-dark', isAct);
+            b.classList.toggle('btn-outline-dark', !isAct);
+          });
+          filterGallery();
+        });
+      });
+      galSearch.addEventListener('input', filterGallery);
+
+      function applyGalleryMode(mode) {
+        galCards.forEach((card) => {
+          const s = card.dataset.slug;
+          const isV3 = card.dataset.v3 === '1';
+          const slot = card.querySelector('.gal-nav-slot');
+          const copyBtn = card.querySelector('[data-copy]');
+          const solidCls = s === 'black' ? 'bg-black text-white' : `text-bg-${s}`;
+          const borderW = (s === 'white' || s === 'branco') ? ' border' : '';
+
+          if (mode === 'bar') {
+            slot.innerHTML =
+              `<ul class="nav nav-pills nav-fill nav-on-color ${solidCls}${borderW} rounded-2 p-1 small gal-nav">` +
+              `<li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>` +
+              `<li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>` +
+              `<li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>` +
+              `</ul>`;
+            copyBtn.dataset.copy = `nav nav-pills ${solidCls}`;
+          } else if (!isV3) {
+            const vCls = mode === 'pills' ? 'nav-pills' : (mode === 'tabs' ? 'nav-tabs' : 'nav-underline');
+            slot.innerHTML =
+              `<ul class="nav ${vCls} nav-fill small gal-nav" data-lte-primary="${s}">` +
+              `<li class="nav-item"><a class="nav-link active py-1 px-2" href="#">Ativa</a></li>` +
+              `<li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 2</a></li>` +
+              `<li class="nav-item"><a class="nav-link py-1 px-2" href="#">Aba 3</a></li>` +
+              `</ul>`;
+            copyBtn.dataset.copy = `data-lte-primary="${s}" + ${vCls}`;
+          } else {
+            const vCls = mode === 'tabs' ? 'nav-tabs' : (mode === 'underline' ? 'nav-underline' : 'nav-pills');
+            const actExtra = mode === 'pills' ? ` ${solidCls}` : '';
+            const ds = mode === 'pills' ? ` data-solid-bg="${solidCls}"` : '';
+            slot.innerHTML =
+              `<ul class="nav ${vCls} nav-fill small gal-nav">` +
+              `<li class="nav-item"><a class="nav-link active${actExtra} py-1 px-2" href="#"${ds}>Ativa</a></li>` +
+              `<li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#"${ds}>Aba 2</a></li>` +
+              `<li class="nav-item"><a class="nav-link text-body py-1 px-2" href="#"${ds}>Aba 3</a></li>` +
+              `</ul>`;
+            copyBtn.dataset.copy = `nav ${vCls} ${solidCls}`;
+          }
+        });
+      }
+
+      galModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          galModeBtns.forEach((b) => {
+            const isAct = b === btn;
+            b.classList.toggle('active', isAct);
+            b.classList.toggle('btn-dark', isAct);
+            b.classList.toggle('btn-outline-dark', !isAct);
+          });
+          applyGalleryMode(btn.dataset.mode);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

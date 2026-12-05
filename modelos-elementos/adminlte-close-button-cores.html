@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplos de Close Button — AdminLTE Colors Plus (83 Cores)</title>
+  <link rel="stylesheet" href="../static/bs/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/bs-5.3.8-lr/adminlte-colors-plus.css">
+  <style>
+    body {
+      padding-bottom: 4rem;
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 0.375rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    /* Foco acompanhando data-lte-primary */
+    [data-lte-primary] .btn-close:focus {
+      box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.35);
+    }
+    /* Tamanhos utilitários para .btn-close */
+    .btn-close-sm {
+      width: 0.65em;
+      height: 0.65em;
+      padding: 0.15em;
+    }
+    .btn-close-lg {
+      width: 1.35em;
+      height: 1.35em;
+      padding: 0.35em;
+    }
+    /* Botão close circular colorido */
+    .btn-close-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+    }
+    .btn-close-circle .btn-close {
+      width: 0.7em;
+      height: 0.7em;
+    }
+    /* Ícone X colorido usando CSS mask com o SVG nativo do Bootstrap */
+    .btn-close-tinted {
+      width: 1em;
+      height: 1em;
+      padding: 0.25em;
+      border: 0;
+      opacity: 0.75;
+      background-image: none !important;
+      -webkit-mask: var(--bs-btn-close-bg) center/1em auto no-repeat;
+      mask: var(--bs-btn-close-bg) center/1em auto no-repeat;
+    }
+    .btn-close-tinted:hover {
+      opacity: 1;
+    }
+    .code-box {
+      background: var(--bs-tertiary-bg);
+      border: 1px solid var(--bs-border-color);
+      font-family: var(--bs-font-monospace);
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1080;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="py-4 border-bottom bg-body-tertiary mb-4">
+    <div class="container-xxl">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Close Button com AdminLTE Colors Plus (83 Cores)</h1>
+          <p class="mb-0 text-body-secondary small">
+            Exemplos de <code>.btn-close</code> e <code>.btn-close-white</code> em cabeçalhos coloridos, modais, offcanvas, toasts, alertas, chips e botões circulares com <code>adminlte-colors-plus.css</code>.
+          </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" id="toggleTheme" class="btn btn-dark btn-sm">Alternar Tema Escuro</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-xxl d-flex flex-column gap-5">
+
+    <!-- =========================================================
+         1. CONSTRUTOR INTERATIVO DE CLOSE BUTTON
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-navy">1</span>
+        <h2 class="h4 fw-bold mb-0">Construtor Interativo de Close Button</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-5">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Personalização</div>
+            <div class="card-body d-flex flex-column gap-3">
+              <div>
+                <label for="pgColor" class="form-label small fw-bold mb-1">Cor (todas as 83 cores)</label>
+                <select id="pgColor" class="form-select form-select-sm"><optgroup label="AdminLTE v4 (14)">
+              <option value="orange">Orange (#c84e10)</option>
+              <option value="amber">Amber (#a56710)</option>
+              <option value="olive">Olive (#5f7f0f)</option>
+              <option value="teal">Teal (#12827d)</option>
+              <option value="sky">Sky (#127caf)</option>
+              <option value="indigo">Indigo (#6f60ea)</option>
+              <option value="violet">Violet (#9553db)</option>
+              <option value="fuchsia">Fuchsia (#b347be)</option>
+              <option value="pink">Pink (#cd388d)</option>
+              <option value="navy" selected>Navy (#1d2d4c)</option>
+              <option value="steel">Steel (#3a4860)</option>
+              <option value="slate">Slate (#566577)</option>
+              <option value="graphite">Graphite (#32363c)</option>
+              <option value="midnight">Midnight (#1e1d2d)</option>
+              </optgroup>
+              <optgroup label="AdminLTE 3 Compat (14)">
+              <option value="lightblue">Lightblue (#3c8dbc)</option>
+              <option value="lime">Lime (#01ff70)</option>
+              <option value="maroon">Maroon (#d81b60)</option>
+              <option value="blue">Blue (#007bff)</option>
+              <option value="purple">Purple (#6f42c1)</option>
+              <option value="red">Red (#dc3545)</option>
+              <option value="yellow">Yellow (#ffc107)</option>
+              <option value="green">Green (#28a745)</option>
+              <option value="cyan">Cyan (#17a2b8)</option>
+              <option value="gray">Gray (#6c757d)</option>
+              <option value="gray-dark">Gray Dark (#343a40)</option>
+              <option value="gray-light">Gray Light (#f2f4f5)</option>
+              <option value="white">White (#ffffff)</option>
+              <option value="black">Black (#000000)</option>
+              </optgroup>
+              <optgroup label="Plus — Vermelhos (6)">
+              <option value="coral-vibrante">Coral Vibrante (#ff7851)</option>
+              <option value="coral-rosado">Coral Rosado (#eb6864)</option>
+              <option value="vermelho-tomate">Vermelho Tomate (#ff4136)</option>
+              <option value="carmesim-classico">Carmesim Clássico (#dc3545)</option>
+              <option value="vermelho-cinabrio">Vermelho Cinábrio (#df382c)</option>
+              <option value="vermelho-sangue">Vermelho Sangue (#cc0000)</option>
+              </optgroup>
+              <optgroup label="Plus — Laranjas (6)">
+              <option value="damasco-dourado">Damasco Dourado (#f0ad4e)</option>
+              <option value="laranja-vibrante">Laranja Vibrante (#fd7e14)</option>
+              <option value="laranja-chama">Laranja Chama (#e95420)</option>
+              <option value="laranja-ambar">Laranja Âmbar (#ff9800)</option>
+              <option value="laranja-terracota">Laranja Terracota (#df6919)</option>
+              <option value="laranja-ocre">Laranja Ocre (#d9831f)</option>
+              </optgroup>
+              <optgroup label="Plus — Amarelos (3)">
+              <option value="amarelo-limao">Amarelo Limão (#f5e625)</option>
+              <option value="amarelo-ambar">Amarelo Âmbar (#ffc107)</option>
+              <option value="amarelo-mostarda">Amarelo Mostarda (#b58900)</option>
+              </optgroup>
+              <optgroup label="Plus — Verdes (7)">
+              <option value="verde-menta-neon">Verde Menta Neon (#3cf281)</option>
+              <option value="verde-pistache">Verde Pistache (#93c54b)</option>
+              <option value="verde-primavera">Verde Primavera (#4bbf73)</option>
+              <option value="verde-maca">Verde Maçã (#73a839)</option>
+              <option value="verde-floresta-claro">Verde Floresta Claro (#28a745)</option>
+              <option value="verde-lima-vivo">Verde Lima Vivo (#3fb618)</option>
+              <option value="verde-musgo">Verde Musgo (#469408)</option>
+              </optgroup>
+              <optgroup label="Plus — Verde-água / Teal (3)">
+              <option value="turquesa-neon">Turquesa Neon (#32fbe2)</option>
+              <option value="verde-agua-classico">Verde-água Clássico (#20c997)</option>
+              <option value="verde-mar">Verde-mar (#2aa198)</option>
+              </optgroup>
+              <optgroup label="Plus — Cianos (4)">
+              <option value="azul-ceu-claro">Azul Céu Claro (#75caeb)</option>
+              <option value="azul-celeste">Azul Celeste (#29abe0)</option>
+              <option value="ciano-petroleo-claro">Ciano Petróleo Claro (#17a2b8)</option>
+              <option value="azul-ceruleo-escuro">Azul Cerúleo Escuro (#008cba)</option>
+              </optgroup>
+              <optgroup label="Plus — Azuis (8)">
+              <option value="azul-pervinca">Azul Pervinca (#686dc3)</option>
+              <option value="azul-royal-vivo">Azul Royal Vivo (#3459e6)</option>
+              <option value="azul-material">Azul Material (#2196f3)</option>
+              <option value="azul-eletrico">Azul Elétrico (#007bff)</option>
+              <option value="azul-jeans">Azul Jeans (#446e9b)</option>
+              <option value="azul-cadete">Azul Cadete (#375a7f)</option>
+              <option value="azul-meia-noite">Azul Meia-noite (#2c3e50)</option>
+              <option value="azul-marinho-profundo">Azul Marinho Profundo (#033c73)</option>
+              </optgroup>
+              <optgroup label="Plus — Índigos e Roxos (6)">
+              <option value="roxo-ametista">Roxo Ametista (#9954bb)</option>
+              <option value="indigo-classico">Índigo Clássico (#6f42c1)</option>
+              <option value="violeta-eletrico">Violeta Elétrico (#6610f2)</option>
+              <option value="roxo-purpura">Roxo Púrpura (#9c27b0)</option>
+              <option value="roxo-real">Roxo Real (#593196)</option>
+              <option value="roxo-berinjela">Roxo Berinjela (#613d7c)</option>
+              </optgroup>
+              <optgroup label="Plus — Rosas e Magentas (4)">
+              <option value="rosa-morango">Rosa Morango (#fc346f)</option>
+              <option value="rosa-choque">Rosa Choque (#e83e8c)</option>
+              <option value="magenta-neon">Magenta Neon (#ea39b8)</option>
+              <option value="vinho-borgonha">Vinho Borgonha (#772953)</option>
+              </optgroup>
+              <optgroup label="Plus — Neutros / Escala de Cinza (8)">
+              <option value="branco">Branco (#ffffff)</option>
+              <option value="cinza-nevoa">Cinza Névoa (#dee2e6)</option>
+              <option value="cinza-prata">Cinza Prata (#b4bcc2)</option>
+              <option value="cinza-concreto">Cinza Concreto (#95a5a6)</option>
+              <option value="cinza-chumbo-claro">Cinza Chumbo Claro (#7b8a8b)</option>
+              <option value="cinza-grafite">Cinza Grafite (#343a40)</option>
+              <option value="cinza-onix">Cinza Ônix (#212529)</option>
+              <option value="preto">Preto (#000000)</option>
+              </optgroup></select>
+              </div>
+              <div class="row g-2">
+                <div class="col-12 col-sm-7">
+                  <label for="pgStyle" class="form-label small fw-bold mb-1">Estilo / Contexto</label>
+                  <select id="pgStyle" class="form-select form-select-sm">
+                    <option value="solid" selected>Barra Sólida (.text-bg-*)</option>
+                    <option value="gradient">Barra Gradiente (.bg-gradient-*)</option>
+                    <option value="circle">Botão Circular Colorido</option>
+                    <option value="tinted">Ícone × Colorido (CSS Mask)</option>
+                  </select>
+                </div>
+                <div class="col-12 col-sm-5">
+                  <label for="pgSize" class="form-label small fw-bold mb-1">Tamanho</label>
+                  <select id="pgSize" class="form-select form-select-sm">
+                    <option value="btn-close-sm">Pequeno</option>
+                    <option value="" selected>Padrão</option>
+                    <option value="btn-close-lg">Grande</option>
+                  </select>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-3 pt-1">
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="optDisabled">
+                  <label class="form-check-label small" for="optDisabled">Estado <code>disabled</code></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-7 d-flex flex-column gap-3">
+          <div class="card shadow-sm">
+            <div class="card-header fw-bold">Pré-visualização ao Vivo (contraste automático)</div>
+            <div class="card-body py-4 d-flex align-items-center justify-content-center" id="pgPreview"></div>
+          </div>
+          <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center py-2">
+              <span class="small fw-bold text-body-secondary">Código HTML gerado</span>
+              <button type="button" id="copyPgHtml" class="btn btn-sm btn-outline-secondary py-0">Copiar HTML</button>
+            </div>
+            <div class="card-body p-2">
+              <pre id="pgCode" class="code-box p-3 rounded-1 mb-0"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. ESTADOS, TAMANHOS E CONTRASTE (.btn-close vs .btn-close-white)
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-teal">2</span>
+        <h2 class="h4 fw-bold mb-0">Contraste Automático, Estados e Variações Visuais</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Fundos Escuros (<code>.btn-close-white</code>) vs. Fundos Claros (<code>.btn-close</code>)</div>
+            <div class="card-body d-flex flex-column gap-2">
+              <div class="text-bg-navy rounded-2 px-3 py-2 d-flex justify-content-between align-items-center">
+                <span class="small fw-semibold">.text-bg-navy + <code>.btn-close-white</code></span>
+                <div class="d-flex gap-3 align-items-center">
+                  <button type="button" class="btn-close btn-close-white" aria-label="Fechar"></button>
+                  <button type="button" class="btn-close btn-close-white" disabled aria-label="Desabilitado"></button>
+                </div>
+              </div>
+              <div class="bg-gradient-teal rounded-2 px-3 py-2 d-flex justify-content-between align-items-center">
+                <span class="small fw-semibold">.bg-gradient-teal + <code>.btn-close-white</code></span>
+                <div class="d-flex gap-3 align-items-center">
+                  <button type="button" class="btn-close btn-close-white" aria-label="Fechar"></button>
+                  <button type="button" class="btn-close btn-close-white" disabled aria-label="Desabilitado"></button>
+                </div>
+              </div>
+              <div class="text-bg-carmesim-classico rounded-2 px-3 py-2 d-flex justify-content-between align-items-center">
+                <span class="small fw-semibold">.text-bg-carmesim-classico + <code>.btn-close-white</code></span>
+                <div class="d-flex gap-3 align-items-center">
+                  <button type="button" class="btn-close btn-close-white" aria-label="Fechar"></button>
+                  <button type="button" class="btn-close btn-close-white" disabled aria-label="Desabilitado"></button>
+                </div>
+              </div>
+              <div class="text-bg-amarelo-ambar rounded-2 px-3 py-2 d-flex justify-content-between align-items-center">
+                <span class="small fw-semibold">.text-bg-amarelo-ambar + <code>.btn-close</code></span>
+                <div class="d-flex gap-3 align-items-center">
+                  <button type="button" class="btn-close" aria-label="Fechar"></button>
+                  <button type="button" class="btn-close" disabled aria-label="Desabilitado"></button>
+                </div>
+              </div>
+              <div class="text-bg-turquesa-neon rounded-2 px-3 py-2 d-flex justify-content-between align-items-center">
+                <span class="small fw-semibold">.text-bg-turquesa-neon + <code>.btn-close</code></span>
+                <div class="d-flex gap-3 align-items-center">
+                  <button type="button" class="btn-close" aria-label="Fechar"></button>
+                  <button type="button" class="btn-close" disabled aria-label="Desabilitado"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Botões Circulares &amp; Ícones <code>×</code> Coloridos</div>
+            <div class="card-body d-flex flex-column gap-4">
+              <div>
+                <div class="small fw-bold text-body-secondary mb-2">Circulares (<code>.btn-close-circle</code> + <code>.text-bg-*</code>)</div>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="btn-close-circle text-bg-navy"><button type="button" class="btn-close btn-close-white" aria-label="Fechar"></button></span>
+                  <span class="btn-close-circle text-bg-teal"><button type="button" class="btn-close btn-close-white" aria-label="Fechar"></button></span>
+                  <span class="btn-close-circle text-bg-indigo"><button type="button" class="btn-close btn-close-white" aria-label="Fechar"></button></span>
+                  <span class="btn-close-circle text-bg-orange"><button type="button" class="btn-close btn-close-white" aria-label="Fechar"></button></span>
+                  <span class="btn-close-circle text-bg-carmesim-classico"><button type="button" class="btn-close btn-close-white" aria-label="Fechar"></button></span>
+                  <span class="btn-close-circle text-bg-roxo-real"><button type="button" class="btn-close btn-close-white" aria-label="Fechar"></button></span>
+                  <span class="btn-close-circle text-bg-amarelo-ambar"><button type="button" class="btn-close" aria-label="Fechar"></button></span>
+                  <span class="btn-close-circle text-bg-turquesa-neon"><button type="button" class="btn-close" aria-label="Fechar"></button></span>
+                </div>
+              </div>
+
+              <div>
+                <div class="small fw-bold text-body-secondary mb-2">Ícones <code>×</code> Coloridos via CSS Mask (<code>.btn-close-tinted</code> + <code>.bg-*</code>)</div>
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                  <button type="button" class="btn-close btn-close-tinted bg-azul-royal-vivo" aria-label="Azul Royal"></button>
+                  <button type="button" class="btn-close btn-close-tinted bg-teal" aria-label="Teal"></button>
+                  <button type="button" class="btn-close btn-close-tinted bg-indigo" aria-label="Indigo"></button>
+                  <button type="button" class="btn-close btn-close-tinted bg-orange" aria-label="Orange"></button>
+                  <button type="button" class="btn-close btn-close-tinted bg-carmesim-classico" aria-label="Carmesim"></button>
+                  <button type="button" class="btn-close btn-close-tinted bg-fuchsia" aria-label="Fuchsia"></button>
+                  <button type="button" class="btn-close btn-close-tinted bg-verde-floresta-claro btn-close-lg" aria-label="Grande"></button>
+                </div>
+              </div>
+
+              <div>
+                <div class="small fw-bold text-body-secondary mb-2">Escala de Tamanhos</div>
+                <div class="d-flex align-items-center gap-3">
+                  <button type="button" class="btn-close btn-close-sm" aria-label="Pequeno"></button>
+                  <button type="button" class="btn-close" aria-label="Padrão"></button>
+                  <button type="button" class="btn-close btn-close-lg" aria-label="Grande"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. CLOSE BUTTON EM COMPONENTES REAIS (MODAL, OFFCANVAS, TOAST, ALERT)
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="section-num text-bg-indigo">3</span>
+          <h2 class="h4 fw-bold mb-0">Uso Real: Modais, Offcanvas, Toasts e Cards Dispensáveis</h2>
+        </div>
+        <button type="button" id="restoreDemos" class="btn btn-sm btn-outline-secondary">Restaurar fechados</button>
+      </div>
+
+      <div class="row g-4">
+        <!-- Modals & Offcanvas Triggers -->
+        <div class="col-12 col-lg-5">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Testar em Modais e Offcanvas</div>
+            <div class="card-body d-flex flex-column gap-2">
+              <button type="button" class="btn btn-navy btn-sm text-start" data-bs-toggle="modal" data-bs-target="#modalNavy">
+                Abrir Modal Navy (<code>.btn-close-white</code>)
+              </button>
+              <button type="button" class="btn bg-gradient-teal btn-sm text-start" data-bs-toggle="modal" data-bs-target="#modalTeal">
+                Abrir Modal Gradiente Teal (<code>.btn-close-white</code>)
+              </button>
+              <button type="button" class="btn btn-amarelo-ambar btn-sm text-start" data-bs-toggle="modal" data-bs-target="#modalAmber">
+                Abrir Modal Amarelo Âmbar (<code>.btn-close</code>)
+              </button>
+              <button type="button" class="btn bg-gradient-roxo-real btn-sm text-start mt-1" data-bs-toggle="offcanvas" data-bs-target="#offRoxo">
+                Abrir Offcanvas Roxo Real (<code>.btn-close-white</code>)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Dismissible Toasts -->
+        <div class="col-12 col-lg-7">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Toasts e Alertas com <code>.btn-close</code> Funcional</div>
+            <div class="card-body d-flex flex-column gap-3" id="dismissDemoArea">
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <div class="toast show w-100" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="toast-header text-bg-indigo">
+                      <strong class="me-auto">Notificação Indigo</strong>
+                      <small class="opacity-75">agora</small>
+                      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Fechar"></button>
+                    </div>
+                    <div class="toast-body small">Sincronização concluída sem conflitos.</div>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="toast show w-100" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="toast-header text-bg-coral-vibrante">
+                      <strong class="me-auto">Aviso Coral</strong>
+                      <small class="opacity-75">2 min</small>
+                      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Fechar"></button>
+                    </div>
+                    <div class="toast-body small">3 itens aguardam revisão manual.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="alert text-bg-verde-floresta-claro border-0 alert-dismissible fade show py-2 px-3 mb-0 small" role="alert">
+                <strong>Salvo!</strong> Preferências atualizadas com <code>.btn-close-white</code>.
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Fechar"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. GALERIA COMPLETA DAS 83 CORES COM CLOSE BUTTON
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="section-num text-bg-rosa-choque">4</span>
+          <h2 class="h4 fw-bold mb-0">Galeria das 83 Cores com Close Button</h2>
+        </div>
+        <div class="btn-group btn-group-sm" role="group" aria-label="Modo da galeria">
+          <button type="button" class="btn btn-dark gal-mode active" data-mode="solid">Barra Sólida</button>
+          <button type="button" class="btn btn-outline-dark gal-mode" data-mode="gradient">Gradiente</button>
+          <button type="button" class="btn btn-outline-dark gal-mode" data-mode="circle">Circular</button>
+          <button type="button" class="btn btn-outline-dark gal-mode" data-mode="tinted">Ícone × Colorido</button>
+        </div>
+      </div>
+
+      <div class="row g-2 align-items-center mb-3">
+        <div class="col-12 col-md-4">
+          <input type="search" id="galSearch" class="form-control form-control-sm" placeholder="Filtrar por nome, grupo ou HEX (ex: navy, amber, #20c997)...">
+        </div>
+        <div class="col-12 col-md-8 d-flex flex-wrap gap-1">
+          <button type="button" class="btn btn-sm btn-dark gal-filter active" data-group="all">Todas (83)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="lte4">AdminLTE v4 (14)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="lte3">AdminLTE 3 (14)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-vermelhos">Vermelhos (6)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-laranjas">Laranjas (6)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-amarelos">Amarelos (3)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-verdes">Verdes (7)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-verde-agua">Verde-água / Teal (3)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-cianos">Cianos (4)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-azuis">Azuis (8)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-indigos-e-roxos">Índigos e Roxos (6)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-rosas-e-magentas">Rosas e Magentas (4)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-neutros">Neutros / Escala de Cinza (8)</button>
+        </div>
+      </div>
+
+      <div class="row g-2" id="galleryGrid">
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Orange orange #c84e10 AdminLTE v4" data-slug="orange" data-hex="#c84e10" data-light="0">
+          <div class="gal-bar text-bg-orange rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Orange</div>
+              <div class="small font-monospace opacity-75">#c84e10 · .orange</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Orange"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Amber amber #a56710 AdminLTE v4" data-slug="amber" data-hex="#a56710" data-light="0">
+          <div class="gal-bar text-bg-amber rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Amber</div>
+              <div class="small font-monospace opacity-75">#a56710 · .amber</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Amber"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Olive olive #5f7f0f AdminLTE v4" data-slug="olive" data-hex="#5f7f0f" data-light="0">
+          <div class="gal-bar text-bg-olive rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Olive</div>
+              <div class="small font-monospace opacity-75">#5f7f0f · .olive</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Olive"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Teal teal #12827d AdminLTE v4" data-slug="teal" data-hex="#12827d" data-light="0">
+          <div class="gal-bar text-bg-teal rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Teal</div>
+              <div class="small font-monospace opacity-75">#12827d · .teal</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Teal"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Sky sky #127caf AdminLTE v4" data-slug="sky" data-hex="#127caf" data-light="0">
+          <div class="gal-bar text-bg-sky rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Sky</div>
+              <div class="small font-monospace opacity-75">#127caf · .sky</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Sky"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Indigo indigo #6f60ea AdminLTE v4" data-slug="indigo" data-hex="#6f60ea" data-light="0">
+          <div class="gal-bar text-bg-indigo rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Indigo</div>
+              <div class="small font-monospace opacity-75">#6f60ea · .indigo</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Indigo"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Violet violet #9553db AdminLTE v4" data-slug="violet" data-hex="#9553db" data-light="0">
+          <div class="gal-bar text-bg-violet rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Violet</div>
+              <div class="small font-monospace opacity-75">#9553db · .violet</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Violet"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Fuchsia fuchsia #b347be AdminLTE v4" data-slug="fuchsia" data-hex="#b347be" data-light="0">
+          <div class="gal-bar text-bg-fuchsia rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Fuchsia</div>
+              <div class="small font-monospace opacity-75">#b347be · .fuchsia</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Fuchsia"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Pink pink #cd388d AdminLTE v4" data-slug="pink" data-hex="#cd388d" data-light="0">
+          <div class="gal-bar text-bg-pink rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Pink</div>
+              <div class="small font-monospace opacity-75">#cd388d · .pink</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Pink"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Navy navy #1d2d4c AdminLTE v4" data-slug="navy" data-hex="#1d2d4c" data-light="0">
+          <div class="gal-bar text-bg-navy rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Navy</div>
+              <div class="small font-monospace opacity-75">#1d2d4c · .navy</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Navy"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Steel steel #3a4860 AdminLTE v4" data-slug="steel" data-hex="#3a4860" data-light="0">
+          <div class="gal-bar text-bg-steel rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Steel</div>
+              <div class="small font-monospace opacity-75">#3a4860 · .steel</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Steel"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Slate slate #566577 AdminLTE v4" data-slug="slate" data-hex="#566577" data-light="0">
+          <div class="gal-bar text-bg-slate rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Slate</div>
+              <div class="small font-monospace opacity-75">#566577 · .slate</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Slate"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Graphite graphite #32363c AdminLTE v4" data-slug="graphite" data-hex="#32363c" data-light="0">
+          <div class="gal-bar text-bg-graphite rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Graphite</div>
+              <div class="small font-monospace opacity-75">#32363c · .graphite</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Graphite"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Midnight midnight #1e1d2d AdminLTE v4" data-slug="midnight" data-hex="#1e1d2d" data-light="0">
+          <div class="gal-bar text-bg-midnight rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Midnight</div>
+              <div class="small font-monospace opacity-75">#1e1d2d · .midnight</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Midnight"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Lightblue lightblue #3c8dbc AdminLTE 3" data-slug="lightblue" data-hex="#3c8dbc" data-light="1">
+          <div class="gal-bar text-bg-lightblue rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Lightblue</div>
+              <div class="small font-monospace opacity-75">#3c8dbc · .lightblue</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Lightblue"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Lime lime #01ff70 AdminLTE 3" data-slug="lime" data-hex="#01ff70" data-light="1">
+          <div class="gal-bar text-bg-lime rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Lime</div>
+              <div class="small font-monospace opacity-75">#01ff70 · .lime</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Lime"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Maroon maroon #d81b60 AdminLTE 3" data-slug="maroon" data-hex="#d81b60" data-light="0">
+          <div class="gal-bar text-bg-maroon rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Maroon</div>
+              <div class="small font-monospace opacity-75">#d81b60 · .maroon</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Maroon"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Blue blue #007bff AdminLTE 3" data-slug="blue" data-hex="#007bff" data-light="1">
+          <div class="gal-bar text-bg-blue rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Blue</div>
+              <div class="small font-monospace opacity-75">#007bff · .blue</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Blue"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Purple purple #6f42c1 AdminLTE 3" data-slug="purple" data-hex="#6f42c1" data-light="0">
+          <div class="gal-bar text-bg-purple rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Purple</div>
+              <div class="small font-monospace opacity-75">#6f42c1 · .purple</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Purple"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Red red #dc3545 AdminLTE 3" data-slug="red" data-hex="#dc3545" data-light="1">
+          <div class="gal-bar text-bg-red rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Red</div>
+              <div class="small font-monospace opacity-75">#dc3545 · .red</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Red"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Yellow yellow #ffc107 AdminLTE 3" data-slug="yellow" data-hex="#ffc107" data-light="1">
+          <div class="gal-bar text-bg-yellow rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Yellow</div>
+              <div class="small font-monospace opacity-75">#ffc107 · .yellow</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Yellow"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Green green #28a745 AdminLTE 3" data-slug="green" data-hex="#28a745" data-light="1">
+          <div class="gal-bar text-bg-green rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Green</div>
+              <div class="small font-monospace opacity-75">#28a745 · .green</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Green"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Cyan cyan #17a2b8 AdminLTE 3" data-slug="cyan" data-hex="#17a2b8" data-light="1">
+          <div class="gal-bar text-bg-cyan rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Cyan</div>
+              <div class="small font-monospace opacity-75">#17a2b8 · .cyan</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Cyan"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Gray gray #6c757d AdminLTE 3" data-slug="gray" data-hex="#6c757d" data-light="0">
+          <div class="gal-bar text-bg-gray rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Gray</div>
+              <div class="small font-monospace opacity-75">#6c757d · .gray</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Gray"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Gray Dark gray-dark #343a40 AdminLTE 3" data-slug="gray-dark" data-hex="#343a40" data-light="0">
+          <div class="gal-bar text-bg-gray-dark rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Gray Dark</div>
+              <div class="small font-monospace opacity-75">#343a40 · .gray-dark</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Gray Dark"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Gray Light gray-light #f2f4f5 AdminLTE 3" data-slug="gray-light" data-hex="#f2f4f5" data-light="1">
+          <div class="gal-bar text-bg-gray-light rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Gray Light</div>
+              <div class="small font-monospace opacity-75">#f2f4f5 · .gray-light</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Gray Light"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="White white #ffffff AdminLTE 3" data-slug="white" data-hex="#ffffff" data-light="1">
+          <div class="gal-bar text-bg-white border rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">White</div>
+              <div class="small font-monospace opacity-75">#ffffff · .white</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar White"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Black black #000000 AdminLTE 3" data-slug="black" data-hex="#000000" data-light="0">
+          <div class="gal-bar bg-black text-white rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Black</div>
+              <div class="small font-monospace opacity-75">#000000 · .black</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Black"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Coral Vibrante coral-vibrante #ff7851 Vermelhos" data-slug="coral-vibrante" data-hex="#ff7851" data-light="1">
+          <div class="gal-bar text-bg-coral-vibrante rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Coral Vibrante</div>
+              <div class="small font-monospace opacity-75">#ff7851 · .coral-vibrante</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Coral Vibrante"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Coral Rosado coral-rosado #eb6864 Vermelhos" data-slug="coral-rosado" data-hex="#eb6864" data-light="1">
+          <div class="gal-bar text-bg-coral-rosado rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Coral Rosado</div>
+              <div class="small font-monospace opacity-75">#eb6864 · .coral-rosado</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Coral Rosado"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Vermelho Tomate vermelho-tomate #ff4136 Vermelhos" data-slug="vermelho-tomate" data-hex="#ff4136" data-light="1">
+          <div class="gal-bar text-bg-vermelho-tomate rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Vermelho Tomate</div>
+              <div class="small font-monospace opacity-75">#ff4136 · .vermelho-tomate</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Vermelho Tomate"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Carmesim Clássico carmesim-classico #dc3545 Vermelhos" data-slug="carmesim-classico" data-hex="#dc3545" data-light="1">
+          <div class="gal-bar text-bg-carmesim-classico rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Carmesim Clássico</div>
+              <div class="small font-monospace opacity-75">#dc3545 · .carmesim-classico</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Carmesim Clássico"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Vermelho Cinábrio vermelho-cinabrio #df382c Vermelhos" data-slug="vermelho-cinabrio" data-hex="#df382c" data-light="1">
+          <div class="gal-bar text-bg-vermelho-cinabrio rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Vermelho Cinábrio</div>
+              <div class="small font-monospace opacity-75">#df382c · .vermelho-cinabrio</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Vermelho Cinábrio"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Vermelho Sangue vermelho-sangue #cc0000 Vermelhos" data-slug="vermelho-sangue" data-hex="#cc0000" data-light="0">
+          <div class="gal-bar text-bg-vermelho-sangue rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Vermelho Sangue</div>
+              <div class="small font-monospace opacity-75">#cc0000 · .vermelho-sangue</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Vermelho Sangue"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Damasco Dourado damasco-dourado #f0ad4e Laranjas" data-slug="damasco-dourado" data-hex="#f0ad4e" data-light="1">
+          <div class="gal-bar text-bg-damasco-dourado rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Damasco Dourado</div>
+              <div class="small font-monospace opacity-75">#f0ad4e · .damasco-dourado</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Damasco Dourado"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Vibrante laranja-vibrante #fd7e14 Laranjas" data-slug="laranja-vibrante" data-hex="#fd7e14" data-light="1">
+          <div class="gal-bar text-bg-laranja-vibrante rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Laranja Vibrante</div>
+              <div class="small font-monospace opacity-75">#fd7e14 · .laranja-vibrante</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Laranja Vibrante"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Chama laranja-chama #e95420 Laranjas" data-slug="laranja-chama" data-hex="#e95420" data-light="1">
+          <div class="gal-bar text-bg-laranja-chama rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Laranja Chama</div>
+              <div class="small font-monospace opacity-75">#e95420 · .laranja-chama</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Laranja Chama"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Âmbar laranja-ambar #ff9800 Laranjas" data-slug="laranja-ambar" data-hex="#ff9800" data-light="1">
+          <div class="gal-bar text-bg-laranja-ambar rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Laranja Âmbar</div>
+              <div class="small font-monospace opacity-75">#ff9800 · .laranja-ambar</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Laranja Âmbar"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Terracota laranja-terracota #df6919 Laranjas" data-slug="laranja-terracota" data-hex="#df6919" data-light="1">
+          <div class="gal-bar text-bg-laranja-terracota rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Laranja Terracota</div>
+              <div class="small font-monospace opacity-75">#df6919 · .laranja-terracota</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Laranja Terracota"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Ocre laranja-ocre #d9831f Laranjas" data-slug="laranja-ocre" data-hex="#d9831f" data-light="1">
+          <div class="gal-bar text-bg-laranja-ocre rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Laranja Ocre</div>
+              <div class="small font-monospace opacity-75">#d9831f · .laranja-ocre</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Laranja Ocre"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-amarelos" data-search="Amarelo Limão amarelo-limao #f5e625 Amarelos" data-slug="amarelo-limao" data-hex="#f5e625" data-light="1">
+          <div class="gal-bar text-bg-amarelo-limao rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Amarelo Limão</div>
+              <div class="small font-monospace opacity-75">#f5e625 · .amarelo-limao</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Amarelo Limão"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-amarelos" data-search="Amarelo Âmbar amarelo-ambar #ffc107 Amarelos" data-slug="amarelo-ambar" data-hex="#ffc107" data-light="1">
+          <div class="gal-bar text-bg-amarelo-ambar rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Amarelo Âmbar</div>
+              <div class="small font-monospace opacity-75">#ffc107 · .amarelo-ambar</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Amarelo Âmbar"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-amarelos" data-search="Amarelo Mostarda amarelo-mostarda #b58900 Amarelos" data-slug="amarelo-mostarda" data-hex="#b58900" data-light="1">
+          <div class="gal-bar text-bg-amarelo-mostarda rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Amarelo Mostarda</div>
+              <div class="small font-monospace opacity-75">#b58900 · .amarelo-mostarda</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Amarelo Mostarda"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Menta Neon verde-menta-neon #3cf281 Verdes" data-slug="verde-menta-neon" data-hex="#3cf281" data-light="1">
+          <div class="gal-bar text-bg-verde-menta-neon rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Verde Menta Neon</div>
+              <div class="small font-monospace opacity-75">#3cf281 · .verde-menta-neon</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Verde Menta Neon"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Pistache verde-pistache #93c54b Verdes" data-slug="verde-pistache" data-hex="#93c54b" data-light="1">
+          <div class="gal-bar text-bg-verde-pistache rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Verde Pistache</div>
+              <div class="small font-monospace opacity-75">#93c54b · .verde-pistache</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Verde Pistache"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Primavera verde-primavera #4bbf73 Verdes" data-slug="verde-primavera" data-hex="#4bbf73" data-light="1">
+          <div class="gal-bar text-bg-verde-primavera rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Verde Primavera</div>
+              <div class="small font-monospace opacity-75">#4bbf73 · .verde-primavera</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Verde Primavera"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Maçã verde-maca #73a839 Verdes" data-slug="verde-maca" data-hex="#73a839" data-light="1">
+          <div class="gal-bar text-bg-verde-maca rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Verde Maçã</div>
+              <div class="small font-monospace opacity-75">#73a839 · .verde-maca</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Verde Maçã"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Floresta Claro verde-floresta-claro #28a745 Verdes" data-slug="verde-floresta-claro" data-hex="#28a745" data-light="1">
+          <div class="gal-bar text-bg-verde-floresta-claro rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Verde Floresta Claro</div>
+              <div class="small font-monospace opacity-75">#28a745 · .verde-floresta-claro</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Verde Floresta Claro"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Lima Vivo verde-lima-vivo #3fb618 Verdes" data-slug="verde-lima-vivo" data-hex="#3fb618" data-light="1">
+          <div class="gal-bar text-bg-verde-lima-vivo rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Verde Lima Vivo</div>
+              <div class="small font-monospace opacity-75">#3fb618 · .verde-lima-vivo</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Verde Lima Vivo"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Musgo verde-musgo #469408 Verdes" data-slug="verde-musgo" data-hex="#469408" data-light="1">
+          <div class="gal-bar text-bg-verde-musgo rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Verde Musgo</div>
+              <div class="small font-monospace opacity-75">#469408 · .verde-musgo</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Verde Musgo"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verde-agua" data-search="Turquesa Neon turquesa-neon #32fbe2 Verde-água / Teal" data-slug="turquesa-neon" data-hex="#32fbe2" data-light="1">
+          <div class="gal-bar text-bg-turquesa-neon rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Turquesa Neon</div>
+              <div class="small font-monospace opacity-75">#32fbe2 · .turquesa-neon</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Turquesa Neon"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verde-agua" data-search="Verde-água Clássico verde-agua-classico #20c997 Verde-água / Teal" data-slug="verde-agua-classico" data-hex="#20c997" data-light="1">
+          <div class="gal-bar text-bg-verde-agua-classico rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Verde-água Clássico</div>
+              <div class="small font-monospace opacity-75">#20c997 · .verde-agua-classico</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Verde-água Clássico"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verde-agua" data-search="Verde-mar verde-mar #2aa198 Verde-água / Teal" data-slug="verde-mar" data-hex="#2aa198" data-light="1">
+          <div class="gal-bar text-bg-verde-mar rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Verde-mar</div>
+              <div class="small font-monospace opacity-75">#2aa198 · .verde-mar</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Verde-mar"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-cianos" data-search="Azul Céu Claro azul-ceu-claro #75caeb Cianos" data-slug="azul-ceu-claro" data-hex="#75caeb" data-light="1">
+          <div class="gal-bar text-bg-azul-ceu-claro rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Azul Céu Claro</div>
+              <div class="small font-monospace opacity-75">#75caeb · .azul-ceu-claro</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Azul Céu Claro"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-cianos" data-search="Azul Celeste azul-celeste #29abe0 Cianos" data-slug="azul-celeste" data-hex="#29abe0" data-light="1">
+          <div class="gal-bar text-bg-azul-celeste rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Azul Celeste</div>
+              <div class="small font-monospace opacity-75">#29abe0 · .azul-celeste</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Azul Celeste"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-cianos" data-search="Ciano Petróleo Claro ciano-petroleo-claro #17a2b8 Cianos" data-slug="ciano-petroleo-claro" data-hex="#17a2b8" data-light="1">
+          <div class="gal-bar text-bg-ciano-petroleo-claro rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Ciano Petróleo Claro</div>
+              <div class="small font-monospace opacity-75">#17a2b8 · .ciano-petroleo-claro</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Ciano Petróleo Claro"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-cianos" data-search="Azul Cerúleo Escuro azul-ceruleo-escuro #008cba Cianos" data-slug="azul-ceruleo-escuro" data-hex="#008cba" data-light="1">
+          <div class="gal-bar text-bg-azul-ceruleo-escuro rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Azul Cerúleo Escuro</div>
+              <div class="small font-monospace opacity-75">#008cba · .azul-ceruleo-escuro</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Azul Cerúleo Escuro"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Pervinca azul-pervinca #686dc3 Azuis" data-slug="azul-pervinca" data-hex="#686dc3" data-light="0">
+          <div class="gal-bar text-bg-azul-pervinca rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Azul Pervinca</div>
+              <div class="small font-monospace opacity-75">#686dc3 · .azul-pervinca</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Azul Pervinca"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Royal Vivo azul-royal-vivo #3459e6 Azuis" data-slug="azul-royal-vivo" data-hex="#3459e6" data-light="0">
+          <div class="gal-bar text-bg-azul-royal-vivo rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Azul Royal Vivo</div>
+              <div class="small font-monospace opacity-75">#3459e6 · .azul-royal-vivo</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Azul Royal Vivo"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Material azul-material #2196f3 Azuis" data-slug="azul-material" data-hex="#2196f3" data-light="1">
+          <div class="gal-bar text-bg-azul-material rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Azul Material</div>
+              <div class="small font-monospace opacity-75">#2196f3 · .azul-material</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Azul Material"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Elétrico azul-eletrico #007bff Azuis" data-slug="azul-eletrico" data-hex="#007bff" data-light="1">
+          <div class="gal-bar text-bg-azul-eletrico rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Azul Elétrico</div>
+              <div class="small font-monospace opacity-75">#007bff · .azul-eletrico</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Azul Elétrico"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Jeans azul-jeans #446e9b Azuis" data-slug="azul-jeans" data-hex="#446e9b" data-light="0">
+          <div class="gal-bar text-bg-azul-jeans rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Azul Jeans</div>
+              <div class="small font-monospace opacity-75">#446e9b · .azul-jeans</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Azul Jeans"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Cadete azul-cadete #375a7f Azuis" data-slug="azul-cadete" data-hex="#375a7f" data-light="0">
+          <div class="gal-bar text-bg-azul-cadete rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Azul Cadete</div>
+              <div class="small font-monospace opacity-75">#375a7f · .azul-cadete</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Azul Cadete"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Meia-noite azul-meia-noite #2c3e50 Azuis" data-slug="azul-meia-noite" data-hex="#2c3e50" data-light="0">
+          <div class="gal-bar text-bg-azul-meia-noite rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Azul Meia-noite</div>
+              <div class="small font-monospace opacity-75">#2c3e50 · .azul-meia-noite</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Azul Meia-noite"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Marinho Profundo azul-marinho-profundo #033c73 Azuis" data-slug="azul-marinho-profundo" data-hex="#033c73" data-light="0">
+          <div class="gal-bar text-bg-azul-marinho-profundo rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Azul Marinho Profundo</div>
+              <div class="small font-monospace opacity-75">#033c73 · .azul-marinho-profundo</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Azul Marinho Profundo"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Ametista roxo-ametista #9954bb Índigos e Roxos" data-slug="roxo-ametista" data-hex="#9954bb" data-light="0">
+          <div class="gal-bar text-bg-roxo-ametista rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Roxo Ametista</div>
+              <div class="small font-monospace opacity-75">#9954bb · .roxo-ametista</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Roxo Ametista"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Índigo Clássico indigo-classico #6f42c1 Índigos e Roxos" data-slug="indigo-classico" data-hex="#6f42c1" data-light="0">
+          <div class="gal-bar text-bg-indigo-classico rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Índigo Clássico</div>
+              <div class="small font-monospace opacity-75">#6f42c1 · .indigo-classico</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Índigo Clássico"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Violeta Elétrico violeta-eletrico #6610f2 Índigos e Roxos" data-slug="violeta-eletrico" data-hex="#6610f2" data-light="0">
+          <div class="gal-bar text-bg-violeta-eletrico rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Violeta Elétrico</div>
+              <div class="small font-monospace opacity-75">#6610f2 · .violeta-eletrico</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Violeta Elétrico"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Púrpura roxo-purpura #9c27b0 Índigos e Roxos" data-slug="roxo-purpura" data-hex="#9c27b0" data-light="0">
+          <div class="gal-bar text-bg-roxo-purpura rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Roxo Púrpura</div>
+              <div class="small font-monospace opacity-75">#9c27b0 · .roxo-purpura</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Roxo Púrpura"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Real roxo-real #593196 Índigos e Roxos" data-slug="roxo-real" data-hex="#593196" data-light="0">
+          <div class="gal-bar text-bg-roxo-real rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Roxo Real</div>
+              <div class="small font-monospace opacity-75">#593196 · .roxo-real</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Roxo Real"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Berinjela roxo-berinjela #613d7c Índigos e Roxos" data-slug="roxo-berinjela" data-hex="#613d7c" data-light="0">
+          <div class="gal-bar text-bg-roxo-berinjela rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Roxo Berinjela</div>
+              <div class="small font-monospace opacity-75">#613d7c · .roxo-berinjela</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Roxo Berinjela"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-rosas-e-magentas" data-search="Rosa Morango rosa-morango #fc346f Rosas e Magentas" data-slug="rosa-morango" data-hex="#fc346f" data-light="1">
+          <div class="gal-bar text-bg-rosa-morango rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Rosa Morango</div>
+              <div class="small font-monospace opacity-75">#fc346f · .rosa-morango</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Rosa Morango"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-rosas-e-magentas" data-search="Rosa Choque rosa-choque #e83e8c Rosas e Magentas" data-slug="rosa-choque" data-hex="#e83e8c" data-light="1">
+          <div class="gal-bar text-bg-rosa-choque rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Rosa Choque</div>
+              <div class="small font-monospace opacity-75">#e83e8c · .rosa-choque</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Rosa Choque"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-rosas-e-magentas" data-search="Magenta Neon magenta-neon #ea39b8 Rosas e Magentas" data-slug="magenta-neon" data-hex="#ea39b8" data-light="1">
+          <div class="gal-bar text-bg-magenta-neon rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Magenta Neon</div>
+              <div class="small font-monospace opacity-75">#ea39b8 · .magenta-neon</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Magenta Neon"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-rosas-e-magentas" data-search="Vinho Borgonha vinho-borgonha #772953 Rosas e Magentas" data-slug="vinho-borgonha" data-hex="#772953" data-light="0">
+          <div class="gal-bar text-bg-vinho-borgonha rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Vinho Borgonha</div>
+              <div class="small font-monospace opacity-75">#772953 · .vinho-borgonha</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Vinho Borgonha"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Branco branco #ffffff Neutros / Escala de Cinza" data-slug="branco" data-hex="#ffffff" data-light="1">
+          <div class="gal-bar text-bg-branco border rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Branco</div>
+              <div class="small font-monospace opacity-75">#ffffff · .branco</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Branco"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Névoa cinza-nevoa #dee2e6 Neutros / Escala de Cinza" data-slug="cinza-nevoa" data-hex="#dee2e6" data-light="1">
+          <div class="gal-bar text-bg-cinza-nevoa rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Cinza Névoa</div>
+              <div class="small font-monospace opacity-75">#dee2e6 · .cinza-nevoa</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Cinza Névoa"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Prata cinza-prata #b4bcc2 Neutros / Escala de Cinza" data-slug="cinza-prata" data-hex="#b4bcc2" data-light="1">
+          <div class="gal-bar text-bg-cinza-prata rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Cinza Prata</div>
+              <div class="small font-monospace opacity-75">#b4bcc2 · .cinza-prata</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Cinza Prata"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Concreto cinza-concreto #95a5a6 Neutros / Escala de Cinza" data-slug="cinza-concreto" data-hex="#95a5a6" data-light="1">
+          <div class="gal-bar text-bg-cinza-concreto rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Cinza Concreto</div>
+              <div class="small font-monospace opacity-75">#95a5a6 · .cinza-concreto</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Cinza Concreto"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Chumbo Claro cinza-chumbo-claro #7b8a8b Neutros / Escala de Cinza" data-slug="cinza-chumbo-claro" data-hex="#7b8a8b" data-light="1">
+          <div class="gal-bar text-bg-cinza-chumbo-claro rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Cinza Chumbo Claro</div>
+              <div class="small font-monospace opacity-75">#7b8a8b · .cinza-chumbo-claro</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close gal-close" data-copy="btn-close" title="Clique para copiar: btn-close" aria-label="Fechar Cinza Chumbo Claro"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Grafite cinza-grafite #343a40 Neutros / Escala de Cinza" data-slug="cinza-grafite" data-hex="#343a40" data-light="0">
+          <div class="gal-bar text-bg-cinza-grafite rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Cinza Grafite</div>
+              <div class="small font-monospace opacity-75">#343a40 · .cinza-grafite</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Cinza Grafite"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Ônix cinza-onix #212529 Neutros / Escala de Cinza" data-slug="cinza-onix" data-hex="#212529" data-light="0">
+          <div class="gal-bar text-bg-cinza-onix rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Cinza Ônix</div>
+              <div class="small font-monospace opacity-75">#212529 · .cinza-onix</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Cinza Ônix"></button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Preto preto #000000 Neutros / Escala de Cinza" data-slug="preto" data-hex="#000000" data-light="0">
+          <div class="gal-bar text-bg-preto rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm">
+            <div class="min-w-0">
+              <div class="fw-bold small text-truncate">Preto</div>
+              <div class="small font-monospace opacity-75">#000000 · .preto</div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              <button type="button" class="btn-close btn-close-white gal-close" data-copy="btn-close btn-close-white" title="Clique para copiar: btn-close btn-close-white" aria-label="Fechar Preto"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="galEmpty" class="alert alert-warning mt-3 d-none">
+        Nenhuma cor corresponde ao filtro informado.
+      </div>
+    </section>
+  </main>
+
+  <!-- Live Modals & Offcanvas -->
+  <div class="modal fade" id="modalNavy" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header text-bg-navy">
+          <h5 class="modal-title fw-bold">Modal Cabeçalho Navy</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body small">Exemplo de <code>.btn-close-white</code> sobre <code>.modal-header.text-bg-navy</code>.</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-navy btn-sm" data-bs-dismiss="modal">Entendido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalTeal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-gradient-teal">
+          <h5 class="modal-title fw-bold">Modal Gradiente Teal</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body small">Exemplo de <code>.btn-close-white</code> sobre <code>.modal-header.bg-gradient-teal</code>.</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-teal btn-sm" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalAmber" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header text-bg-amarelo-ambar">
+          <h5 class="modal-title fw-bold">Modal Amarelo Âmbar</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body small">Sobre fundos claros como <code>.text-bg-amarelo-ambar</code>, usa-se <code>.btn-close</code> padrão (escuro).</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-amarelo-ambar btn-sm" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="offRoxo" aria-labelledby="offRoxoLabel">
+    <div class="offcanvas-header bg-gradient-roxo-real">
+      <h5 class="offcanvas-title fw-bold" id="offRoxoLabel">Painel Roxo Real</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+    </div>
+    <div class="offcanvas-body small">
+      <p>Exemplo de <code>.offcanvas-header.bg-gradient-roxo-real</code> combinado com <code>.btn-close-white</code>.</p>
+      <button type="button" class="btn btn-roxo-real btn-sm" data-bs-dismiss="offcanvas">Fechar painel</button>
+    </div>
+  </div>
+
+  <div id="copyToast" class="copy-toast alert alert-dark py-2 px-3 mb-0 small fw-semibold" role="status" aria-live="polite">
+    Copiado!
+  </div>
+
+  <script src="../static/bs/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      // Theme toggle
+      const toggleTheme = document.getElementById('toggleTheme');
+      toggleTheme.addEventListener('click', () => {
+        const htmlEl = document.documentElement;
+        const next = htmlEl.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-bs-theme', next);
+        toggleTheme.textContent = next === 'dark' ? 'Alternar Tema Claro' : 'Alternar Tema Escuro';
+      });
+
+      // Copy toast
+      const toast = document.getElementById('copyToast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1700);
+      }
+      function copyText(val) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(() => showToast('Copiado: ' + val));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = val;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast('Copiado: ' + val);
+        }
+      }
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-copy]');
+        if (btn) copyText(btn.dataset.copy);
+      });
+
+      // Detect contrast from gallery metadata
+      const lightMap = {};
+      document.querySelectorAll('.gal-card').forEach((c) => {
+        lightMap[c.dataset.slug] = c.dataset.light === '1';
+      });
+
+      // 1. Interactive Playground
+      const pgColor = document.getElementById('pgColor');
+      const pgStyle = document.getElementById('pgStyle');
+      const pgSize = document.getElementById('pgSize');
+      const optDisabled = document.getElementById('optDisabled');
+      const pgPreview = document.getElementById('pgPreview');
+      const pgCode = document.getElementById('pgCode');
+      const copyPgHtml = document.getElementById('copyPgHtml');
+
+      function renderPlayground() {
+        const c = pgColor.value;
+        const st = pgStyle.value;
+        const sz = pgSize.value;
+        const dis = optDisabled.checked;
+        const isLight = !!lightMap[c];
+        const closeBase = isLight ? 'btn-close' : 'btn-close btn-close-white';
+        const closeSz = sz ? ' ' + sz : '';
+        const disAttr = dis ? ' disabled' : '';
+        const solidBg = c === 'black' ? 'bg-black text-white' : 'text-bg-' + c;
+        const gradBg = c === 'black' ? 'bg-black text-white' : 'bg-gradient-' + c;
+        const borderW = (c === 'white' || c === 'branco') ? ' border' : '';
+        let htmlOut = '';
+
+        if (st === 'solid') {
+          htmlOut =
+`<div class="${solidBg}${borderW} rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-4 w-100" style="max-width:420px;">
+  <span class="fw-semibold small">Cabeçalho (${c})</span>
+  <button type="button" class="${closeBase}${closeSz}"${disAttr} aria-label="Fechar"></button>
+</div>`;
+        } else if (st === 'gradient') {
+          htmlOut =
+`<div class="${gradBg}${borderW} rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-4 w-100" style="max-width:420px;">
+  <span class="fw-semibold small">Gradiente (${c})</span>
+  <button type="button" class="${closeBase}${closeSz}"${disAttr} aria-label="Fechar"></button>
+</div>`;
+        } else if (st === 'circle') {
+          htmlOut =
+`<span class="btn-close-circle ${solidBg}${borderW}">
+  <button type="button" class="${closeBase}${closeSz}"${disAttr} aria-label="Fechar"></button>
+</span>`;
+        } else if (st === 'tinted') {
+          const bgCls = c === 'black' ? 'bg-black' : (c === 'white' || c === 'branco' ? 'bg-secondary' : 'bg-' + c);
+          htmlOut = `<button type="button" class="btn-close btn-close-tinted ${bgCls}${closeSz}"${disAttr} aria-label="Fechar"></button>`;
+        }
+
+        pgPreview.innerHTML = htmlOut;
+        pgCode.textContent = htmlOut;
+      }
+
+      [pgColor, pgStyle, pgSize, optDisabled].forEach((el) => el.addEventListener('change', renderPlayground));
+      copyPgHtml.addEventListener('click', () => copyText(pgCode.textContent));
+      renderPlayground();
+
+      // 3. Restore dismissed toasts/alerts
+      const dismissDemoArea = document.getElementById('dismissDemoArea');
+      const initialDemoHtml = dismissDemoArea.innerHTML;
+      document.getElementById('restoreDemos').addEventListener('click', () => {
+        dismissDemoArea.innerHTML = initialDemoHtml;
+      });
+
+      // 4. 83-color Gallery Filter + Mode Switcher
+      const galSearch = document.getElementById('galSearch');
+      const galBtns = document.querySelectorAll('.gal-filter');
+      const galCards = document.querySelectorAll('.gal-card');
+      const galEmpty = document.getElementById('galEmpty');
+      const galModeBtns = document.querySelectorAll('.gal-mode');
+      let activeGroup = 'all';
+
+      function normalize(s) {
+        return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function filterGallery() {
+        const q = normalize(galSearch.value.trim());
+        let visible = 0;
+        galCards.forEach((card) => {
+          const okGrp = activeGroup === 'all' || card.dataset.group === activeGroup;
+          const okQ = !q || normalize(card.dataset.search).includes(q);
+          const show = okGrp && okQ;
+          card.classList.toggle('d-none', !show);
+          if (show) visible++;
+        });
+        galEmpty.classList.toggle('d-none', visible > 0);
+      }
+
+      galBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeGroup = btn.dataset.group;
+          galBtns.forEach((b) => {
+            const isAct = b === btn;
+            b.classList.toggle('active', isAct);
+            b.classList.toggle('btn-dark', isAct);
+            b.classList.toggle('btn-outline-dark', !isAct);
+          });
+          filterGallery();
+        });
+      });
+      galSearch.addEventListener('input', filterGallery);
+
+      function applyGalleryMode(mode) {
+        galCards.forEach((card) => {
+          const s = card.dataset.slug;
+          const isLight = card.dataset.light === '1';
+          const bar = card.querySelector('.gal-bar');
+          const closeSlot = bar.lastElementChild;
+          const solidCls = s === 'black' ? 'bg-black text-white' : 'text-bg-' + s;
+          const gradCls = s === 'black' ? 'bg-black text-white' : 'bg-gradient-' + s;
+          const borderW = (s === 'white' || s === 'branco') ? ' border' : '';
+          const closeCls = isLight ? 'btn-close' : 'btn-close btn-close-white';
+
+          if (mode === 'solid') {
+            bar.className = `gal-bar ${solidCls}${borderW} rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm`;
+            closeSlot.innerHTML = `<button type="button" class="${closeCls}" data-copy="${solidCls} + ${closeCls}" aria-label="Fechar"></button>`;
+          } else if (mode === 'gradient') {
+            bar.className = `gal-bar ${gradCls}${borderW} rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm`;
+            closeSlot.innerHTML = `<button type="button" class="${closeCls}" data-copy="${gradCls} + ${closeCls}" aria-label="Fechar"></button>`;
+          } else if (mode === 'circle') {
+            bar.className = `gal-bar bg-body border rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm`;
+            closeSlot.innerHTML = `<span class="btn-close-circle ${solidCls}${borderW}"><button type="button" class="${closeCls}" data-copy="btn-close-circle ${solidCls}" aria-label="Fechar"></button></span>`;
+          } else if (mode === 'tinted') {
+            const bgCls = s === 'black' ? 'bg-black' : (s === 'white' || s === 'branco' ? 'bg-secondary' : 'bg-' + s);
+            bar.className = `gal-bar bg-body border rounded-2 px-3 py-2 d-flex align-items-center justify-content-between gap-2 shadow-sm`;
+            closeSlot.innerHTML = `<button type="button" class="btn-close btn-close-tinted ${bgCls}" data-copy="btn-close btn-close-tinted ${bgCls}" aria-label="Fechar"></button>`;
+          }
+        });
+      }
+
+      galModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          galModeBtns.forEach((b) => {
+            const isAct = b === btn;
+            b.classList.toggle('active', isAct);
+            b.classList.toggle('btn-dark', isAct);
+            b.classList.toggle('btn-outline-dark', !isAct);
+          });
+          applyGalleryMode(btn.dataset.mode);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

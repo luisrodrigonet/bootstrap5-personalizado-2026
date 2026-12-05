@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplos de Buttons — AdminLTE Colors Plus (83 Cores)</title>
+  <link rel="stylesheet" href="../static/bs/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/bs-5.3.8-lr/adminlte-colors-plus.css">
+  <style>
+    body {
+      padding-bottom: 4rem;
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 0.375rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .btn-icon {
+      width: 15px;
+      height: 15px;
+      vertical-align: -2px;
+    }
+    .btn-app-icon {
+      display: block;
+      font-size: 1.15rem;
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+    .code-box {
+      background: var(--bs-tertiary-bg);
+      border: 1px solid var(--bs-border-color);
+      font-family: var(--bs-font-monospace);
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1080;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="py-4 border-bottom bg-body-tertiary mb-4">
+    <div class="container-xxl">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Buttons com AdminLTE Colors Plus (83 Cores)</h1>
+          <p class="mb-0 text-body-secondary small">
+            Exemplos de botões usando <code>.btn-*</code>, <code>.btn-outline-*</code>, <code>.btn.bg-gradient-*</code>, <code>.btn-app</code> e <code>data-lte-primary</code> de <code>adminlte-colors-plus.css</code>.
+          </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" id="toggleTheme" class="btn btn-dark btn-sm">Alternar Tema Escuro</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-xxl d-flex flex-column gap-5">
+
+    <!-- =========================================================
+         1. CONSTRUTOR INTERATIVO DE BUTTON
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-indigo">1</span>
+        <h2 class="h4 fw-bold mb-0">Construtor Interativo de Button</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-5">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Personalização</div>
+            <div class="card-body d-flex flex-column gap-3">
+              <div class="row g-2">
+                <div class="col-12 col-sm-7">
+                  <label for="pgColor" class="form-label small fw-bold mb-1">Cor (todas as 83 cores)</label>
+                  <select id="pgColor" class="form-select form-select-sm">
+                    <optgroup label="AdminLTE v4 (14)">
+              <option value="orange">Orange (#c84e10)</option>
+              <option value="amber">Amber (#a56710)</option>
+              <option value="olive">Olive (#5f7f0f)</option>
+              <option value="teal">Teal (#12827d)</option>
+              <option value="sky">Sky (#127caf)</option>
+              <option value="indigo" selected>Indigo (#6f60ea)</option>
+              <option value="violet">Violet (#9553db)</option>
+              <option value="fuchsia">Fuchsia (#b347be)</option>
+              <option value="pink">Pink (#cd388d)</option>
+              <option value="navy">Navy (#1d2d4c)</option>
+              <option value="steel">Steel (#3a4860)</option>
+              <option value="slate">Slate (#566577)</option>
+              <option value="graphite">Graphite (#32363c)</option>
+              <option value="midnight">Midnight (#1e1d2d)</option>
+              </optgroup>
+              <optgroup label="AdminLTE 3 Compat (14)">
+              <option value="lightblue">Lightblue (#3c8dbc)</option>
+              <option value="lime">Lime (#01ff70)</option>
+              <option value="maroon">Maroon (#d81b60)</option>
+              <option value="blue">Blue (#007bff)</option>
+              <option value="purple">Purple (#6f42c1)</option>
+              <option value="red">Red (#dc3545)</option>
+              <option value="yellow">Yellow (#ffc107)</option>
+              <option value="green">Green (#28a745)</option>
+              <option value="cyan">Cyan (#17a2b8)</option>
+              <option value="gray">Gray (#6c757d)</option>
+              <option value="gray-dark">Gray Dark (#343a40)</option>
+              <option value="gray-light">Gray Light (#f2f4f5)</option>
+              <option value="white">White (#ffffff)</option>
+              <option value="black">Black (#000000)</option>
+              </optgroup>
+              <optgroup label="Plus — Vermelhos (6)">
+              <option value="coral-vibrante">Coral Vibrante (#ff7851)</option>
+              <option value="coral-rosado">Coral Rosado (#eb6864)</option>
+              <option value="vermelho-tomate">Vermelho Tomate (#ff4136)</option>
+              <option value="carmesim-classico">Carmesim Clássico (#dc3545)</option>
+              <option value="vermelho-cinabrio">Vermelho Cinábrio (#df382c)</option>
+              <option value="vermelho-sangue">Vermelho Sangue (#cc0000)</option>
+              </optgroup>
+              <optgroup label="Plus — Laranjas (6)">
+              <option value="damasco-dourado">Damasco Dourado (#f0ad4e)</option>
+              <option value="laranja-vibrante">Laranja Vibrante (#fd7e14)</option>
+              <option value="laranja-chama">Laranja Chama (#e95420)</option>
+              <option value="laranja-ambar">Laranja Âmbar (#ff9800)</option>
+              <option value="laranja-terracota">Laranja Terracota (#df6919)</option>
+              <option value="laranja-ocre">Laranja Ocre (#d9831f)</option>
+              </optgroup>
+              <optgroup label="Plus — Amarelos (3)">
+              <option value="amarelo-limao">Amarelo Limão (#f5e625)</option>
+              <option value="amarelo-ambar">Amarelo Âmbar (#ffc107)</option>
+              <option value="amarelo-mostarda">Amarelo Mostarda (#b58900)</option>
+              </optgroup>
+              <optgroup label="Plus — Verdes (7)">
+              <option value="verde-menta-neon">Verde Menta Neon (#3cf281)</option>
+              <option value="verde-pistache">Verde Pistache (#93c54b)</option>
+              <option value="verde-primavera">Verde Primavera (#4bbf73)</option>
+              <option value="verde-maca">Verde Maçã (#73a839)</option>
+              <option value="verde-floresta-claro">Verde Floresta Claro (#28a745)</option>
+              <option value="verde-lima-vivo">Verde Lima Vivo (#3fb618)</option>
+              <option value="verde-musgo">Verde Musgo (#469408)</option>
+              </optgroup>
+              <optgroup label="Plus — Verde-água / Teal (3)">
+              <option value="turquesa-neon">Turquesa Neon (#32fbe2)</option>
+              <option value="verde-agua-classico">Verde-água Clássico (#20c997)</option>
+              <option value="verde-mar">Verde-mar (#2aa198)</option>
+              </optgroup>
+              <optgroup label="Plus — Cianos (4)">
+              <option value="azul-ceu-claro">Azul Céu Claro (#75caeb)</option>
+              <option value="azul-celeste">Azul Celeste (#29abe0)</option>
+              <option value="ciano-petroleo-claro">Ciano Petróleo Claro (#17a2b8)</option>
+              <option value="azul-ceruleo-escuro">Azul Cerúleo Escuro (#008cba)</option>
+              </optgroup>
+              <optgroup label="Plus — Azuis (8)">
+              <option value="azul-pervinca">Azul Pervinca (#686dc3)</option>
+              <option value="azul-royal-vivo">Azul Royal Vivo (#3459e6)</option>
+              <option value="azul-material">Azul Material (#2196f3)</option>
+              <option value="azul-eletrico">Azul Elétrico (#007bff)</option>
+              <option value="azul-jeans">Azul Jeans (#446e9b)</option>
+              <option value="azul-cadete">Azul Cadete (#375a7f)</option>
+              <option value="azul-meia-noite">Azul Meia-noite (#2c3e50)</option>
+              <option value="azul-marinho-profundo">Azul Marinho Profundo (#033c73)</option>
+              </optgroup>
+              <optgroup label="Plus — Índigos e Roxos (6)">
+              <option value="roxo-ametista">Roxo Ametista (#9954bb)</option>
+              <option value="indigo-classico">Índigo Clássico (#6f42c1)</option>
+              <option value="violeta-eletrico">Violeta Elétrico (#6610f2)</option>
+              <option value="roxo-purpura">Roxo Púrpura (#9c27b0)</option>
+              <option value="roxo-real">Roxo Real (#593196)</option>
+              <option value="roxo-berinjela">Roxo Berinjela (#613d7c)</option>
+              </optgroup>
+              <optgroup label="Plus — Rosas e Magentas (4)">
+              <option value="rosa-morango">Rosa Morango (#fc346f)</option>
+              <option value="rosa-choque">Rosa Choque (#e83e8c)</option>
+              <option value="magenta-neon">Magenta Neon (#ea39b8)</option>
+              <option value="vinho-borgonha">Vinho Borgonha (#772953)</option>
+              </optgroup>
+              <optgroup label="Plus — Neutros / Escala de Cinza (8)">
+              <option value="branco">Branco (#ffffff)</option>
+              <option value="cinza-nevoa">Cinza Névoa (#dee2e6)</option>
+              <option value="cinza-prata">Cinza Prata (#b4bcc2)</option>
+              <option value="cinza-concreto">Cinza Concreto (#95a5a6)</option>
+              <option value="cinza-chumbo-claro">Cinza Chumbo Claro (#7b8a8b)</option>
+              <option value="cinza-grafite">Cinza Grafite (#343a40)</option>
+              <option value="cinza-onix">Cinza Ônix (#212529)</option>
+              <option value="preto">Preto (#000000)</option>
+              </optgroup>
+                  </select>
+                </div>
+                <div class="col-12 col-sm-5">
+                  <label for="pgText" class="form-label small fw-bold mb-1">Rótulo</label>
+                  <input type="text" id="pgText" class="form-control form-control-sm" value="Salvar Alterações">
+                </div>
+              </div>
+
+              <div class="row g-2">
+                <div class="col-12 col-sm-7">
+                  <label for="pgStyle" class="form-label small fw-bold mb-1">Estilo</label>
+                  <select id="pgStyle" class="form-select form-select-sm">
+                    <option value="solid" selected>Sólido (.btn-*)</option>
+                    <option value="outline">Outline (.btn-outline-*)</option>
+                    <option value="gradient">Gradiente (.btn.bg-gradient-*)</option>
+                    <option value="soft">Sutil / Soft (.bg-opacity-10 + .border-*)</option>
+                    <option value="app">Botão de App (.btn-app.btn-*)</option>
+                  </select>
+                </div>
+                <div class="col-12 col-sm-5">
+                  <label for="pgSize" class="form-label small fw-bold mb-1">Tamanho</label>
+                  <select id="pgSize" class="form-select form-select-sm">
+                    <option value="btn-sm">Pequeno (btn-sm)</option>
+                    <option value="" selected>Padrão</option>
+                    <option value="btn-lg">Grande (btn-lg)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-3 pt-1">
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="optPill">
+                  <label class="form-check-label small" for="optPill"><code>.rounded-pill</code></label>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="optIcon" checked>
+                  <label class="form-check-label small" for="optIcon">Ícone SVG</label>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="optBadge">
+                  <label class="form-check-label small" for="optBadge">Badge</label>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="optLoading">
+                  <label class="form-check-label small" for="optLoading">Spinner</label>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="optDisabled">
+                  <label class="form-check-label small" for="optDisabled">Disabled</label>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="optBlock">
+                  <label class="form-check-label small" for="optBlock"><code>.w-100</code></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-7 d-flex flex-column gap-3">
+          <div class="card shadow-sm">
+            <div class="card-header fw-bold">Pré-visualização ao Vivo</div>
+            <div class="card-body py-4 d-flex align-items-center justify-content-center" id="pgPreview"></div>
+          </div>
+
+          <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center py-2">
+              <span class="small fw-bold text-body-secondary">Código HTML gerado</span>
+              <button type="button" id="copyPgHtml" class="btn btn-sm btn-outline-secondary py-0">Copiar HTML</button>
+            </div>
+            <div class="card-body p-2">
+              <pre id="pgCode" class="code-box p-3 rounded-1 mb-0"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. VARIANTES, TAMANHOS E ESTADOS
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-teal">2</span>
+        <h2 class="h4 fw-bold mb-0">Variantes, Tamanhos e Estados</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Sólidos, Outline e Gradientes</div>
+            <div class="card-body d-flex flex-column gap-3">
+              <div>
+                <div class="small fw-bold text-body-secondary mb-2">Sólidos (<code>.btn-*</code>)</div>
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="button" class="btn btn-teal btn-sm">Teal</button>
+                  <button type="button" class="btn btn-indigo btn-sm">Indigo</button>
+                  <button type="button" class="btn btn-orange btn-sm">Orange</button>
+                  <button type="button" class="btn btn-navy btn-sm">Navy</button>
+                  <button type="button" class="btn btn-azul-royal-vivo btn-sm">Azul Royal</button>
+                  <button type="button" class="btn btn-verde-floresta-claro btn-sm">Verde Floresta</button>
+                  <button type="button" class="btn btn-coral-vibrante btn-sm">Coral Vibrante</button>
+                  <button type="button" class="btn btn-amarelo-ambar btn-sm">Amarelo Âmbar</button>
+                </div>
+              </div>
+              <div>
+                <div class="small fw-bold text-body-secondary mb-2">Outline (<code>.btn-outline-*</code>)</div>
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="button" class="btn btn-outline-teal btn-sm">Teal</button>
+                  <button type="button" class="btn btn-outline-indigo btn-sm">Indigo</button>
+                  <button type="button" class="btn btn-outline-orange btn-sm">Orange</button>
+                  <button type="button" class="btn btn-outline-navy btn-sm">Navy</button>
+                  <button type="button" class="btn btn-outline-azul-royal-vivo btn-sm">Azul Royal</button>
+                  <button type="button" class="btn btn-outline-verde-floresta-claro btn-sm">Verde Floresta</button>
+                  <button type="button" class="btn btn-outline-carmesim-classico btn-sm">Carmesim</button>
+                  <button type="button" class="btn btn-outline-roxo-ametista btn-sm">Ametista</button>
+                </div>
+              </div>
+              <div>
+                <div class="small fw-bold text-body-secondary mb-2">Gradientes (<code>.btn.bg-gradient-*</code>)</div>
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="button" class="btn bg-gradient-teal btn-sm">Teal</button>
+                  <button type="button" class="btn bg-gradient-indigo btn-sm">Indigo</button>
+                  <button type="button" class="btn bg-gradient-fuchsia btn-sm">Fuchsia</button>
+                  <button type="button" class="btn bg-gradient-azul-marinho-profundo btn-sm">Marinho</button>
+                  <button type="button" class="btn bg-gradient-roxo-real btn-sm">Roxo Real</button>
+                  <button type="button" class="btn bg-gradient-rosa-choque btn-sm">Rosa Choque</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Tamanhos, Loading Interativo e Estados</div>
+            <div class="card-body d-flex flex-column gap-3">
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <button type="button" class="btn btn-azul-royal-vivo btn-sm">Pequeno (sm)</button>
+                <button type="button" class="btn btn-azul-royal-vivo">Padrão</button>
+                <button type="button" class="btn btn-azul-royal-vivo btn-lg">Grande (lg)</button>
+                <button type="button" class="btn btn-teal rounded-pill">Pill</button>
+              </div>
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <button type="button" class="btn btn-verde-floresta-claro btn-sm active">Estado .active</button>
+                <button type="button" class="btn btn-outline-roxo-real btn-sm active">Outline .active</button>
+                <button type="button" class="btn btn-orange btn-sm" disabled>Disabled</button>
+                <button type="button" class="btn btn-outline-carmesim-classico btn-sm" disabled>Outline Disabled</button>
+              </div>
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <button type="button" class="btn btn-indigo btn-sm sim-load" data-label="Simular Envio">
+                  Simular Envio
+                </button>
+                <button type="button" class="btn btn-teal btn-sm" disabled>
+                  <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+                  Processando...
+                </button>
+                <button type="button" class="btn btn-outline-navy btn-sm" disabled>
+                  <span class="spinner-grow spinner-grow-sm me-1" aria-hidden="true"></span>
+                  Sincronizando
+                </button>
+              </div>
+              <div class="d-grid gap-2">
+                <button type="button" class="btn bg-gradient-azul-royal-vivo btn-sm">Botão em Bloco (.d-grid)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. BUTTON GROUPS, SPLIT DROPDOWNS E TOOLBARS
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-orange">3</span>
+        <h2 class="h4 fw-bold mb-0">Grupos, Split Dropdowns e Barras de Ferramentas</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Split Dropdowns Coloridos</div>
+            <div class="card-body d-flex flex-wrap gap-2 align-items-start">
+              <div class="btn-group btn-group-sm">
+                <button type="button" class="btn btn-teal">Exportar</button>
+                <button type="button" class="btn btn-teal dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false">
+                  <span class="visually-hidden">Abrir opções</span>
+                </button>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#" onclick="return false;">Exportar CSV</a></li>
+                  <li><a class="dropdown-item" href="#" onclick="return false;">Exportar XLSX</a></li>
+                  <li><a class="dropdown-item" href="#" onclick="return false;">Exportar PDF</a></li>
+                </ul>
+              </div>
+
+              <div class="btn-group btn-group-sm">
+                <button type="button" class="btn btn-indigo">Publicar</button>
+                <button type="button" class="btn btn-indigo dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false">
+                  <span class="visually-hidden">Abrir opções</span>
+                </button>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#" onclick="return false;">Publicar agora</a></li>
+                  <li><a class="dropdown-item" href="#" onclick="return false;">Agendar publicação</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="#" onclick="return false;">Salvar rascunho</a></li>
+                </ul>
+              </div>
+
+              <div class="btn-group btn-group-sm">
+                <button type="button" class="btn btn-outline-navy">Ações</button>
+                <button type="button" class="btn btn-outline-navy dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false">
+                  <span class="visually-hidden">Abrir opções</span>
+                </button>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#" onclick="return false;">Duplicar</a></li>
+                  <li><a class="dropdown-item" href="#" onclick="return false;">Arquivar</a></li>
+                </ul>
+              </div>
+
+              <div class="btn-group btn-group-sm">
+                <button type="button" class="btn btn-carmesim-classico">Excluir</button>
+                <button type="button" class="btn btn-carmesim-classico dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false">
+                  <span class="visually-hidden">Abrir opções</span>
+                </button>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#" onclick="return false;">Mover para lixeira</a></li>
+                  <li><a class="dropdown-item text-carmesim-classico" href="#" onclick="return false;">Excluir permanentemente</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Toolbar, Grupos Segmentados e Toggles</div>
+            <div class="card-body d-flex flex-column gap-3">
+              <div class="btn-toolbar gap-2" role="toolbar">
+                <div class="btn-group btn-group-sm" role="group">
+                  <button type="button" class="btn btn-navy">1</button>
+                  <button type="button" class="btn btn-navy active">2</button>
+                  <button type="button" class="btn btn-navy">3</button>
+                </div>
+                <div class="btn-group btn-group-sm" role="group">
+                  <button type="button" class="btn btn-outline-teal">Dia</button>
+                  <button type="button" class="btn btn-outline-teal active">Semana</button>
+                  <button type="button" class="btn btn-outline-teal">Mês</button>
+                </div>
+              </div>
+
+              <div class="btn-group btn-group-sm" role="group" aria-label="Visualização">
+                <input type="radio" class="btn-check" name="viewMode" id="vm1" checked>
+                <label class="btn btn-outline-roxo-real" for="vm1">Grade</label>
+                <input type="radio" class="btn-check" name="viewMode" id="vm2">
+                <label class="btn btn-outline-roxo-real" for="vm2">Lista</label>
+                <input type="radio" class="btn-check" name="viewMode" id="vm3">
+                <label class="btn btn-outline-roxo-real" for="vm3">Kanban</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. BOTÕES DE APLICATIVO ADMINLTE (.btn-app) & data-lte-primary
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-roxo-real">4</span>
+        <h2 class="h4 fw-bold mb-0">Botões de Aplicativo (<code>.btn-app</code>) &amp; Escopo <code>data-lte-primary</code></h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-7">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">AdminLTE <code>.btn-app</code> (Sólidos e Outline)</div>
+            <div class="card-body d-flex flex-wrap">
+              <a class="btn btn-app btn-teal" href="#" onclick="return false;"><span class="badge text-bg-amarelo-ambar">12</span><span class="btn-app-icon">📊</span> Relatórios</a>
+              <a class="btn btn-app btn-indigo" href="#" onclick="return false;"><span class="badge text-bg-turquesa-neon">4</span><span class="btn-app-icon">🔔</span> Alertas</a>
+              <a class="btn btn-app btn-navy" href="#" onclick="return false;"><span class="btn-app-icon">🛡️</span> Auditoria</a>
+              <a class="btn btn-app btn-orange" href="#" onclick="return false;"><span class="badge text-bg-white">9</span><span class="btn-app-icon">📦</span> Estoque</a>
+              <a class="btn btn-app btn-coral-vibrante" href="#" onclick="return false;"><span class="btn-app-icon">🔥</span> Incidentes</a>
+              <a class="btn btn-app btn-outline-azul-royal-vivo" href="#" onclick="return false;"><span class="btn-app-icon">☁️</span> Deploy</a>
+              <a class="btn btn-app btn-outline-verde-floresta-claro" href="#" onclick="return false;"><span class="btn-app-icon">✅</span> Aprovar</a>
+              <a class="btn btn-app btn-outline-fuchsia" href="#" onclick="return false;"><span class="btn-app-icon">🎨</span> Temas</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Botões <code>.btn-primary</code> via <code>data-lte-primary</code></div>
+            <div class="card-body d-flex flex-column gap-2">
+              <div class="d-flex align-items-center justify-content-between p-2 rounded border" data-lte-primary="teal">
+                <code class="small">data-lte-primary="teal"</code>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-primary btn-sm">Primary</button>
+                  <button type="button" class="btn btn-outline-primary btn-sm">Outline</button>
+                </div>
+              </div>
+              <div class="d-flex align-items-center justify-content-between p-2 rounded border" data-lte-primary="roxo-ametista">
+                <code class="small">data-lte-primary="roxo-ametista"</code>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-primary btn-sm">Primary</button>
+                  <button type="button" class="btn btn-outline-primary btn-sm">Outline</button>
+                </div>
+              </div>
+              <div class="d-flex align-items-center justify-content-between p-2 rounded border" data-lte-primary="coral-vibrante">
+                <code class="small">data-lte-primary="coral-vibrante"</code>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-primary btn-sm">Primary</button>
+                  <button type="button" class="btn btn-outline-primary btn-sm">Outline</button>
+                </div>
+              </div>
+              <div class="d-flex align-items-center justify-content-between p-2 rounded border" data-lte-primary="amarelo-ambar">
+                <code class="small">data-lte-primary="amarelo-ambar"</code>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-primary btn-sm">Primary</button>
+                  <button type="button" class="btn btn-outline-primary btn-sm">Outline</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. GALERIA COMPLETA DAS 83 CORES EM BUTTONS
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="section-num text-bg-rosa-choque">5</span>
+          <h2 class="h4 fw-bold mb-0">Galeria das 83 Cores em Buttons</h2>
+        </div>
+        <span class="small text-body-secondary">Clique em qualquer botão para copiar sua classe</span>
+      </div>
+
+      <div class="row g-2 align-items-center mb-3">
+        <div class="col-12 col-md-4">
+          <input type="search" id="galSearch" class="form-control form-control-sm" placeholder="Filtrar por nome, grupo ou HEX (ex: navy, lime, coral)...">
+        </div>
+        <div class="col-12 col-md-8 d-flex flex-wrap gap-1">
+          <button type="button" class="btn btn-sm btn-dark gal-filter active" data-group="all">Todas (83)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="lte4">AdminLTE v4 (14)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="lte3">AdminLTE 3 (14)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-vermelhos">Vermelhos (6)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-laranjas">Laranjas (6)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-amarelos">Amarelos (3)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-verdes">Verdes (7)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-verde-agua">Verde-água / Teal (3)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-cianos">Cianos (4)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-azuis">Azuis (8)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-indigos-e-roxos">Índigos e Roxos (6)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-rosas-e-magentas">Rosas e Magentas (4)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-neutros">Neutros / Escala de Cinza (8)</button>
+        </div>
+      </div>
+
+      <div class="row g-3" id="galleryGrid">
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Orange orange #c84e10 AdminLTE v4" data-slug="orange">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Orange</span>
+                <span class="font-monospace small text-body-secondary">#c84e10</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-orange btn-sm" data-copy="btn btn-orange" title="Copiar .btn-orange">Sólido</button>
+                <button type="button" class="btn btn-outline-orange btn-sm" data-copy="btn btn-outline-orange" title="Copiar .btn-outline-orange">Outline</button>
+                <button type="button" class="btn bg-gradient-orange btn-sm" data-copy="btn bg-gradient-orange" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-orange</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Amber amber #a56710 AdminLTE v4" data-slug="amber">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Amber</span>
+                <span class="font-monospace small text-body-secondary">#a56710</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-amber btn-sm" data-copy="btn btn-amber" title="Copiar .btn-amber">Sólido</button>
+                <button type="button" class="btn btn-outline-amber btn-sm" data-copy="btn btn-outline-amber" title="Copiar .btn-outline-amber">Outline</button>
+                <button type="button" class="btn bg-gradient-amber btn-sm" data-copy="btn bg-gradient-amber" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-amber</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Olive olive #5f7f0f AdminLTE v4" data-slug="olive">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Olive</span>
+                <span class="font-monospace small text-body-secondary">#5f7f0f</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-olive btn-sm" data-copy="btn btn-olive" title="Copiar .btn-olive">Sólido</button>
+                <button type="button" class="btn btn-outline-olive btn-sm" data-copy="btn btn-outline-olive" title="Copiar .btn-outline-olive">Outline</button>
+                <button type="button" class="btn bg-gradient-olive btn-sm" data-copy="btn bg-gradient-olive" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-olive</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Teal teal #12827d AdminLTE v4" data-slug="teal">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Teal</span>
+                <span class="font-monospace small text-body-secondary">#12827d</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-teal btn-sm" data-copy="btn btn-teal" title="Copiar .btn-teal">Sólido</button>
+                <button type="button" class="btn btn-outline-teal btn-sm" data-copy="btn btn-outline-teal" title="Copiar .btn-outline-teal">Outline</button>
+                <button type="button" class="btn bg-gradient-teal btn-sm" data-copy="btn bg-gradient-teal" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-teal</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Sky sky #127caf AdminLTE v4" data-slug="sky">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Sky</span>
+                <span class="font-monospace small text-body-secondary">#127caf</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-sky btn-sm" data-copy="btn btn-sky" title="Copiar .btn-sky">Sólido</button>
+                <button type="button" class="btn btn-outline-sky btn-sm" data-copy="btn btn-outline-sky" title="Copiar .btn-outline-sky">Outline</button>
+                <button type="button" class="btn bg-gradient-sky btn-sm" data-copy="btn bg-gradient-sky" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-sky</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Indigo indigo #6f60ea AdminLTE v4" data-slug="indigo">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Indigo</span>
+                <span class="font-monospace small text-body-secondary">#6f60ea</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-indigo btn-sm" data-copy="btn btn-indigo" title="Copiar .btn-indigo">Sólido</button>
+                <button type="button" class="btn btn-outline-indigo btn-sm" data-copy="btn btn-outline-indigo" title="Copiar .btn-outline-indigo">Outline</button>
+                <button type="button" class="btn bg-gradient-indigo btn-sm" data-copy="btn bg-gradient-indigo" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-indigo</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Violet violet #9553db AdminLTE v4" data-slug="violet">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Violet</span>
+                <span class="font-monospace small text-body-secondary">#9553db</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-violet btn-sm" data-copy="btn btn-violet" title="Copiar .btn-violet">Sólido</button>
+                <button type="button" class="btn btn-outline-violet btn-sm" data-copy="btn btn-outline-violet" title="Copiar .btn-outline-violet">Outline</button>
+                <button type="button" class="btn bg-gradient-violet btn-sm" data-copy="btn bg-gradient-violet" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-violet</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Fuchsia fuchsia #b347be AdminLTE v4" data-slug="fuchsia">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Fuchsia</span>
+                <span class="font-monospace small text-body-secondary">#b347be</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-fuchsia btn-sm" data-copy="btn btn-fuchsia" title="Copiar .btn-fuchsia">Sólido</button>
+                <button type="button" class="btn btn-outline-fuchsia btn-sm" data-copy="btn btn-outline-fuchsia" title="Copiar .btn-outline-fuchsia">Outline</button>
+                <button type="button" class="btn bg-gradient-fuchsia btn-sm" data-copy="btn bg-gradient-fuchsia" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-fuchsia</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Pink pink #cd388d AdminLTE v4" data-slug="pink">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Pink</span>
+                <span class="font-monospace small text-body-secondary">#cd388d</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-pink btn-sm" data-copy="btn btn-pink" title="Copiar .btn-pink">Sólido</button>
+                <button type="button" class="btn btn-outline-pink btn-sm" data-copy="btn btn-outline-pink" title="Copiar .btn-outline-pink">Outline</button>
+                <button type="button" class="btn bg-gradient-pink btn-sm" data-copy="btn bg-gradient-pink" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-pink</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Navy navy #1d2d4c AdminLTE v4" data-slug="navy">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Navy</span>
+                <span class="font-monospace small text-body-secondary">#1d2d4c</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-navy btn-sm" data-copy="btn btn-navy" title="Copiar .btn-navy">Sólido</button>
+                <button type="button" class="btn btn-outline-navy btn-sm" data-copy="btn btn-outline-navy" title="Copiar .btn-outline-navy">Outline</button>
+                <button type="button" class="btn bg-gradient-navy btn-sm" data-copy="btn bg-gradient-navy" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-navy</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Steel steel #3a4860 AdminLTE v4" data-slug="steel">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Steel</span>
+                <span class="font-monospace small text-body-secondary">#3a4860</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-steel btn-sm" data-copy="btn btn-steel" title="Copiar .btn-steel">Sólido</button>
+                <button type="button" class="btn btn-outline-steel btn-sm" data-copy="btn btn-outline-steel" title="Copiar .btn-outline-steel">Outline</button>
+                <button type="button" class="btn bg-gradient-steel btn-sm" data-copy="btn bg-gradient-steel" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-steel</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Slate slate #566577 AdminLTE v4" data-slug="slate">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Slate</span>
+                <span class="font-monospace small text-body-secondary">#566577</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-slate btn-sm" data-copy="btn btn-slate" title="Copiar .btn-slate">Sólido</button>
+                <button type="button" class="btn btn-outline-slate btn-sm" data-copy="btn btn-outline-slate" title="Copiar .btn-outline-slate">Outline</button>
+                <button type="button" class="btn bg-gradient-slate btn-sm" data-copy="btn bg-gradient-slate" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-slate</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Graphite graphite #32363c AdminLTE v4" data-slug="graphite">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Graphite</span>
+                <span class="font-monospace small text-body-secondary">#32363c</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-graphite btn-sm" data-copy="btn btn-graphite" title="Copiar .btn-graphite">Sólido</button>
+                <button type="button" class="btn btn-outline-graphite btn-sm" data-copy="btn btn-outline-graphite" title="Copiar .btn-outline-graphite">Outline</button>
+                <button type="button" class="btn bg-gradient-graphite btn-sm" data-copy="btn bg-gradient-graphite" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-graphite</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte4" data-search="Midnight midnight #1e1d2d AdminLTE v4" data-slug="midnight">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Midnight</span>
+                <span class="font-monospace small text-body-secondary">#1e1d2d</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-midnight btn-sm" data-copy="btn btn-midnight" title="Copiar .btn-midnight">Sólido</button>
+                <button type="button" class="btn btn-outline-midnight btn-sm" data-copy="btn btn-outline-midnight" title="Copiar .btn-outline-midnight">Outline</button>
+                <button type="button" class="btn bg-gradient-midnight btn-sm" data-copy="btn bg-gradient-midnight" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-midnight</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Lightblue lightblue #3c8dbc AdminLTE 3" data-slug="lightblue">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Lightblue</span>
+                <span class="font-monospace small text-body-secondary">#3c8dbc</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-lightblue btn-sm" data-copy="btn btn-lightblue" title="Copiar .btn-lightblue">Sólido</button>
+                <button type="button" class="btn btn-outline-lightblue btn-sm" data-copy="btn btn-outline-lightblue" title="Copiar .btn-outline-lightblue">Outline</button>
+                <button type="button" class="btn bg-gradient-lightblue btn-sm" data-copy="btn bg-gradient-lightblue" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-lightblue</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Lime lime #01ff70 AdminLTE 3" data-slug="lime">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Lime</span>
+                <span class="font-monospace small text-body-secondary">#01ff70</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-lime btn-sm" data-copy="btn btn-lime" title="Copiar .btn-lime">Sólido</button>
+                <button type="button" class="btn btn-outline-lime btn-sm" data-copy="btn btn-outline-lime" title="Copiar .btn-outline-lime">Outline</button>
+                <button type="button" class="btn bg-gradient-lime btn-sm" data-copy="btn bg-gradient-lime" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-lime</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Maroon maroon #d81b60 AdminLTE 3" data-slug="maroon">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Maroon</span>
+                <span class="font-monospace small text-body-secondary">#d81b60</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-maroon btn-sm" data-copy="btn btn-maroon" title="Copiar .btn-maroon">Sólido</button>
+                <button type="button" class="btn btn-outline-maroon btn-sm" data-copy="btn btn-outline-maroon" title="Copiar .btn-outline-maroon">Outline</button>
+                <button type="button" class="btn bg-gradient-maroon btn-sm" data-copy="btn bg-gradient-maroon" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-maroon</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Blue blue #007bff AdminLTE 3" data-slug="blue">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Blue</span>
+                <span class="font-monospace small text-body-secondary">#007bff</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-blue btn-sm" data-copy="btn btn-blue" title="Copiar .btn-blue">Sólido</button>
+                <button type="button" class="btn btn-outline-blue btn-sm" data-copy="btn btn-outline-blue" title="Copiar .btn-outline-blue">Outline</button>
+                <button type="button" class="btn bg-gradient-blue btn-sm" data-copy="btn bg-gradient-blue" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-blue</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Purple purple #6f42c1 AdminLTE 3" data-slug="purple">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Purple</span>
+                <span class="font-monospace small text-body-secondary">#6f42c1</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-purple btn-sm" data-copy="btn btn-purple" title="Copiar .btn-purple">Sólido</button>
+                <button type="button" class="btn btn-outline-purple btn-sm" data-copy="btn btn-outline-purple" title="Copiar .btn-outline-purple">Outline</button>
+                <button type="button" class="btn bg-gradient-purple btn-sm" data-copy="btn bg-gradient-purple" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-purple</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Red red #dc3545 AdminLTE 3" data-slug="red">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Red</span>
+                <span class="font-monospace small text-body-secondary">#dc3545</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-red btn-sm" data-copy="btn btn-red" title="Copiar .btn-red">Sólido</button>
+                <button type="button" class="btn btn-outline-red btn-sm" data-copy="btn btn-outline-red" title="Copiar .btn-outline-red">Outline</button>
+                <button type="button" class="btn bg-gradient-red btn-sm" data-copy="btn bg-gradient-red" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-red</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Yellow yellow #ffc107 AdminLTE 3" data-slug="yellow">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Yellow</span>
+                <span class="font-monospace small text-body-secondary">#ffc107</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-yellow btn-sm" data-copy="btn btn-yellow" title="Copiar .btn-yellow">Sólido</button>
+                <button type="button" class="btn btn-outline-yellow btn-sm" data-copy="btn btn-outline-yellow" title="Copiar .btn-outline-yellow">Outline</button>
+                <button type="button" class="btn bg-gradient-yellow btn-sm" data-copy="btn bg-gradient-yellow" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-yellow</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Green green #28a745 AdminLTE 3" data-slug="green">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Green</span>
+                <span class="font-monospace small text-body-secondary">#28a745</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-green btn-sm" data-copy="btn btn-green" title="Copiar .btn-green">Sólido</button>
+                <button type="button" class="btn btn-outline-green btn-sm" data-copy="btn btn-outline-green" title="Copiar .btn-outline-green">Outline</button>
+                <button type="button" class="btn bg-gradient-green btn-sm" data-copy="btn bg-gradient-green" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-green</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Cyan cyan #17a2b8 AdminLTE 3" data-slug="cyan">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Cyan</span>
+                <span class="font-monospace small text-body-secondary">#17a2b8</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-cyan btn-sm" data-copy="btn btn-cyan" title="Copiar .btn-cyan">Sólido</button>
+                <button type="button" class="btn btn-outline-cyan btn-sm" data-copy="btn btn-outline-cyan" title="Copiar .btn-outline-cyan">Outline</button>
+                <button type="button" class="btn bg-gradient-cyan btn-sm" data-copy="btn bg-gradient-cyan" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-cyan</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Gray gray #6c757d AdminLTE 3" data-slug="gray">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Gray</span>
+                <span class="font-monospace small text-body-secondary">#6c757d</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-gray btn-sm" data-copy="btn btn-gray" title="Copiar .btn-gray">Sólido</button>
+                <button type="button" class="btn btn-outline-gray btn-sm" data-copy="btn btn-outline-gray" title="Copiar .btn-outline-gray">Outline</button>
+                <button type="button" class="btn bg-gradient-gray btn-sm" data-copy="btn bg-gradient-gray" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-gray</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Gray Dark gray-dark #343a40 AdminLTE 3" data-slug="gray-dark">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Gray Dark</span>
+                <span class="font-monospace small text-body-secondary">#343a40</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-gray-dark btn-sm" data-copy="btn btn-gray-dark" title="Copiar .btn-gray-dark">Sólido</button>
+                <button type="button" class="btn btn-outline-gray-dark btn-sm" data-copy="btn btn-outline-gray-dark" title="Copiar .btn-outline-gray-dark">Outline</button>
+                <button type="button" class="btn bg-gradient-gray-dark btn-sm" data-copy="btn bg-gradient-gray-dark" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-gray-dark</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Gray Light gray-light #f2f4f5 AdminLTE 3" data-slug="gray-light">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Gray Light</span>
+                <span class="font-monospace small text-body-secondary">#f2f4f5</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-gray-light btn-sm" data-copy="btn btn-gray-light" title="Copiar .btn-gray-light">Sólido</button>
+                <button type="button" class="btn btn-outline-gray-light btn-sm" data-copy="btn btn-outline-gray-light" title="Copiar .btn-outline-gray-light">Outline</button>
+                <button type="button" class="btn bg-gradient-gray-light btn-sm" data-copy="btn bg-gradient-gray-light" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-gray-light</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="White white #ffffff AdminLTE 3" data-slug="white">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">White</span>
+                <span class="font-monospace small text-body-secondary">#ffffff</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-white border btn-sm" data-copy="btn btn-white" title="Copiar .btn-white">Sólido</button>
+                <button type="button" class="btn btn-outline-white btn-sm" data-copy="btn btn-outline-white" title="Copiar .btn-outline-white">Outline</button>
+                <button type="button" class="btn bg-gradient-white border btn-sm" data-copy="btn bg-gradient-white border" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-white</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="lte3" data-search="Black black #000000 AdminLTE 3" data-slug="black">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Black</span>
+                <span class="font-monospace small text-body-secondary">#000000</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-black btn-sm" data-copy="btn btn-black" title="Copiar .btn-black">Sólido</button>
+                <button type="button" class="btn btn-outline-black btn-sm" data-copy="btn btn-outline-black" title="Copiar .btn-outline-black">Outline</button>
+                <button type="button" class="btn btn-black btn-sm" data-copy="btn btn-black" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-black</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Coral Vibrante coral-vibrante #ff7851 Vermelhos" data-slug="coral-vibrante">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Coral Vibrante</span>
+                <span class="font-monospace small text-body-secondary">#ff7851</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-coral-vibrante btn-sm" data-copy="btn btn-coral-vibrante" title="Copiar .btn-coral-vibrante">Sólido</button>
+                <button type="button" class="btn btn-outline-coral-vibrante btn-sm" data-copy="btn btn-outline-coral-vibrante" title="Copiar .btn-outline-coral-vibrante">Outline</button>
+                <button type="button" class="btn bg-gradient-coral-vibrante btn-sm" data-copy="btn bg-gradient-coral-vibrante" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-coral-vibrante</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Coral Rosado coral-rosado #eb6864 Vermelhos" data-slug="coral-rosado">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Coral Rosado</span>
+                <span class="font-monospace small text-body-secondary">#eb6864</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-coral-rosado btn-sm" data-copy="btn btn-coral-rosado" title="Copiar .btn-coral-rosado">Sólido</button>
+                <button type="button" class="btn btn-outline-coral-rosado btn-sm" data-copy="btn btn-outline-coral-rosado" title="Copiar .btn-outline-coral-rosado">Outline</button>
+                <button type="button" class="btn bg-gradient-coral-rosado btn-sm" data-copy="btn bg-gradient-coral-rosado" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-coral-rosado</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Vermelho Tomate vermelho-tomate #ff4136 Vermelhos" data-slug="vermelho-tomate">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Vermelho Tomate</span>
+                <span class="font-monospace small text-body-secondary">#ff4136</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-vermelho-tomate btn-sm" data-copy="btn btn-vermelho-tomate" title="Copiar .btn-vermelho-tomate">Sólido</button>
+                <button type="button" class="btn btn-outline-vermelho-tomate btn-sm" data-copy="btn btn-outline-vermelho-tomate" title="Copiar .btn-outline-vermelho-tomate">Outline</button>
+                <button type="button" class="btn bg-gradient-vermelho-tomate btn-sm" data-copy="btn bg-gradient-vermelho-tomate" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-vermelho-tomate</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Carmesim Clássico carmesim-classico #dc3545 Vermelhos" data-slug="carmesim-classico">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Carmesim Clássico</span>
+                <span class="font-monospace small text-body-secondary">#dc3545</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-carmesim-classico btn-sm" data-copy="btn btn-carmesim-classico" title="Copiar .btn-carmesim-classico">Sólido</button>
+                <button type="button" class="btn btn-outline-carmesim-classico btn-sm" data-copy="btn btn-outline-carmesim-classico" title="Copiar .btn-outline-carmesim-classico">Outline</button>
+                <button type="button" class="btn bg-gradient-carmesim-classico btn-sm" data-copy="btn bg-gradient-carmesim-classico" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-carmesim-classico</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Vermelho Cinábrio vermelho-cinabrio #df382c Vermelhos" data-slug="vermelho-cinabrio">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Vermelho Cinábrio</span>
+                <span class="font-monospace small text-body-secondary">#df382c</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-vermelho-cinabrio btn-sm" data-copy="btn btn-vermelho-cinabrio" title="Copiar .btn-vermelho-cinabrio">Sólido</button>
+                <button type="button" class="btn btn-outline-vermelho-cinabrio btn-sm" data-copy="btn btn-outline-vermelho-cinabrio" title="Copiar .btn-outline-vermelho-cinabrio">Outline</button>
+                <button type="button" class="btn bg-gradient-vermelho-cinabrio btn-sm" data-copy="btn bg-gradient-vermelho-cinabrio" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-vermelho-cinabrio</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Vermelho Sangue vermelho-sangue #cc0000 Vermelhos" data-slug="vermelho-sangue">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Vermelho Sangue</span>
+                <span class="font-monospace small text-body-secondary">#cc0000</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-vermelho-sangue btn-sm" data-copy="btn btn-vermelho-sangue" title="Copiar .btn-vermelho-sangue">Sólido</button>
+                <button type="button" class="btn btn-outline-vermelho-sangue btn-sm" data-copy="btn btn-outline-vermelho-sangue" title="Copiar .btn-outline-vermelho-sangue">Outline</button>
+                <button type="button" class="btn bg-gradient-vermelho-sangue btn-sm" data-copy="btn bg-gradient-vermelho-sangue" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-vermelho-sangue</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Damasco Dourado damasco-dourado #f0ad4e Laranjas" data-slug="damasco-dourado">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Damasco Dourado</span>
+                <span class="font-monospace small text-body-secondary">#f0ad4e</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-damasco-dourado btn-sm" data-copy="btn btn-damasco-dourado" title="Copiar .btn-damasco-dourado">Sólido</button>
+                <button type="button" class="btn btn-outline-damasco-dourado btn-sm" data-copy="btn btn-outline-damasco-dourado" title="Copiar .btn-outline-damasco-dourado">Outline</button>
+                <button type="button" class="btn bg-gradient-damasco-dourado btn-sm" data-copy="btn bg-gradient-damasco-dourado" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-damasco-dourado</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Vibrante laranja-vibrante #fd7e14 Laranjas" data-slug="laranja-vibrante">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Laranja Vibrante</span>
+                <span class="font-monospace small text-body-secondary">#fd7e14</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-laranja-vibrante btn-sm" data-copy="btn btn-laranja-vibrante" title="Copiar .btn-laranja-vibrante">Sólido</button>
+                <button type="button" class="btn btn-outline-laranja-vibrante btn-sm" data-copy="btn btn-outline-laranja-vibrante" title="Copiar .btn-outline-laranja-vibrante">Outline</button>
+                <button type="button" class="btn bg-gradient-laranja-vibrante btn-sm" data-copy="btn bg-gradient-laranja-vibrante" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-laranja-vibrante</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Chama laranja-chama #e95420 Laranjas" data-slug="laranja-chama">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Laranja Chama</span>
+                <span class="font-monospace small text-body-secondary">#e95420</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-laranja-chama btn-sm" data-copy="btn btn-laranja-chama" title="Copiar .btn-laranja-chama">Sólido</button>
+                <button type="button" class="btn btn-outline-laranja-chama btn-sm" data-copy="btn btn-outline-laranja-chama" title="Copiar .btn-outline-laranja-chama">Outline</button>
+                <button type="button" class="btn bg-gradient-laranja-chama btn-sm" data-copy="btn bg-gradient-laranja-chama" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-laranja-chama</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Âmbar laranja-ambar #ff9800 Laranjas" data-slug="laranja-ambar">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Laranja Âmbar</span>
+                <span class="font-monospace small text-body-secondary">#ff9800</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-laranja-ambar btn-sm" data-copy="btn btn-laranja-ambar" title="Copiar .btn-laranja-ambar">Sólido</button>
+                <button type="button" class="btn btn-outline-laranja-ambar btn-sm" data-copy="btn btn-outline-laranja-ambar" title="Copiar .btn-outline-laranja-ambar">Outline</button>
+                <button type="button" class="btn bg-gradient-laranja-ambar btn-sm" data-copy="btn bg-gradient-laranja-ambar" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-laranja-ambar</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Terracota laranja-terracota #df6919 Laranjas" data-slug="laranja-terracota">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Laranja Terracota</span>
+                <span class="font-monospace small text-body-secondary">#df6919</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-laranja-terracota btn-sm" data-copy="btn btn-laranja-terracota" title="Copiar .btn-laranja-terracota">Sólido</button>
+                <button type="button" class="btn btn-outline-laranja-terracota btn-sm" data-copy="btn btn-outline-laranja-terracota" title="Copiar .btn-outline-laranja-terracota">Outline</button>
+                <button type="button" class="btn bg-gradient-laranja-terracota btn-sm" data-copy="btn bg-gradient-laranja-terracota" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-laranja-terracota</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Ocre laranja-ocre #d9831f Laranjas" data-slug="laranja-ocre">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Laranja Ocre</span>
+                <span class="font-monospace small text-body-secondary">#d9831f</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-laranja-ocre btn-sm" data-copy="btn btn-laranja-ocre" title="Copiar .btn-laranja-ocre">Sólido</button>
+                <button type="button" class="btn btn-outline-laranja-ocre btn-sm" data-copy="btn btn-outline-laranja-ocre" title="Copiar .btn-outline-laranja-ocre">Outline</button>
+                <button type="button" class="btn bg-gradient-laranja-ocre btn-sm" data-copy="btn bg-gradient-laranja-ocre" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-laranja-ocre</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-amarelos" data-search="Amarelo Limão amarelo-limao #f5e625 Amarelos" data-slug="amarelo-limao">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Amarelo Limão</span>
+                <span class="font-monospace small text-body-secondary">#f5e625</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-amarelo-limao btn-sm" data-copy="btn btn-amarelo-limao" title="Copiar .btn-amarelo-limao">Sólido</button>
+                <button type="button" class="btn btn-outline-amarelo-limao btn-sm" data-copy="btn btn-outline-amarelo-limao" title="Copiar .btn-outline-amarelo-limao">Outline</button>
+                <button type="button" class="btn bg-gradient-amarelo-limao btn-sm" data-copy="btn bg-gradient-amarelo-limao" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-amarelo-limao</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-amarelos" data-search="Amarelo Âmbar amarelo-ambar #ffc107 Amarelos" data-slug="amarelo-ambar">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Amarelo Âmbar</span>
+                <span class="font-monospace small text-body-secondary">#ffc107</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-amarelo-ambar btn-sm" data-copy="btn btn-amarelo-ambar" title="Copiar .btn-amarelo-ambar">Sólido</button>
+                <button type="button" class="btn btn-outline-amarelo-ambar btn-sm" data-copy="btn btn-outline-amarelo-ambar" title="Copiar .btn-outline-amarelo-ambar">Outline</button>
+                <button type="button" class="btn bg-gradient-amarelo-ambar btn-sm" data-copy="btn bg-gradient-amarelo-ambar" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-amarelo-ambar</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-amarelos" data-search="Amarelo Mostarda amarelo-mostarda #b58900 Amarelos" data-slug="amarelo-mostarda">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Amarelo Mostarda</span>
+                <span class="font-monospace small text-body-secondary">#b58900</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-amarelo-mostarda btn-sm" data-copy="btn btn-amarelo-mostarda" title="Copiar .btn-amarelo-mostarda">Sólido</button>
+                <button type="button" class="btn btn-outline-amarelo-mostarda btn-sm" data-copy="btn btn-outline-amarelo-mostarda" title="Copiar .btn-outline-amarelo-mostarda">Outline</button>
+                <button type="button" class="btn bg-gradient-amarelo-mostarda btn-sm" data-copy="btn bg-gradient-amarelo-mostarda" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-amarelo-mostarda</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Menta Neon verde-menta-neon #3cf281 Verdes" data-slug="verde-menta-neon">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Verde Menta Neon</span>
+                <span class="font-monospace small text-body-secondary">#3cf281</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-verde-menta-neon btn-sm" data-copy="btn btn-verde-menta-neon" title="Copiar .btn-verde-menta-neon">Sólido</button>
+                <button type="button" class="btn btn-outline-verde-menta-neon btn-sm" data-copy="btn btn-outline-verde-menta-neon" title="Copiar .btn-outline-verde-menta-neon">Outline</button>
+                <button type="button" class="btn bg-gradient-verde-menta-neon btn-sm" data-copy="btn bg-gradient-verde-menta-neon" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-verde-menta-neon</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Pistache verde-pistache #93c54b Verdes" data-slug="verde-pistache">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Verde Pistache</span>
+                <span class="font-monospace small text-body-secondary">#93c54b</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-verde-pistache btn-sm" data-copy="btn btn-verde-pistache" title="Copiar .btn-verde-pistache">Sólido</button>
+                <button type="button" class="btn btn-outline-verde-pistache btn-sm" data-copy="btn btn-outline-verde-pistache" title="Copiar .btn-outline-verde-pistache">Outline</button>
+                <button type="button" class="btn bg-gradient-verde-pistache btn-sm" data-copy="btn bg-gradient-verde-pistache" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-verde-pistache</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Primavera verde-primavera #4bbf73 Verdes" data-slug="verde-primavera">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Verde Primavera</span>
+                <span class="font-monospace small text-body-secondary">#4bbf73</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-verde-primavera btn-sm" data-copy="btn btn-verde-primavera" title="Copiar .btn-verde-primavera">Sólido</button>
+                <button type="button" class="btn btn-outline-verde-primavera btn-sm" data-copy="btn btn-outline-verde-primavera" title="Copiar .btn-outline-verde-primavera">Outline</button>
+                <button type="button" class="btn bg-gradient-verde-primavera btn-sm" data-copy="btn bg-gradient-verde-primavera" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-verde-primavera</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Maçã verde-maca #73a839 Verdes" data-slug="verde-maca">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Verde Maçã</span>
+                <span class="font-monospace small text-body-secondary">#73a839</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-verde-maca btn-sm" data-copy="btn btn-verde-maca" title="Copiar .btn-verde-maca">Sólido</button>
+                <button type="button" class="btn btn-outline-verde-maca btn-sm" data-copy="btn btn-outline-verde-maca" title="Copiar .btn-outline-verde-maca">Outline</button>
+                <button type="button" class="btn bg-gradient-verde-maca btn-sm" data-copy="btn bg-gradient-verde-maca" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-verde-maca</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Floresta Claro verde-floresta-claro #28a745 Verdes" data-slug="verde-floresta-claro">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Verde Floresta Claro</span>
+                <span class="font-monospace small text-body-secondary">#28a745</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-verde-floresta-claro btn-sm" data-copy="btn btn-verde-floresta-claro" title="Copiar .btn-verde-floresta-claro">Sólido</button>
+                <button type="button" class="btn btn-outline-verde-floresta-claro btn-sm" data-copy="btn btn-outline-verde-floresta-claro" title="Copiar .btn-outline-verde-floresta-claro">Outline</button>
+                <button type="button" class="btn bg-gradient-verde-floresta-claro btn-sm" data-copy="btn bg-gradient-verde-floresta-claro" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-verde-floresta-claro</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Lima Vivo verde-lima-vivo #3fb618 Verdes" data-slug="verde-lima-vivo">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Verde Lima Vivo</span>
+                <span class="font-monospace small text-body-secondary">#3fb618</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-verde-lima-vivo btn-sm" data-copy="btn btn-verde-lima-vivo" title="Copiar .btn-verde-lima-vivo">Sólido</button>
+                <button type="button" class="btn btn-outline-verde-lima-vivo btn-sm" data-copy="btn btn-outline-verde-lima-vivo" title="Copiar .btn-outline-verde-lima-vivo">Outline</button>
+                <button type="button" class="btn bg-gradient-verde-lima-vivo btn-sm" data-copy="btn bg-gradient-verde-lima-vivo" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-verde-lima-vivo</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Musgo verde-musgo #469408 Verdes" data-slug="verde-musgo">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Verde Musgo</span>
+                <span class="font-monospace small text-body-secondary">#469408</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-verde-musgo btn-sm" data-copy="btn btn-verde-musgo" title="Copiar .btn-verde-musgo">Sólido</button>
+                <button type="button" class="btn btn-outline-verde-musgo btn-sm" data-copy="btn btn-outline-verde-musgo" title="Copiar .btn-outline-verde-musgo">Outline</button>
+                <button type="button" class="btn bg-gradient-verde-musgo btn-sm" data-copy="btn bg-gradient-verde-musgo" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-verde-musgo</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verde-agua" data-search="Turquesa Neon turquesa-neon #32fbe2 Verde-água / Teal" data-slug="turquesa-neon">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Turquesa Neon</span>
+                <span class="font-monospace small text-body-secondary">#32fbe2</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-turquesa-neon btn-sm" data-copy="btn btn-turquesa-neon" title="Copiar .btn-turquesa-neon">Sólido</button>
+                <button type="button" class="btn btn-outline-turquesa-neon btn-sm" data-copy="btn btn-outline-turquesa-neon" title="Copiar .btn-outline-turquesa-neon">Outline</button>
+                <button type="button" class="btn bg-gradient-turquesa-neon btn-sm" data-copy="btn bg-gradient-turquesa-neon" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-turquesa-neon</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verde-agua" data-search="Verde-água Clássico verde-agua-classico #20c997 Verde-água / Teal" data-slug="verde-agua-classico">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Verde-água Clássico</span>
+                <span class="font-monospace small text-body-secondary">#20c997</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-verde-agua-classico btn-sm" data-copy="btn btn-verde-agua-classico" title="Copiar .btn-verde-agua-classico">Sólido</button>
+                <button type="button" class="btn btn-outline-verde-agua-classico btn-sm" data-copy="btn btn-outline-verde-agua-classico" title="Copiar .btn-outline-verde-agua-classico">Outline</button>
+                <button type="button" class="btn bg-gradient-verde-agua-classico btn-sm" data-copy="btn bg-gradient-verde-agua-classico" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-verde-agua-classico</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-verde-agua" data-search="Verde-mar verde-mar #2aa198 Verde-água / Teal" data-slug="verde-mar">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Verde-mar</span>
+                <span class="font-monospace small text-body-secondary">#2aa198</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-verde-mar btn-sm" data-copy="btn btn-verde-mar" title="Copiar .btn-verde-mar">Sólido</button>
+                <button type="button" class="btn btn-outline-verde-mar btn-sm" data-copy="btn btn-outline-verde-mar" title="Copiar .btn-outline-verde-mar">Outline</button>
+                <button type="button" class="btn bg-gradient-verde-mar btn-sm" data-copy="btn bg-gradient-verde-mar" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-verde-mar</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-cianos" data-search="Azul Céu Claro azul-ceu-claro #75caeb Cianos" data-slug="azul-ceu-claro">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Céu Claro</span>
+                <span class="font-monospace small text-body-secondary">#75caeb</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-azul-ceu-claro btn-sm" data-copy="btn btn-azul-ceu-claro" title="Copiar .btn-azul-ceu-claro">Sólido</button>
+                <button type="button" class="btn btn-outline-azul-ceu-claro btn-sm" data-copy="btn btn-outline-azul-ceu-claro" title="Copiar .btn-outline-azul-ceu-claro">Outline</button>
+                <button type="button" class="btn bg-gradient-azul-ceu-claro btn-sm" data-copy="btn bg-gradient-azul-ceu-claro" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-azul-ceu-claro</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-cianos" data-search="Azul Celeste azul-celeste #29abe0 Cianos" data-slug="azul-celeste">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Celeste</span>
+                <span class="font-monospace small text-body-secondary">#29abe0</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-azul-celeste btn-sm" data-copy="btn btn-azul-celeste" title="Copiar .btn-azul-celeste">Sólido</button>
+                <button type="button" class="btn btn-outline-azul-celeste btn-sm" data-copy="btn btn-outline-azul-celeste" title="Copiar .btn-outline-azul-celeste">Outline</button>
+                <button type="button" class="btn bg-gradient-azul-celeste btn-sm" data-copy="btn bg-gradient-azul-celeste" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-azul-celeste</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-cianos" data-search="Ciano Petróleo Claro ciano-petroleo-claro #17a2b8 Cianos" data-slug="ciano-petroleo-claro">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Ciano Petróleo Claro</span>
+                <span class="font-monospace small text-body-secondary">#17a2b8</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-ciano-petroleo-claro btn-sm" data-copy="btn btn-ciano-petroleo-claro" title="Copiar .btn-ciano-petroleo-claro">Sólido</button>
+                <button type="button" class="btn btn-outline-ciano-petroleo-claro btn-sm" data-copy="btn btn-outline-ciano-petroleo-claro" title="Copiar .btn-outline-ciano-petroleo-claro">Outline</button>
+                <button type="button" class="btn bg-gradient-ciano-petroleo-claro btn-sm" data-copy="btn bg-gradient-ciano-petroleo-claro" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-ciano-petroleo-claro</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-cianos" data-search="Azul Cerúleo Escuro azul-ceruleo-escuro #008cba Cianos" data-slug="azul-ceruleo-escuro">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Cerúleo Escuro</span>
+                <span class="font-monospace small text-body-secondary">#008cba</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-azul-ceruleo-escuro btn-sm" data-copy="btn btn-azul-ceruleo-escuro" title="Copiar .btn-azul-ceruleo-escuro">Sólido</button>
+                <button type="button" class="btn btn-outline-azul-ceruleo-escuro btn-sm" data-copy="btn btn-outline-azul-ceruleo-escuro" title="Copiar .btn-outline-azul-ceruleo-escuro">Outline</button>
+                <button type="button" class="btn bg-gradient-azul-ceruleo-escuro btn-sm" data-copy="btn bg-gradient-azul-ceruleo-escuro" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-azul-ceruleo-escuro</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Pervinca azul-pervinca #686dc3 Azuis" data-slug="azul-pervinca">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Pervinca</span>
+                <span class="font-monospace small text-body-secondary">#686dc3</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-azul-pervinca btn-sm" data-copy="btn btn-azul-pervinca" title="Copiar .btn-azul-pervinca">Sólido</button>
+                <button type="button" class="btn btn-outline-azul-pervinca btn-sm" data-copy="btn btn-outline-azul-pervinca" title="Copiar .btn-outline-azul-pervinca">Outline</button>
+                <button type="button" class="btn bg-gradient-azul-pervinca btn-sm" data-copy="btn bg-gradient-azul-pervinca" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-azul-pervinca</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Royal Vivo azul-royal-vivo #3459e6 Azuis" data-slug="azul-royal-vivo">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Royal Vivo</span>
+                <span class="font-monospace small text-body-secondary">#3459e6</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-azul-royal-vivo btn-sm" data-copy="btn btn-azul-royal-vivo" title="Copiar .btn-azul-royal-vivo">Sólido</button>
+                <button type="button" class="btn btn-outline-azul-royal-vivo btn-sm" data-copy="btn btn-outline-azul-royal-vivo" title="Copiar .btn-outline-azul-royal-vivo">Outline</button>
+                <button type="button" class="btn bg-gradient-azul-royal-vivo btn-sm" data-copy="btn bg-gradient-azul-royal-vivo" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-azul-royal-vivo</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Material azul-material #2196f3 Azuis" data-slug="azul-material">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Material</span>
+                <span class="font-monospace small text-body-secondary">#2196f3</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-azul-material btn-sm" data-copy="btn btn-azul-material" title="Copiar .btn-azul-material">Sólido</button>
+                <button type="button" class="btn btn-outline-azul-material btn-sm" data-copy="btn btn-outline-azul-material" title="Copiar .btn-outline-azul-material">Outline</button>
+                <button type="button" class="btn bg-gradient-azul-material btn-sm" data-copy="btn bg-gradient-azul-material" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-azul-material</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Elétrico azul-eletrico #007bff Azuis" data-slug="azul-eletrico">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Elétrico</span>
+                <span class="font-monospace small text-body-secondary">#007bff</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-azul-eletrico btn-sm" data-copy="btn btn-azul-eletrico" title="Copiar .btn-azul-eletrico">Sólido</button>
+                <button type="button" class="btn btn-outline-azul-eletrico btn-sm" data-copy="btn btn-outline-azul-eletrico" title="Copiar .btn-outline-azul-eletrico">Outline</button>
+                <button type="button" class="btn bg-gradient-azul-eletrico btn-sm" data-copy="btn bg-gradient-azul-eletrico" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-azul-eletrico</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Jeans azul-jeans #446e9b Azuis" data-slug="azul-jeans">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Jeans</span>
+                <span class="font-monospace small text-body-secondary">#446e9b</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-azul-jeans btn-sm" data-copy="btn btn-azul-jeans" title="Copiar .btn-azul-jeans">Sólido</button>
+                <button type="button" class="btn btn-outline-azul-jeans btn-sm" data-copy="btn btn-outline-azul-jeans" title="Copiar .btn-outline-azul-jeans">Outline</button>
+                <button type="button" class="btn bg-gradient-azul-jeans btn-sm" data-copy="btn bg-gradient-azul-jeans" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-azul-jeans</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Cadete azul-cadete #375a7f Azuis" data-slug="azul-cadete">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Cadete</span>
+                <span class="font-monospace small text-body-secondary">#375a7f</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-azul-cadete btn-sm" data-copy="btn btn-azul-cadete" title="Copiar .btn-azul-cadete">Sólido</button>
+                <button type="button" class="btn btn-outline-azul-cadete btn-sm" data-copy="btn btn-outline-azul-cadete" title="Copiar .btn-outline-azul-cadete">Outline</button>
+                <button type="button" class="btn bg-gradient-azul-cadete btn-sm" data-copy="btn bg-gradient-azul-cadete" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-azul-cadete</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Meia-noite azul-meia-noite #2c3e50 Azuis" data-slug="azul-meia-noite">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Meia-noite</span>
+                <span class="font-monospace small text-body-secondary">#2c3e50</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-azul-meia-noite btn-sm" data-copy="btn btn-azul-meia-noite" title="Copiar .btn-azul-meia-noite">Sólido</button>
+                <button type="button" class="btn btn-outline-azul-meia-noite btn-sm" data-copy="btn btn-outline-azul-meia-noite" title="Copiar .btn-outline-azul-meia-noite">Outline</button>
+                <button type="button" class="btn bg-gradient-azul-meia-noite btn-sm" data-copy="btn bg-gradient-azul-meia-noite" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-azul-meia-noite</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Marinho Profundo azul-marinho-profundo #033c73 Azuis" data-slug="azul-marinho-profundo">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Azul Marinho Profundo</span>
+                <span class="font-monospace small text-body-secondary">#033c73</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-azul-marinho-profundo btn-sm" data-copy="btn btn-azul-marinho-profundo" title="Copiar .btn-azul-marinho-profundo">Sólido</button>
+                <button type="button" class="btn btn-outline-azul-marinho-profundo btn-sm" data-copy="btn btn-outline-azul-marinho-profundo" title="Copiar .btn-outline-azul-marinho-profundo">Outline</button>
+                <button type="button" class="btn bg-gradient-azul-marinho-profundo btn-sm" data-copy="btn bg-gradient-azul-marinho-profundo" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-azul-marinho-profundo</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Ametista roxo-ametista #9954bb Índigos e Roxos" data-slug="roxo-ametista">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Roxo Ametista</span>
+                <span class="font-monospace small text-body-secondary">#9954bb</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-roxo-ametista btn-sm" data-copy="btn btn-roxo-ametista" title="Copiar .btn-roxo-ametista">Sólido</button>
+                <button type="button" class="btn btn-outline-roxo-ametista btn-sm" data-copy="btn btn-outline-roxo-ametista" title="Copiar .btn-outline-roxo-ametista">Outline</button>
+                <button type="button" class="btn bg-gradient-roxo-ametista btn-sm" data-copy="btn bg-gradient-roxo-ametista" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-roxo-ametista</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Índigo Clássico indigo-classico #6f42c1 Índigos e Roxos" data-slug="indigo-classico">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Índigo Clássico</span>
+                <span class="font-monospace small text-body-secondary">#6f42c1</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-indigo-classico btn-sm" data-copy="btn btn-indigo-classico" title="Copiar .btn-indigo-classico">Sólido</button>
+                <button type="button" class="btn btn-outline-indigo-classico btn-sm" data-copy="btn btn-outline-indigo-classico" title="Copiar .btn-outline-indigo-classico">Outline</button>
+                <button type="button" class="btn bg-gradient-indigo-classico btn-sm" data-copy="btn bg-gradient-indigo-classico" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-indigo-classico</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Violeta Elétrico violeta-eletrico #6610f2 Índigos e Roxos" data-slug="violeta-eletrico">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Violeta Elétrico</span>
+                <span class="font-monospace small text-body-secondary">#6610f2</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-violeta-eletrico btn-sm" data-copy="btn btn-violeta-eletrico" title="Copiar .btn-violeta-eletrico">Sólido</button>
+                <button type="button" class="btn btn-outline-violeta-eletrico btn-sm" data-copy="btn btn-outline-violeta-eletrico" title="Copiar .btn-outline-violeta-eletrico">Outline</button>
+                <button type="button" class="btn bg-gradient-violeta-eletrico btn-sm" data-copy="btn bg-gradient-violeta-eletrico" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-violeta-eletrico</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Púrpura roxo-purpura #9c27b0 Índigos e Roxos" data-slug="roxo-purpura">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Roxo Púrpura</span>
+                <span class="font-monospace small text-body-secondary">#9c27b0</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-roxo-purpura btn-sm" data-copy="btn btn-roxo-purpura" title="Copiar .btn-roxo-purpura">Sólido</button>
+                <button type="button" class="btn btn-outline-roxo-purpura btn-sm" data-copy="btn btn-outline-roxo-purpura" title="Copiar .btn-outline-roxo-purpura">Outline</button>
+                <button type="button" class="btn bg-gradient-roxo-purpura btn-sm" data-copy="btn bg-gradient-roxo-purpura" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-roxo-purpura</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Real roxo-real #593196 Índigos e Roxos" data-slug="roxo-real">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Roxo Real</span>
+                <span class="font-monospace small text-body-secondary">#593196</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-roxo-real btn-sm" data-copy="btn btn-roxo-real" title="Copiar .btn-roxo-real">Sólido</button>
+                <button type="button" class="btn btn-outline-roxo-real btn-sm" data-copy="btn btn-outline-roxo-real" title="Copiar .btn-outline-roxo-real">Outline</button>
+                <button type="button" class="btn bg-gradient-roxo-real btn-sm" data-copy="btn bg-gradient-roxo-real" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-roxo-real</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Berinjela roxo-berinjela #613d7c Índigos e Roxos" data-slug="roxo-berinjela">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Roxo Berinjela</span>
+                <span class="font-monospace small text-body-secondary">#613d7c</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-roxo-berinjela btn-sm" data-copy="btn btn-roxo-berinjela" title="Copiar .btn-roxo-berinjela">Sólido</button>
+                <button type="button" class="btn btn-outline-roxo-berinjela btn-sm" data-copy="btn btn-outline-roxo-berinjela" title="Copiar .btn-outline-roxo-berinjela">Outline</button>
+                <button type="button" class="btn bg-gradient-roxo-berinjela btn-sm" data-copy="btn bg-gradient-roxo-berinjela" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-roxo-berinjela</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-rosas-e-magentas" data-search="Rosa Morango rosa-morango #fc346f Rosas e Magentas" data-slug="rosa-morango">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Rosa Morango</span>
+                <span class="font-monospace small text-body-secondary">#fc346f</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-rosa-morango btn-sm" data-copy="btn btn-rosa-morango" title="Copiar .btn-rosa-morango">Sólido</button>
+                <button type="button" class="btn btn-outline-rosa-morango btn-sm" data-copy="btn btn-outline-rosa-morango" title="Copiar .btn-outline-rosa-morango">Outline</button>
+                <button type="button" class="btn bg-gradient-rosa-morango btn-sm" data-copy="btn bg-gradient-rosa-morango" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-rosa-morango</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-rosas-e-magentas" data-search="Rosa Choque rosa-choque #e83e8c Rosas e Magentas" data-slug="rosa-choque">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Rosa Choque</span>
+                <span class="font-monospace small text-body-secondary">#e83e8c</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-rosa-choque btn-sm" data-copy="btn btn-rosa-choque" title="Copiar .btn-rosa-choque">Sólido</button>
+                <button type="button" class="btn btn-outline-rosa-choque btn-sm" data-copy="btn btn-outline-rosa-choque" title="Copiar .btn-outline-rosa-choque">Outline</button>
+                <button type="button" class="btn bg-gradient-rosa-choque btn-sm" data-copy="btn bg-gradient-rosa-choque" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-rosa-choque</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-rosas-e-magentas" data-search="Magenta Neon magenta-neon #ea39b8 Rosas e Magentas" data-slug="magenta-neon">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Magenta Neon</span>
+                <span class="font-monospace small text-body-secondary">#ea39b8</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-magenta-neon btn-sm" data-copy="btn btn-magenta-neon" title="Copiar .btn-magenta-neon">Sólido</button>
+                <button type="button" class="btn btn-outline-magenta-neon btn-sm" data-copy="btn btn-outline-magenta-neon" title="Copiar .btn-outline-magenta-neon">Outline</button>
+                <button type="button" class="btn bg-gradient-magenta-neon btn-sm" data-copy="btn bg-gradient-magenta-neon" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-magenta-neon</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-rosas-e-magentas" data-search="Vinho Borgonha vinho-borgonha #772953 Rosas e Magentas" data-slug="vinho-borgonha">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Vinho Borgonha</span>
+                <span class="font-monospace small text-body-secondary">#772953</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-vinho-borgonha btn-sm" data-copy="btn btn-vinho-borgonha" title="Copiar .btn-vinho-borgonha">Sólido</button>
+                <button type="button" class="btn btn-outline-vinho-borgonha btn-sm" data-copy="btn btn-outline-vinho-borgonha" title="Copiar .btn-outline-vinho-borgonha">Outline</button>
+                <button type="button" class="btn bg-gradient-vinho-borgonha btn-sm" data-copy="btn bg-gradient-vinho-borgonha" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-vinho-borgonha</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Branco branco #ffffff Neutros / Escala de Cinza" data-slug="branco">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Branco</span>
+                <span class="font-monospace small text-body-secondary">#ffffff</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-branco border btn-sm" data-copy="btn btn-branco" title="Copiar .btn-branco">Sólido</button>
+                <button type="button" class="btn btn-outline-branco btn-sm" data-copy="btn btn-outline-branco" title="Copiar .btn-outline-branco">Outline</button>
+                <button type="button" class="btn bg-gradient-branco border btn-sm" data-copy="btn bg-gradient-branco border" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-branco</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Névoa cinza-nevoa #dee2e6 Neutros / Escala de Cinza" data-slug="cinza-nevoa">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Cinza Névoa</span>
+                <span class="font-monospace small text-body-secondary">#dee2e6</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-cinza-nevoa btn-sm" data-copy="btn btn-cinza-nevoa" title="Copiar .btn-cinza-nevoa">Sólido</button>
+                <button type="button" class="btn btn-outline-cinza-nevoa btn-sm" data-copy="btn btn-outline-cinza-nevoa" title="Copiar .btn-outline-cinza-nevoa">Outline</button>
+                <button type="button" class="btn bg-gradient-cinza-nevoa btn-sm" data-copy="btn bg-gradient-cinza-nevoa" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-cinza-nevoa</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Prata cinza-prata #b4bcc2 Neutros / Escala de Cinza" data-slug="cinza-prata">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Cinza Prata</span>
+                <span class="font-monospace small text-body-secondary">#b4bcc2</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-cinza-prata btn-sm" data-copy="btn btn-cinza-prata" title="Copiar .btn-cinza-prata">Sólido</button>
+                <button type="button" class="btn btn-outline-cinza-prata btn-sm" data-copy="btn btn-outline-cinza-prata" title="Copiar .btn-outline-cinza-prata">Outline</button>
+                <button type="button" class="btn bg-gradient-cinza-prata btn-sm" data-copy="btn bg-gradient-cinza-prata" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-cinza-prata</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Concreto cinza-concreto #95a5a6 Neutros / Escala de Cinza" data-slug="cinza-concreto">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Cinza Concreto</span>
+                <span class="font-monospace small text-body-secondary">#95a5a6</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-cinza-concreto btn-sm" data-copy="btn btn-cinza-concreto" title="Copiar .btn-cinza-concreto">Sólido</button>
+                <button type="button" class="btn btn-outline-cinza-concreto btn-sm" data-copy="btn btn-outline-cinza-concreto" title="Copiar .btn-outline-cinza-concreto">Outline</button>
+                <button type="button" class="btn bg-gradient-cinza-concreto btn-sm" data-copy="btn bg-gradient-cinza-concreto" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-cinza-concreto</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Chumbo Claro cinza-chumbo-claro #7b8a8b Neutros / Escala de Cinza" data-slug="cinza-chumbo-claro">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Cinza Chumbo Claro</span>
+                <span class="font-monospace small text-body-secondary">#7b8a8b</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-cinza-chumbo-claro btn-sm" data-copy="btn btn-cinza-chumbo-claro" title="Copiar .btn-cinza-chumbo-claro">Sólido</button>
+                <button type="button" class="btn btn-outline-cinza-chumbo-claro btn-sm" data-copy="btn btn-outline-cinza-chumbo-claro" title="Copiar .btn-outline-cinza-chumbo-claro">Outline</button>
+                <button type="button" class="btn bg-gradient-cinza-chumbo-claro btn-sm" data-copy="btn bg-gradient-cinza-chumbo-claro" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-cinza-chumbo-claro</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Grafite cinza-grafite #343a40 Neutros / Escala de Cinza" data-slug="cinza-grafite">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Cinza Grafite</span>
+                <span class="font-monospace small text-body-secondary">#343a40</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-cinza-grafite btn-sm" data-copy="btn btn-cinza-grafite" title="Copiar .btn-cinza-grafite">Sólido</button>
+                <button type="button" class="btn btn-outline-cinza-grafite btn-sm" data-copy="btn btn-outline-cinza-grafite" title="Copiar .btn-outline-cinza-grafite">Outline</button>
+                <button type="button" class="btn bg-gradient-cinza-grafite btn-sm" data-copy="btn bg-gradient-cinza-grafite" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-cinza-grafite</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Ônix cinza-onix #212529 Neutros / Escala de Cinza" data-slug="cinza-onix">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Cinza Ônix</span>
+                <span class="font-monospace small text-body-secondary">#212529</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-cinza-onix btn-sm" data-copy="btn btn-cinza-onix" title="Copiar .btn-cinza-onix">Sólido</button>
+                <button type="button" class="btn btn-outline-cinza-onix btn-sm" data-copy="btn btn-outline-cinza-onix" title="Copiar .btn-outline-cinza-onix">Outline</button>
+                <button type="button" class="btn bg-gradient-cinza-onix btn-sm" data-copy="btn bg-gradient-cinza-onix" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-cinza-onix</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Preto preto #000000 Neutros / Escala de Cinza" data-slug="preto">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-3 d-flex flex-column gap-2">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-truncate">Preto</span>
+                <span class="font-monospace small text-body-secondary">#000000</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1 gal-btns">
+                <button type="button" class="btn btn-preto btn-sm" data-copy="btn btn-preto" title="Copiar .btn-preto">Sólido</button>
+                <button type="button" class="btn btn-outline-preto btn-sm" data-copy="btn btn-outline-preto" title="Copiar .btn-outline-preto">Outline</button>
+                <button type="button" class="btn bg-gradient-preto btn-sm" data-copy="btn bg-gradient-preto" title="Copiar gradiente">Gradiente</button>
+              </div>
+              <div class="small font-monospace text-body-secondary text-truncate">.btn-preto</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="galEmpty" class="alert alert-warning mt-3 d-none">
+        Nenhuma cor corresponde ao filtro informado.
+      </div>
+    </section>
+  </main>
+
+  <div id="copyToast" class="copy-toast alert alert-dark py-2 px-3 mb-0 small fw-semibold" role="status" aria-live="polite">
+    Copiado!
+  </div>
+
+  <script src="static/bs/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      // Theme toggle
+      const toggleTheme = document.getElementById('toggleTheme');
+      toggleTheme.addEventListener('click', () => {
+        const htmlEl = document.documentElement;
+        const next = htmlEl.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-bs-theme', next);
+        toggleTheme.textContent = next === 'dark' ? 'Alternar Tema Claro' : 'Alternar Tema Escuro';
+      });
+
+      // Copy toast
+      const toast = document.getElementById('copyToast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1700);
+      }
+      function copyText(val) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(() => showToast('Copiado: ' + val));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = val;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast('Copiado: ' + val);
+        }
+      }
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-copy]');
+        if (btn) copyText(btn.dataset.copy);
+      });
+
+      // Simulated loading button
+      document.querySelectorAll('.sim-load').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const orig = btn.dataset.label;
+          btn.disabled = true;
+          btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>Enviando...';
+          setTimeout(() => {
+            btn.disabled = false;
+            btn.textContent = orig;
+            showToast('Envio simulado com sucesso!');
+          }, 1400);
+        });
+      });
+
+      // 1. Interactive Button Playground
+      const pgColor = document.getElementById('pgColor');
+      const pgText = document.getElementById('pgText');
+      const pgStyle = document.getElementById('pgStyle');
+      const pgSize = document.getElementById('pgSize');
+      const optPill = document.getElementById('optPill');
+      const optIcon = document.getElementById('optIcon');
+      const optBadge = document.getElementById('optBadge');
+      const optLoading = document.getElementById('optLoading');
+      const optDisabled = document.getElementById('optDisabled');
+      const optBlock = document.getElementById('optBlock');
+      const pgPreview = document.getElementById('pgPreview');
+      const pgCode = document.getElementById('pgCode');
+      const copyPgHtml = document.getElementById('copyPgHtml');
+
+      const checkSvg = '<svg class="btn-icon me-1" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0"/></svg>';
+
+      function escapeHtml(s) {
+        return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function renderPlayground() {
+        const c = pgColor.value;
+        const txt = escapeHtml(pgText.value.trim() || 'Botão');
+        const st = pgStyle.value;
+        const sz = pgSize.value;
+        const pill = optPill.checked;
+        const icon = optIcon.checked;
+        const badge = optBadge.checked;
+        const loading = optLoading.checked;
+        const disabled = optDisabled.checked;
+        const block = optBlock.checked;
+
+        const cls = ['btn'];
+        if (st === 'solid') {
+          cls.push('btn-' + c);
+          if (c === 'white' || c === 'branco') cls.push('border');
+        } else if (st === 'outline') {
+          cls.push('btn-outline-' + c);
+        } else if (st === 'gradient') {
+          cls.push(c === 'black' ? 'btn-black' : 'bg-gradient-' + c);
+          if (c === 'white' || c === 'branco') cls.push('border');
+        } else if (st === 'soft') {
+          if (c === 'white' || c === 'branco') cls.push('bg-body-tertiary text-body border');
+          else if (c === 'black') cls.push('bg-black bg-opacity-10 text-body border border-dark');
+          else cls.push('bg-' + c, 'bg-opacity-10', 'text-' + c, 'border', 'border-' + c);
+        } else if (st === 'app') {
+          cls.push('btn-app', 'btn-' + c);
+        }
+
+        if (sz && st !== 'app') cls.push(sz);
+        if (pill && st !== 'app') cls.push('rounded-pill');
+        if (block && st !== 'app') cls.push('w-100');
+
+        let inner = '';
+        if (st === 'app') {
+          if (badge) inner += '<span class="badge text-bg-amarelo-ambar">12</span>';
+          inner += '<span class="btn-app-icon">⚡</span>' + txt;
+        } else {
+          if (loading) inner += '<span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>';
+          else if (icon) inner += checkSvg;
+          inner += txt;
+          if (badge) inner += ' <span class="badge text-bg-white text-dark ms-1">4</span>';
+        }
+
+        const disAttr = disabled ? ' disabled' : '';
+        const htmlOut = `<button type="button" class="${cls.join(' ')}"${disAttr}>${inner}</button>`;
+        pgPreview.innerHTML = htmlOut;
+        pgCode.textContent = htmlOut;
+      }
+
+      [pgColor, pgStyle, pgSize, optPill, optIcon, optBadge, optLoading, optDisabled, optBlock]
+        .forEach((el) => el.addEventListener('change', renderPlayground));
+      pgText.addEventListener('input', renderPlayground);
+      copyPgHtml.addEventListener('click', () => copyText(pgCode.textContent));
+      renderPlayground();
+
+      // 5. 83-color Gallery Filter
+      const galSearch = document.getElementById('galSearch');
+      const galBtns = document.querySelectorAll('.gal-filter');
+      const galCards = document.querySelectorAll('.gal-card');
+      const galEmpty = document.getElementById('galEmpty');
+      let activeGroup = 'all';
+
+      function normalize(s) {
+        return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function filterGallery() {
+        const q = normalize(galSearch.value.trim());
+        let visible = 0;
+        galCards.forEach((card) => {
+          const okGrp = activeGroup === 'all' || card.dataset.group === activeGroup;
+          const okQ = !q || normalize(card.dataset.search).includes(q);
+          const show = okGrp && okQ;
+          card.classList.toggle('d-none', !show);
+          if (show) visible++;
+        });
+        galEmpty.classList.toggle('d-none', visible > 0);
+      }
+
+      galBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeGroup = btn.dataset.group;
+          galBtns.forEach((b) => {
+            const isAct = b === btn;
+            b.classList.toggle('active', isAct);
+            b.classList.toggle('btn-dark', isAct);
+            b.classList.toggle('btn-outline-dark', !isAct);
+          });
+          filterGallery();
+        });
+      });
+      galSearch.addEventListener('input', filterGallery);
+    })();
+  </script>
+</body>
+</html>

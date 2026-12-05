@@ -1,0 +1,2413 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplos de Callouts (AdminLTE 4) — AdminLTE Colors Plus (83 Cores)</title>
+  <link rel="stylesheet" href="../static/bs/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/bs-5.3.8-lr/adminlte-colors-plus.css">
+  <style>
+    body {
+      padding-bottom: 4rem;
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 0.375rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .x-small {
+      font-size: 0.72rem;
+    }
+
+    /* ============================================================
+       AdminLTE v4 — Callout Component Base Styles
+       Consome diretamente --lte-callout-color, --lte-callout-bg,
+       --lte-callout-border, --lte-callout-link e --lte-callout-code-color
+       definidos em adminlte-colors-plus.css (Light & Dark!)
+       ============================================================ */
+    :where(.callout) {
+      --lte-callout-color: var(--bs-body-color);
+      --lte-callout-bg: var(--bs-tertiary-bg);
+      --lte-callout-border: var(--bs-border-color);
+      --lte-callout-link: var(--bs-link-color);
+      --lte-callout-code-color: var(--bs-code-color);
+    }
+    .callout {
+      position: relative;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+      color: var(--lte-callout-color);
+      background-color: var(--lte-callout-bg);
+      border-left: 0.28rem solid var(--lte-callout-border);
+      border-radius: var(--bs-border-radius);
+    }
+    .callout a {
+      color: var(--lte-callout-link);
+      font-weight: 600;
+    }
+    .callout code {
+      color: var(--lte-callout-code-color);
+    }
+    .callout.callout-wide {
+      border-left-width: 0.45rem;
+    }
+    .callout.callout-surface {
+      background-color: var(--bs-body-bg);
+      border-top: 1px solid var(--bs-border-color);
+      border-right: 1px solid var(--bs-border-color);
+      border-bottom: 1px solid var(--bs-border-color);
+    }
+
+    /* Fallback para white & black (únicas ausentes nos .callout-* do CSS) */
+    .callout-white {
+      --lte-callout-color: #212529;
+      --lte-callout-bg: #ffffff;
+      --lte-callout-border: #ced4da;
+      --lte-callout-link: #212529;
+      --lte-callout-code-color: #495057;
+      border-top: 1px solid #dee2e6;
+      border-right: 1px solid #dee2e6;
+      border-bottom: 1px solid #dee2e6;
+    }
+    [data-bs-theme="dark"] .callout-white {
+      --lte-callout-color: #f8f9fa;
+      --lte-callout-bg: rgba(255, 255, 255, 0.08);
+      --lte-callout-border: #ffffff;
+      --lte-callout-link: #ffffff;
+      --lte-callout-code-color: #f8f9fa;
+      border-top-color: rgba(255, 255, 255, 0.14);
+      border-right-color: rgba(255, 255, 255, 0.14);
+      border-bottom-color: rgba(255, 255, 255, 0.14);
+    }
+    .callout-black {
+      --lte-callout-color: #000000;
+      --lte-callout-bg: rgba(0, 0, 0, 0.08);
+      --lte-callout-border: #000000;
+      --lte-callout-link: #000000;
+      --lte-callout-code-color: #000000;
+    }
+    [data-bs-theme="dark"] .callout-black {
+      --lte-callout-color: #dee2e6;
+      --lte-callout-bg: rgba(0, 0, 0, 0.45);
+      --lte-callout-border: #6c757d;
+      --lte-callout-link: #f8f9fa;
+      --lte-callout-code-color: #f8f9fa;
+    }
+
+    .code-box {
+      background: var(--bs-tertiary-bg);
+      border: 1px solid var(--bs-border-color);
+      font-family: var(--bs-font-monospace);
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-feedback {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1090;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .copy-feedback.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="py-4 border-bottom bg-body-tertiary mb-4">
+    <div class="container-xxl">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Callouts (AdminLTE 4) com AdminLTE Colors Plus (83 Cores)</h1>
+          <p class="mb-0 text-body-secondary small">
+            Blocos de destaque <code>.callout.callout-*</code> consumindo diretamente <code>--lte-callout-bg</code>, <code>--lte-callout-color</code> e <code>--lte-callout-border</code> de <code>adminlte-colors-plus.css</code> em Light e Dark mode.
+          </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" id="toggleTheme" class="btn btn-dark btn-sm">Alternar Tema Escuro</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-xxl d-flex flex-column gap-5">
+
+    <!-- =========================================================
+         1. CONSTRUTOR INTERATIVO DE CALLOUT
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-teal">1</span>
+        <h2 class="h4 fw-bold mb-0">Construtor Interativo de Callout</h2>
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="card-body d-flex flex-column gap-3">
+          <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-4">
+              <label for="pgColor" class="form-label small fw-bold mb-1">Cor (83 cores disponíveis)</label>
+              <select id="pgColor" class="form-select form-select-sm"><optgroup label="AdminLTE v4 (14)">
+              <option value="orange">Orange (#c84e10)</option>
+              <option value="amber">Amber (#a56710)</option>
+              <option value="olive">Olive (#5f7f0f)</option>
+              <option value="teal" selected>Teal (#12827d)</option>
+              <option value="sky">Sky (#127caf)</option>
+              <option value="indigo">Indigo (#6f60ea)</option>
+              <option value="violet">Violet (#9553db)</option>
+              <option value="fuchsia">Fuchsia (#b347be)</option>
+              <option value="pink">Pink (#cd388d)</option>
+              <option value="navy">Navy (#1d2d4c)</option>
+              <option value="steel">Steel (#3a4860)</option>
+              <option value="slate">Slate (#566577)</option>
+              <option value="graphite">Graphite (#32363c)</option>
+              <option value="midnight">Midnight (#1e1d2d)</option>
+              </optgroup>
+              <optgroup label="AdminLTE 3 Compat (14)">
+              <option value="lightblue">Lightblue (#3c8dbc)</option>
+              <option value="lime">Lime (#01ff70)</option>
+              <option value="maroon">Maroon (#d81b60)</option>
+              <option value="blue">Blue (#007bff)</option>
+              <option value="purple">Purple (#6f42c1)</option>
+              <option value="red">Red (#dc3545)</option>
+              <option value="yellow">Yellow (#ffc107)</option>
+              <option value="green">Green (#28a745)</option>
+              <option value="cyan">Cyan (#17a2b8)</option>
+              <option value="gray">Gray (#6c757d)</option>
+              <option value="gray-dark">Gray Dark (#343a40)</option>
+              <option value="gray-light">Gray Light (#f2f4f5)</option>
+              <option value="white">White (#ffffff)</option>
+              <option value="black">Black (#000000)</option>
+              </optgroup>
+              <optgroup label="Plus — Vermelhos (6)">
+              <option value="coral-vibrante">Coral Vibrante (#ff7851)</option>
+              <option value="coral-rosado">Coral Rosado (#eb6864)</option>
+              <option value="vermelho-tomate">Vermelho Tomate (#ff4136)</option>
+              <option value="carmesim-classico">Carmesim Clássico (#dc3545)</option>
+              <option value="vermelho-cinabrio">Vermelho Cinábrio (#df382c)</option>
+              <option value="vermelho-sangue">Vermelho Sangue (#cc0000)</option>
+              </optgroup>
+              <optgroup label="Plus — Laranjas (6)">
+              <option value="damasco-dourado">Damasco Dourado (#f0ad4e)</option>
+              <option value="laranja-vibrante">Laranja Vibrante (#fd7e14)</option>
+              <option value="laranja-chama">Laranja Chama (#e95420)</option>
+              <option value="laranja-ambar">Laranja Âmbar (#ff9800)</option>
+              <option value="laranja-terracota">Laranja Terracota (#df6919)</option>
+              <option value="laranja-ocre">Laranja Ocre (#d9831f)</option>
+              </optgroup>
+              <optgroup label="Plus — Amarelos (3)">
+              <option value="amarelo-limao">Amarelo Limão (#f5e625)</option>
+              <option value="amarelo-ambar">Amarelo Âmbar (#ffc107)</option>
+              <option value="amarelo-mostarda">Amarelo Mostarda (#b58900)</option>
+              </optgroup>
+              <optgroup label="Plus — Verdes (7)">
+              <option value="verde-menta-neon">Verde Menta Neon (#3cf281)</option>
+              <option value="verde-pistache">Verde Pistache (#93c54b)</option>
+              <option value="verde-primavera">Verde Primavera (#4bbf73)</option>
+              <option value="verde-maca">Verde Maçã (#73a839)</option>
+              <option value="verde-floresta-claro">Verde Floresta Claro (#28a745)</option>
+              <option value="verde-lima-vivo">Verde Lima Vivo (#3fb618)</option>
+              <option value="verde-musgo">Verde Musgo (#469408)</option>
+              </optgroup>
+              <optgroup label="Plus — Verde-água / Teal (3)">
+              <option value="turquesa-neon">Turquesa Neon (#32fbe2)</option>
+              <option value="verde-agua-classico">Verde-água Clássico (#20c997)</option>
+              <option value="verde-mar">Verde-mar (#2aa198)</option>
+              </optgroup>
+              <optgroup label="Plus — Cianos (4)">
+              <option value="azul-ceu-claro">Azul Céu Claro (#75caeb)</option>
+              <option value="azul-celeste">Azul Celeste (#29abe0)</option>
+              <option value="ciano-petroleo-claro">Ciano Petróleo Claro (#17a2b8)</option>
+              <option value="azul-ceruleo-escuro">Azul Cerúleo Escuro (#008cba)</option>
+              </optgroup>
+              <optgroup label="Plus — Azuis (8)">
+              <option value="azul-pervinca">Azul Pervinca (#686dc3)</option>
+              <option value="azul-royal-vivo">Azul Royal Vivo (#3459e6)</option>
+              <option value="azul-material">Azul Material (#2196f3)</option>
+              <option value="azul-eletrico">Azul Elétrico (#007bff)</option>
+              <option value="azul-jeans">Azul Jeans (#446e9b)</option>
+              <option value="azul-cadete">Azul Cadete (#375a7f)</option>
+              <option value="azul-meia-noite">Azul Meia-noite (#2c3e50)</option>
+              <option value="azul-marinho-profundo">Azul Marinho Profundo (#033c73)</option>
+              </optgroup>
+              <optgroup label="Plus — Índigos e Roxos (6)">
+              <option value="roxo-ametista">Roxo Ametista (#9954bb)</option>
+              <option value="indigo-classico">Índigo Clássico (#6f42c1)</option>
+              <option value="violeta-eletrico">Violeta Elétrico (#6610f2)</option>
+              <option value="roxo-purpura">Roxo Púrpura (#9c27b0)</option>
+              <option value="roxo-real">Roxo Real (#593196)</option>
+              <option value="roxo-berinjela">Roxo Berinjela (#613d7c)</option>
+              </optgroup>
+              <optgroup label="Plus — Rosas e Magentas (4)">
+              <option value="rosa-morango">Rosa Morango (#fc346f)</option>
+              <option value="rosa-choque">Rosa Choque (#e83e8c)</option>
+              <option value="magenta-neon">Magenta Neon (#ea39b8)</option>
+              <option value="vinho-borgonha">Vinho Borgonha (#772953)</option>
+              </optgroup>
+              <optgroup label="Plus — Neutros / Escala de Cinza (8)">
+              <option value="branco">Branco (#ffffff)</option>
+              <option value="cinza-nevoa">Cinza Névoa (#dee2e6)</option>
+              <option value="cinza-prata">Cinza Prata (#b4bcc2)</option>
+              <option value="cinza-concreto">Cinza Concreto (#95a5a6)</option>
+              <option value="cinza-chumbo-claro">Cinza Chumbo Claro (#7b8a8b)</option>
+              <option value="cinza-grafite">Cinza Grafite (#343a40)</option>
+              <option value="cinza-onix">Cinza Ônix (#212529)</option>
+              <option value="preto">Preto (#000000)</option>
+              </optgroup></select>
+            </div>
+            <div class="col-6 col-md-3">
+              <label for="pgStyle" class="form-label small fw-bold mb-1">Estilo</label>
+              <select id="pgStyle" class="form-select form-select-sm">
+                <option value="default" selected>Padrão AdminLTE 4</option>
+                <option value="shadow">Com Sombra (.shadow-sm)</option>
+                <option value="wide">Barra Larga (.callout-wide)</option>
+                <option value="surface">Fundo Neutro + Barra</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-2">
+              <label for="pgIcon" class="form-label small fw-bold mb-1">Ícone</label>
+              <select id="pgIcon" class="form-select form-select-sm">
+                <option value="none">Sem ícone</option>
+                <option value="info" selected>Informação</option>
+                <option value="bulb">Dica</option>
+                <option value="check">Sucesso</option>
+                <option value="warn">Atenção</option>
+                <option value="danger">Crítico</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-3">
+              <label for="pgTitle" class="form-label small fw-bold mb-1">Título</label>
+              <input type="text" id="pgTitle" class="form-control form-control-sm" value="Dica de Integração">
+            </div>
+          </div>
+
+          <div class="row g-3 align-items-center">
+            <div class="col-12 col-md-8">
+              <label for="pgText" class="form-label small fw-bold mb-1">Texto</label>
+              <input type="text" id="pgText" class="form-control form-control-sm" value="Use as classes .callout-* para destacar notas, avisos e recomendações técnicas.">
+            </div>
+            <div class="col-12 col-md-4 d-flex flex-wrap gap-3 pt-md-3">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="pgShowLink" checked>
+                <label class="form-check-label small" for="pgShowLink">Link + <code>&lt;code&gt;</code></label>
+              </div>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="pgDismiss">
+                <label class="form-check-label small" for="pgDismiss">Dispensável</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2 border p-4" style="background: var(--bs-body-bg);">
+            <div id="pgPreview"></div>
+          </div>
+
+          <div>
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="small fw-bold text-body-secondary">Código HTML gerado (AdminLTE 4)</span>
+              <button type="button" id="copyPgHtml" class="btn btn-sm btn-outline-secondary py-0">Copiar HTML</button>
+            </div>
+            <pre id="pgCode" class="code-box p-3 rounded-1 mb-0"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. PADRÕES SEMÂNTICOS & DISPENSÁVEIS
+         ========================================================= -->
+    <section>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="section-num text-bg-indigo">2</span>
+          <h2 class="h4 fw-bold mb-0">Padrões Semânticos de Documentação &amp; Callouts Dispensáveis</h2>
+        </div>
+        <button type="button" id="restoreDismissedBtn" class="btn btn-outline-secondary btn-sm py-0 d-none">Restaurar Callouts Fechados</button>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-12 col-lg-6">
+          <div class="callout callout-sky shadow-sm h-100 mb-0">
+            <div class="d-flex gap-2 align-items-start">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+              <div>
+                <h5 class="h6 fw-bold mb-1">Informação (<code>.callout-sky</code>)</h5>
+                <p class="small mb-0">Os tokens de <code>adminlte-colors-plus.css</code> adaptam automaticamente o contraste quando você altera <code>data-bs-theme="dark"</code>. <a href="#" onclick="return false;">Ver documentação</a>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="callout callout-verde-floresta-claro shadow-sm h-100 mb-0">
+            <div class="d-flex gap-2 align-items-start">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></svg>
+              <div>
+                <h5 class="h6 fw-bold mb-1">Boas Práticas (<code>.callout-verde-floresta-claro</code>)</h5>
+                <p class="small mb-0">Prefira <code>.callout-*</code> para mensagens persistentes de contexto e <code>.alert-*</code> para feedback imediato de ações do usuário.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <div class="callout callout-amarelo-ambar shadow-sm h-100 mb-0">
+            <div class="d-flex gap-2 align-items-start">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+              <div>
+                <h5 class="h6 fw-bold mb-1">Atenção (<code>.callout-amarelo-ambar</code>)</h5>
+                <p class="small mb-0">Certifique-se de rodar o backup antes de aplicar migrações de banco em produção.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <div class="callout callout-carmesim-classico shadow-sm h-100 mb-0">
+            <div class="d-flex gap-2 align-items-start">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293 5.354 4.646z"/></svg>
+              <div>
+                <h5 class="h6 fw-bold mb-1">Crítico (<code>.callout-carmesim-classico</code>)</h5>
+                <p class="small mb-0">A revogação da chave API invalida imediatamente todos os tokens ativos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <div class="callout callout-roxo-real shadow-sm h-100 mb-0">
+            <div class="d-flex gap-2 align-items-start">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M2 6a6 6 0 1 1 10.174 4.31c-.203.196-.359.4-.453.619l-.762 1.769A.5.5 0 0 1 10.5 13h-5a.5.5 0 0 1-.46-.302l-.761-1.77a1.964 1.964 0 0 0-.453-.618A5.984 5.984 0 0 1 2 6zm3 8.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1l-.224.447a1 1 0 0 1-.894.553H6.618a1 1 0 0 1-.894-.553L5.5 15a.5.5 0 0 1-.5-.5z"/></svg>
+              <div>
+                <h5 class="h6 fw-bold mb-1">Nota Técnica (<code>.callout-roxo-real</code>)</h5>
+                <p class="small mb-0">Suporta links e trechos <code>code</code> herdados via <code>--lte-callout-code-color</code>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dismissible Callouts -->
+      <div class="row g-3">
+        <div class="col-12 col-md-6">
+          <div class="callout callout-teal callout-wide pe-5 mb-0 demo-dismissible">
+            <button type="button" class="btn-close position-absolute top-0 end-0 m-3 demo-close-co" aria-label="Fechar"></button>
+            <h5 class="h6 fw-bold mb-1">Callout Dispensável (<code>.callout-teal</code>)</h5>
+            <p class="small mb-0">Clique no botão <strong>×</strong> no canto superior direito para dispensar este aviso.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="callout callout-laranja-chama callout-surface shadow-sm pe-5 mb-0 demo-dismissible">
+            <button type="button" class="btn-close position-absolute top-0 end-0 m-3 demo-close-co" aria-label="Fechar"></button>
+            <h5 class="h6 fw-bold mb-1">Fundo Neutro + Barra Lateral (<code>.callout-laranja-chama</code>)</h5>
+            <p class="small mb-0">Mantém o fundo da página limpo destacando apenas a barra esquerda colorida.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. GALERIA COMPLETA DAS 83 CORES EM CALLOUTS
+         ========================================================= -->
+    <section>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="section-num text-bg-violet">3</span>
+          <h2 class="h4 fw-bold mb-0">Galeria Completa das 83 Cores em Callouts</h2>
+        </div>
+        <span id="galleryCounter" class="badge text-bg-dark">83 cores visíveis</span>
+      </div>
+
+      <div class="card shadow-sm mb-4">
+        <div class="card-body py-3">
+          <div class="row g-2 align-items-center">
+            <div class="col-12 col-md-4">
+              <input type="search" id="searchInput" class="form-control form-control-sm" placeholder="Buscar por nome, slug ou hex...">
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="btn-group btn-group-sm w-100" role="group" id="catFilters">
+                <button type="button" class="btn btn-primary active" data-filter="all">Todas (83)</button>
+                <button type="button" class="btn btn-outline-secondary" data-filter="lte4">v4 (14)</button>
+                <button type="button" class="btn btn-outline-secondary" data-filter="lte3">v3 (14)</button>
+                <button type="button" class="btn btn-outline-secondary" data-filter="plus">Plus (55)</button>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="btn-group btn-group-sm w-100" role="group" id="galleryStyleBtns">
+                <button type="button" class="btn btn-outline-secondary active" data-style="default">Padrão</button>
+                <button type="button" class="btn btn-outline-secondary" data-style="icon">Com Ícone</button>
+                <button type="button" class="btn btn-outline-secondary" data-style="surface">Fundo Neutro</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="galleryContainer">
+      <div class="co-family-block mb-4" data-cat="lte4">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">AdminLTE v4</h3>
+          <span class="badge text-bg-secondary co-fam-count">14</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte4" data-slug="orange" data-search="orange orange #c84e10 adminlte v4">
+            <div class="callout callout-orange h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Orange">Orange</h5>
+                    <span class="font-monospace x-small opacity-75">#c84e10</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-orange</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="orange">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="orange">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte4" data-slug="amber" data-search="amber amber #a56710 adminlte v4">
+            <div class="callout callout-amber h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Amber">Amber</h5>
+                    <span class="font-monospace x-small opacity-75">#a56710</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-amber</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="amber">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="amber">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte4" data-slug="olive" data-search="olive olive #5f7f0f adminlte v4">
+            <div class="callout callout-olive h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Olive">Olive</h5>
+                    <span class="font-monospace x-small opacity-75">#5f7f0f</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-olive</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="olive">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="olive">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte4" data-slug="teal" data-search="teal teal #12827d adminlte v4">
+            <div class="callout callout-teal h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Teal">Teal</h5>
+                    <span class="font-monospace x-small opacity-75">#12827d</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-teal</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="teal">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="teal">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte4" data-slug="sky" data-search="sky sky #127caf adminlte v4">
+            <div class="callout callout-sky h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Sky">Sky</h5>
+                    <span class="font-monospace x-small opacity-75">#127caf</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-sky</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="sky">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="sky">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte4" data-slug="indigo" data-search="indigo indigo #6f60ea adminlte v4">
+            <div class="callout callout-indigo h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Indigo">Indigo</h5>
+                    <span class="font-monospace x-small opacity-75">#6f60ea</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-indigo</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="indigo">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="indigo">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte4" data-slug="violet" data-search="violet violet #9553db adminlte v4">
+            <div class="callout callout-violet h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Violet">Violet</h5>
+                    <span class="font-monospace x-small opacity-75">#9553db</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-violet</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="violet">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="violet">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte4" data-slug="fuchsia" data-search="fuchsia fuchsia #b347be adminlte v4">
+            <div class="callout callout-fuchsia h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Fuchsia">Fuchsia</h5>
+                    <span class="font-monospace x-small opacity-75">#b347be</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-fuchsia</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="fuchsia">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="fuchsia">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte4" data-slug="pink" data-search="pink pink #cd388d adminlte v4">
+            <div class="callout callout-pink h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Pink">Pink</h5>
+                    <span class="font-monospace x-small opacity-75">#cd388d</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-pink</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="pink">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="pink">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte4" data-slug="navy" data-search="navy navy #1d2d4c adminlte v4">
+            <div class="callout callout-navy h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Navy">Navy</h5>
+                    <span class="font-monospace x-small opacity-75">#1d2d4c</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-navy</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="navy">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="navy">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte4" data-slug="steel" data-search="steel steel #3a4860 adminlte v4">
+            <div class="callout callout-steel h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Steel">Steel</h5>
+                    <span class="font-monospace x-small opacity-75">#3a4860</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-steel</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="steel">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="steel">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte4" data-slug="slate" data-search="slate slate #566577 adminlte v4">
+            <div class="callout callout-slate h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Slate">Slate</h5>
+                    <span class="font-monospace x-small opacity-75">#566577</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-slate</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="slate">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="slate">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte4" data-slug="graphite" data-search="graphite graphite #32363c adminlte v4">
+            <div class="callout callout-graphite h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Graphite">Graphite</h5>
+                    <span class="font-monospace x-small opacity-75">#32363c</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-graphite</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="graphite">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="graphite">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte4" data-slug="midnight" data-search="midnight midnight #1e1d2d adminlte v4">
+            <div class="callout callout-midnight h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Midnight">Midnight</h5>
+                    <span class="font-monospace x-small opacity-75">#1e1d2d</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-midnight</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="midnight">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="midnight">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="co-family-block mb-4" data-cat="lte3">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">AdminLTE 3 Compat</h3>
+          <span class="badge text-bg-secondary co-fam-count">14</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte3" data-slug="lightblue" data-search="lightblue lightblue #3c8dbc adminlte 3 compat">
+            <div class="callout callout-lightblue h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Lightblue">Lightblue</h5>
+                    <span class="font-monospace x-small opacity-75">#3c8dbc</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-lightblue</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="lightblue">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="lightblue">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte3" data-slug="lime" data-search="lime lime #01ff70 adminlte 3 compat">
+            <div class="callout callout-lime h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Lime">Lime</h5>
+                    <span class="font-monospace x-small opacity-75">#01ff70</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-lime</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="lime">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="lime">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte3" data-slug="maroon" data-search="maroon maroon #d81b60 adminlte 3 compat">
+            <div class="callout callout-maroon h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Maroon">Maroon</h5>
+                    <span class="font-monospace x-small opacity-75">#d81b60</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-maroon</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="maroon">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="maroon">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte3" data-slug="blue" data-search="blue blue #007bff adminlte 3 compat">
+            <div class="callout callout-blue h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Blue">Blue</h5>
+                    <span class="font-monospace x-small opacity-75">#007bff</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-blue</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="blue">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="blue">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte3" data-slug="purple" data-search="purple purple #6f42c1 adminlte 3 compat">
+            <div class="callout callout-purple h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Purple">Purple</h5>
+                    <span class="font-monospace x-small opacity-75">#6f42c1</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-purple</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="purple">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="purple">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte3" data-slug="red" data-search="red red #dc3545 adminlte 3 compat">
+            <div class="callout callout-red h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Red">Red</h5>
+                    <span class="font-monospace x-small opacity-75">#dc3545</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-red</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="red">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="red">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte3" data-slug="yellow" data-search="yellow yellow #ffc107 adminlte 3 compat">
+            <div class="callout callout-yellow h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Yellow">Yellow</h5>
+                    <span class="font-monospace x-small opacity-75">#ffc107</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-yellow</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="yellow">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="yellow">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte3" data-slug="green" data-search="green green #28a745 adminlte 3 compat">
+            <div class="callout callout-green h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Green">Green</h5>
+                    <span class="font-monospace x-small opacity-75">#28a745</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-green</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="green">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="green">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte3" data-slug="cyan" data-search="cyan cyan #17a2b8 adminlte 3 compat">
+            <div class="callout callout-cyan h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Cyan">Cyan</h5>
+                    <span class="font-monospace x-small opacity-75">#17a2b8</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-cyan</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="cyan">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="cyan">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte3" data-slug="gray" data-search="gray gray #6c757d adminlte 3 compat">
+            <div class="callout callout-gray h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Gray">Gray</h5>
+                    <span class="font-monospace x-small opacity-75">#6c757d</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-gray</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="gray">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="gray">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte3" data-slug="gray-dark" data-search="gray dark gray-dark #343a40 adminlte 3 compat">
+            <div class="callout callout-gray-dark h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Gray Dark">Gray Dark</h5>
+                    <span class="font-monospace x-small opacity-75">#343a40</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-gray-dark</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="gray-dark">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="gray-dark">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte3" data-slug="gray-light" data-search="gray light gray-light #f2f4f5 adminlte 3 compat">
+            <div class="callout callout-gray-light h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Gray Light">Gray Light</h5>
+                    <span class="font-monospace x-small opacity-75">#f2f4f5</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-gray-light</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="gray-light">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="gray-light">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte3" data-slug="white" data-search="white white #ffffff adminlte 3 compat">
+            <div class="callout callout-white h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="White">White</h5>
+                    <span class="font-monospace x-small opacity-75">#ffffff</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-white</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="white">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="white">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="lte3" data-slug="black" data-search="black black #000000 adminlte 3 compat">
+            <div class="callout callout-black h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Black">Black</h5>
+                    <span class="font-monospace x-small opacity-75">#000000</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-black</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="black">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="black">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="co-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Vermelhos</h3>
+          <span class="badge text-bg-secondary co-fam-count">6</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="coral-vibrante" data-search="coral vibrante coral-vibrante #ff7851 plus — vermelhos">
+            <div class="callout callout-coral-vibrante h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Coral Vibrante">Coral Vibrante</h5>
+                    <span class="font-monospace x-small opacity-75">#ff7851</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-coral-vibrante</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="coral-vibrante">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="coral-vibrante">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="coral-rosado" data-search="coral rosado coral-rosado #eb6864 plus — vermelhos">
+            <div class="callout callout-coral-rosado h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Coral Rosado">Coral Rosado</h5>
+                    <span class="font-monospace x-small opacity-75">#eb6864</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-coral-rosado</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="coral-rosado">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="coral-rosado">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="vermelho-tomate" data-search="vermelho tomate vermelho-tomate #ff4136 plus — vermelhos">
+            <div class="callout callout-vermelho-tomate h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Vermelho Tomate">Vermelho Tomate</h5>
+                    <span class="font-monospace x-small opacity-75">#ff4136</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-vermelho-tomate</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="vermelho-tomate">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="vermelho-tomate">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="carmesim-classico" data-search="carmesim clássico carmesim-classico #dc3545 plus — vermelhos">
+            <div class="callout callout-carmesim-classico h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Carmesim Clássico">Carmesim Clássico</h5>
+                    <span class="font-monospace x-small opacity-75">#dc3545</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-carmesim-classico</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="carmesim-classico">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="carmesim-classico">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="vermelho-cinabrio" data-search="vermelho cinábrio vermelho-cinabrio #df382c plus — vermelhos">
+            <div class="callout callout-vermelho-cinabrio h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Vermelho Cinábrio">Vermelho Cinábrio</h5>
+                    <span class="font-monospace x-small opacity-75">#df382c</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-vermelho-cinabrio</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="vermelho-cinabrio">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="vermelho-cinabrio">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="vermelho-sangue" data-search="vermelho sangue vermelho-sangue #cc0000 plus — vermelhos">
+            <div class="callout callout-vermelho-sangue h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Vermelho Sangue">Vermelho Sangue</h5>
+                    <span class="font-monospace x-small opacity-75">#cc0000</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-vermelho-sangue</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="vermelho-sangue">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="vermelho-sangue">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="co-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Laranjas</h3>
+          <span class="badge text-bg-secondary co-fam-count">6</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="damasco-dourado" data-search="damasco dourado damasco-dourado #f0ad4e plus — laranjas">
+            <div class="callout callout-damasco-dourado h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Damasco Dourado">Damasco Dourado</h5>
+                    <span class="font-monospace x-small opacity-75">#f0ad4e</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-damasco-dourado</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="damasco-dourado">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="damasco-dourado">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="laranja-vibrante" data-search="laranja vibrante laranja-vibrante #fd7e14 plus — laranjas">
+            <div class="callout callout-laranja-vibrante h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Laranja Vibrante">Laranja Vibrante</h5>
+                    <span class="font-monospace x-small opacity-75">#fd7e14</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-laranja-vibrante</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="laranja-vibrante">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="laranja-vibrante">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="laranja-chama" data-search="laranja chama laranja-chama #e95420 plus — laranjas">
+            <div class="callout callout-laranja-chama h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Laranja Chama">Laranja Chama</h5>
+                    <span class="font-monospace x-small opacity-75">#e95420</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-laranja-chama</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="laranja-chama">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="laranja-chama">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="laranja-ambar" data-search="laranja âmbar laranja-ambar #ff9800 plus — laranjas">
+            <div class="callout callout-laranja-ambar h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Laranja Âmbar">Laranja Âmbar</h5>
+                    <span class="font-monospace x-small opacity-75">#ff9800</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-laranja-ambar</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="laranja-ambar">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="laranja-ambar">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="laranja-terracota" data-search="laranja terracota laranja-terracota #df6919 plus — laranjas">
+            <div class="callout callout-laranja-terracota h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Laranja Terracota">Laranja Terracota</h5>
+                    <span class="font-monospace x-small opacity-75">#df6919</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-laranja-terracota</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="laranja-terracota">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="laranja-terracota">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="laranja-ocre" data-search="laranja ocre laranja-ocre #d9831f plus — laranjas">
+            <div class="callout callout-laranja-ocre h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Laranja Ocre">Laranja Ocre</h5>
+                    <span class="font-monospace x-small opacity-75">#d9831f</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-laranja-ocre</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="laranja-ocre">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="laranja-ocre">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="co-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Amarelos</h3>
+          <span class="badge text-bg-secondary co-fam-count">3</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="amarelo-limao" data-search="amarelo limão amarelo-limao #f5e625 plus — amarelos">
+            <div class="callout callout-amarelo-limao h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Amarelo Limão">Amarelo Limão</h5>
+                    <span class="font-monospace x-small opacity-75">#f5e625</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-amarelo-limao</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="amarelo-limao">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="amarelo-limao">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="amarelo-ambar" data-search="amarelo âmbar amarelo-ambar #ffc107 plus — amarelos">
+            <div class="callout callout-amarelo-ambar h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Amarelo Âmbar">Amarelo Âmbar</h5>
+                    <span class="font-monospace x-small opacity-75">#ffc107</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-amarelo-ambar</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="amarelo-ambar">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="amarelo-ambar">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="amarelo-mostarda" data-search="amarelo mostarda amarelo-mostarda #b58900 plus — amarelos">
+            <div class="callout callout-amarelo-mostarda h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Amarelo Mostarda">Amarelo Mostarda</h5>
+                    <span class="font-monospace x-small opacity-75">#b58900</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-amarelo-mostarda</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="amarelo-mostarda">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="amarelo-mostarda">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="co-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Verdes</h3>
+          <span class="badge text-bg-secondary co-fam-count">7</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="verde-menta-neon" data-search="verde menta neon verde-menta-neon #3cf281 plus — verdes">
+            <div class="callout callout-verde-menta-neon h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Verde Menta Neon">Verde Menta Neon</h5>
+                    <span class="font-monospace x-small opacity-75">#3cf281</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-verde-menta-neon</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="verde-menta-neon">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="verde-menta-neon">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="verde-pistache" data-search="verde pistache verde-pistache #93c54b plus — verdes">
+            <div class="callout callout-verde-pistache h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Verde Pistache">Verde Pistache</h5>
+                    <span class="font-monospace x-small opacity-75">#93c54b</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-verde-pistache</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="verde-pistache">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="verde-pistache">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="verde-primavera" data-search="verde primavera verde-primavera #4bbf73 plus — verdes">
+            <div class="callout callout-verde-primavera h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Verde Primavera">Verde Primavera</h5>
+                    <span class="font-monospace x-small opacity-75">#4bbf73</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-verde-primavera</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="verde-primavera">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="verde-primavera">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="verde-maca" data-search="verde maçã verde-maca #73a839 plus — verdes">
+            <div class="callout callout-verde-maca h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Verde Maçã">Verde Maçã</h5>
+                    <span class="font-monospace x-small opacity-75">#73a839</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-verde-maca</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="verde-maca">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="verde-maca">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="verde-floresta-claro" data-search="verde floresta claro verde-floresta-claro #28a745 plus — verdes">
+            <div class="callout callout-verde-floresta-claro h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Verde Floresta Claro">Verde Floresta Claro</h5>
+                    <span class="font-monospace x-small opacity-75">#28a745</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-verde-floresta-claro</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="verde-floresta-claro">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="verde-floresta-claro">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="verde-lima-vivo" data-search="verde lima vivo verde-lima-vivo #3fb618 plus — verdes">
+            <div class="callout callout-verde-lima-vivo h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Verde Lima Vivo">Verde Lima Vivo</h5>
+                    <span class="font-monospace x-small opacity-75">#3fb618</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-verde-lima-vivo</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="verde-lima-vivo">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="verde-lima-vivo">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="verde-musgo" data-search="verde musgo verde-musgo #469408 plus — verdes">
+            <div class="callout callout-verde-musgo h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Verde Musgo">Verde Musgo</h5>
+                    <span class="font-monospace x-small opacity-75">#469408</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-verde-musgo</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="verde-musgo">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="verde-musgo">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="co-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Verde-água / Teal</h3>
+          <span class="badge text-bg-secondary co-fam-count">3</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="turquesa-neon" data-search="turquesa neon turquesa-neon #32fbe2 plus — verde-água / teal">
+            <div class="callout callout-turquesa-neon h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Turquesa Neon">Turquesa Neon</h5>
+                    <span class="font-monospace x-small opacity-75">#32fbe2</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-turquesa-neon</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="turquesa-neon">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="turquesa-neon">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="verde-agua-classico" data-search="verde-água clássico verde-agua-classico #20c997 plus — verde-água / teal">
+            <div class="callout callout-verde-agua-classico h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Verde-água Clássico">Verde-água Clássico</h5>
+                    <span class="font-monospace x-small opacity-75">#20c997</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-verde-agua-classico</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="verde-agua-classico">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="verde-agua-classico">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="verde-mar" data-search="verde-mar verde-mar #2aa198 plus — verde-água / teal">
+            <div class="callout callout-verde-mar h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Verde-mar">Verde-mar</h5>
+                    <span class="font-monospace x-small opacity-75">#2aa198</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-verde-mar</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="verde-mar">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="verde-mar">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="co-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Cianos</h3>
+          <span class="badge text-bg-secondary co-fam-count">4</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="azul-ceu-claro" data-search="azul céu claro azul-ceu-claro #75caeb plus — cianos">
+            <div class="callout callout-azul-ceu-claro h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Azul Céu Claro">Azul Céu Claro</h5>
+                    <span class="font-monospace x-small opacity-75">#75caeb</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-azul-ceu-claro</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="azul-ceu-claro">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="azul-ceu-claro">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="azul-celeste" data-search="azul celeste azul-celeste #29abe0 plus — cianos">
+            <div class="callout callout-azul-celeste h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Azul Celeste">Azul Celeste</h5>
+                    <span class="font-monospace x-small opacity-75">#29abe0</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-azul-celeste</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="azul-celeste">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="azul-celeste">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="ciano-petroleo-claro" data-search="ciano petróleo claro ciano-petroleo-claro #17a2b8 plus — cianos">
+            <div class="callout callout-ciano-petroleo-claro h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Ciano Petróleo Claro">Ciano Petróleo Claro</h5>
+                    <span class="font-monospace x-small opacity-75">#17a2b8</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-ciano-petroleo-claro</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="ciano-petroleo-claro">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="ciano-petroleo-claro">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="azul-ceruleo-escuro" data-search="azul cerúleo escuro azul-ceruleo-escuro #008cba plus — cianos">
+            <div class="callout callout-azul-ceruleo-escuro h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Azul Cerúleo Escuro">Azul Cerúleo Escuro</h5>
+                    <span class="font-monospace x-small opacity-75">#008cba</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-azul-ceruleo-escuro</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="azul-ceruleo-escuro">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="azul-ceruleo-escuro">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="co-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Azuis</h3>
+          <span class="badge text-bg-secondary co-fam-count">8</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="azul-pervinca" data-search="azul pervinca azul-pervinca #686dc3 plus — azuis">
+            <div class="callout callout-azul-pervinca h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Azul Pervinca">Azul Pervinca</h5>
+                    <span class="font-monospace x-small opacity-75">#686dc3</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-azul-pervinca</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="azul-pervinca">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="azul-pervinca">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="azul-royal-vivo" data-search="azul royal vivo azul-royal-vivo #3459e6 plus — azuis">
+            <div class="callout callout-azul-royal-vivo h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Azul Royal Vivo">Azul Royal Vivo</h5>
+                    <span class="font-monospace x-small opacity-75">#3459e6</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-azul-royal-vivo</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="azul-royal-vivo">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="azul-royal-vivo">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="azul-material" data-search="azul material azul-material #2196f3 plus — azuis">
+            <div class="callout callout-azul-material h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Azul Material">Azul Material</h5>
+                    <span class="font-monospace x-small opacity-75">#2196f3</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-azul-material</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="azul-material">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="azul-material">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="azul-eletrico" data-search="azul elétrico azul-eletrico #007bff plus — azuis">
+            <div class="callout callout-azul-eletrico h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Azul Elétrico">Azul Elétrico</h5>
+                    <span class="font-monospace x-small opacity-75">#007bff</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-azul-eletrico</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="azul-eletrico">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="azul-eletrico">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="azul-jeans" data-search="azul jeans azul-jeans #446e9b plus — azuis">
+            <div class="callout callout-azul-jeans h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Azul Jeans">Azul Jeans</h5>
+                    <span class="font-monospace x-small opacity-75">#446e9b</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-azul-jeans</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="azul-jeans">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="azul-jeans">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="azul-cadete" data-search="azul cadete azul-cadete #375a7f plus — azuis">
+            <div class="callout callout-azul-cadete h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Azul Cadete">Azul Cadete</h5>
+                    <span class="font-monospace x-small opacity-75">#375a7f</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-azul-cadete</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="azul-cadete">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="azul-cadete">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="azul-meia-noite" data-search="azul meia-noite azul-meia-noite #2c3e50 plus — azuis">
+            <div class="callout callout-azul-meia-noite h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Azul Meia-noite">Azul Meia-noite</h5>
+                    <span class="font-monospace x-small opacity-75">#2c3e50</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-azul-meia-noite</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="azul-meia-noite">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="azul-meia-noite">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="azul-marinho-profundo" data-search="azul marinho profundo azul-marinho-profundo #033c73 plus — azuis">
+            <div class="callout callout-azul-marinho-profundo h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Azul Marinho Profundo">Azul Marinho Profundo</h5>
+                    <span class="font-monospace x-small opacity-75">#033c73</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-azul-marinho-profundo</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="azul-marinho-profundo">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="azul-marinho-profundo">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="co-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Índigos e Roxos</h3>
+          <span class="badge text-bg-secondary co-fam-count">6</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="roxo-ametista" data-search="roxo ametista roxo-ametista #9954bb plus — índigos e roxos">
+            <div class="callout callout-roxo-ametista h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Roxo Ametista">Roxo Ametista</h5>
+                    <span class="font-monospace x-small opacity-75">#9954bb</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-roxo-ametista</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="roxo-ametista">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="roxo-ametista">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="indigo-classico" data-search="índigo clássico indigo-classico #6f42c1 plus — índigos e roxos">
+            <div class="callout callout-indigo-classico h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Índigo Clássico">Índigo Clássico</h5>
+                    <span class="font-monospace x-small opacity-75">#6f42c1</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-indigo-classico</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="indigo-classico">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="indigo-classico">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="violeta-eletrico" data-search="violeta elétrico violeta-eletrico #6610f2 plus — índigos e roxos">
+            <div class="callout callout-violeta-eletrico h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Violeta Elétrico">Violeta Elétrico</h5>
+                    <span class="font-monospace x-small opacity-75">#6610f2</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-violeta-eletrico</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="violeta-eletrico">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="violeta-eletrico">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="roxo-purpura" data-search="roxo púrpura roxo-purpura #9c27b0 plus — índigos e roxos">
+            <div class="callout callout-roxo-purpura h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Roxo Púrpura">Roxo Púrpura</h5>
+                    <span class="font-monospace x-small opacity-75">#9c27b0</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-roxo-purpura</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="roxo-purpura">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="roxo-purpura">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="roxo-real" data-search="roxo real roxo-real #593196 plus — índigos e roxos">
+            <div class="callout callout-roxo-real h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Roxo Real">Roxo Real</h5>
+                    <span class="font-monospace x-small opacity-75">#593196</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-roxo-real</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="roxo-real">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="roxo-real">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="roxo-berinjela" data-search="roxo berinjela roxo-berinjela #613d7c plus — índigos e roxos">
+            <div class="callout callout-roxo-berinjela h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Roxo Berinjela">Roxo Berinjela</h5>
+                    <span class="font-monospace x-small opacity-75">#613d7c</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-roxo-berinjela</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="roxo-berinjela">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="roxo-berinjela">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="co-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Rosas e Magentas</h3>
+          <span class="badge text-bg-secondary co-fam-count">4</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="rosa-morango" data-search="rosa morango rosa-morango #fc346f plus — rosas e magentas">
+            <div class="callout callout-rosa-morango h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Rosa Morango">Rosa Morango</h5>
+                    <span class="font-monospace x-small opacity-75">#fc346f</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-rosa-morango</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="rosa-morango">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="rosa-morango">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="rosa-choque" data-search="rosa choque rosa-choque #e83e8c plus — rosas e magentas">
+            <div class="callout callout-rosa-choque h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Rosa Choque">Rosa Choque</h5>
+                    <span class="font-monospace x-small opacity-75">#e83e8c</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-rosa-choque</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="rosa-choque">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="rosa-choque">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="magenta-neon" data-search="magenta neon magenta-neon #ea39b8 plus — rosas e magentas">
+            <div class="callout callout-magenta-neon h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Magenta Neon">Magenta Neon</h5>
+                    <span class="font-monospace x-small opacity-75">#ea39b8</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-magenta-neon</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="magenta-neon">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="magenta-neon">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="vinho-borgonha" data-search="vinho borgonha vinho-borgonha #772953 plus — rosas e magentas">
+            <div class="callout callout-vinho-borgonha h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Vinho Borgonha">Vinho Borgonha</h5>
+                    <span class="font-monospace x-small opacity-75">#772953</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-vinho-borgonha</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="vinho-borgonha">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="vinho-borgonha">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="co-family-block mb-4" data-cat="plus">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h6 fw-bold mb-0">Plus — Neutros / Escala de Cinza</h3>
+          <span class="badge text-bg-secondary co-fam-count">8</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="branco" data-search="branco branco #ffffff plus — neutros / escala de cinza">
+            <div class="callout callout-branco h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Branco">Branco</h5>
+                    <span class="font-monospace x-small opacity-75">#ffffff</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-branco</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="branco">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="branco">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="cinza-nevoa" data-search="cinza névoa cinza-nevoa #dee2e6 plus — neutros / escala de cinza">
+            <div class="callout callout-cinza-nevoa h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Cinza Névoa">Cinza Névoa</h5>
+                    <span class="font-monospace x-small opacity-75">#dee2e6</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-cinza-nevoa</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="cinza-nevoa">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="cinza-nevoa">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="cinza-prata" data-search="cinza prata cinza-prata #b4bcc2 plus — neutros / escala de cinza">
+            <div class="callout callout-cinza-prata h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Cinza Prata">Cinza Prata</h5>
+                    <span class="font-monospace x-small opacity-75">#b4bcc2</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-cinza-prata</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="cinza-prata">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="cinza-prata">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="cinza-concreto" data-search="cinza concreto cinza-concreto #95a5a6 plus — neutros / escala de cinza">
+            <div class="callout callout-cinza-concreto h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Cinza Concreto">Cinza Concreto</h5>
+                    <span class="font-monospace x-small opacity-75">#95a5a6</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-cinza-concreto</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="cinza-concreto">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="cinza-concreto">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="cinza-chumbo-claro" data-search="cinza chumbo claro cinza-chumbo-claro #7b8a8b plus — neutros / escala de cinza">
+            <div class="callout callout-cinza-chumbo-claro h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Cinza Chumbo Claro">Cinza Chumbo Claro</h5>
+                    <span class="font-monospace x-small opacity-75">#7b8a8b</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-cinza-chumbo-claro</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="cinza-chumbo-claro">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="cinza-chumbo-claro">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="cinza-grafite" data-search="cinza grafite cinza-grafite #343a40 plus — neutros / escala de cinza">
+            <div class="callout callout-cinza-grafite h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Cinza Grafite">Cinza Grafite</h5>
+                    <span class="font-monospace x-small opacity-75">#343a40</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-cinza-grafite</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="cinza-grafite">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="cinza-grafite">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="cinza-onix" data-search="cinza ônix cinza-onix #212529 plus — neutros / escala de cinza">
+            <div class="callout callout-cinza-onix h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Cinza Ônix">Cinza Ônix</h5>
+                    <span class="font-monospace x-small opacity-75">#212529</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-cinza-onix</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="cinza-onix">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="cinza-onix">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4 co-gallery-item" data-cat="plus" data-slug="preto" data-search="preto preto #000000 plus — neutros / escala de cinza">
+            <div class="callout callout-preto h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="co-gal-icon d-none"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0 mt-1" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></span>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                    <h5 class="h6 fw-bold mb-0 text-truncate" title="Preto">Preto</h5>
+                    <span class="font-monospace x-small opacity-75">#000000</span>
+                  </div>
+                  <p class="small mb-0">
+                    Exemplo usando <code>.callout-preto</code> com <a href="#" onclick="return false;">link estilizado</a> automático.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-1 pt-1">
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small test-co-btn" data-slug="preto">Testar</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small copy-co-btn" data-slug="preto">Copiar HTML</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="copyFeedback" class="copy-feedback badge text-bg-dark px-3 py-2 shadow">Copiado!</div>
+
+  <script src="static/bs/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const COLORS = {"orange": {"name": "Orange", "hex": "#c84e10"}, "amber": {"name": "Amber", "hex": "#a56710"}, "olive": {"name": "Olive", "hex": "#5f7f0f"}, "teal": {"name": "Teal", "hex": "#12827d"}, "sky": {"name": "Sky", "hex": "#127caf"}, "indigo": {"name": "Indigo", "hex": "#6f60ea"}, "violet": {"name": "Violet", "hex": "#9553db"}, "fuchsia": {"name": "Fuchsia", "hex": "#b347be"}, "pink": {"name": "Pink", "hex": "#cd388d"}, "navy": {"name": "Navy", "hex": "#1d2d4c"}, "steel": {"name": "Steel", "hex": "#3a4860"}, "slate": {"name": "Slate", "hex": "#566577"}, "graphite": {"name": "Graphite", "hex": "#32363c"}, "midnight": {"name": "Midnight", "hex": "#1e1d2d"}, "lightblue": {"name": "Lightblue", "hex": "#3c8dbc"}, "lime": {"name": "Lime", "hex": "#01ff70"}, "maroon": {"name": "Maroon", "hex": "#d81b60"}, "blue": {"name": "Blue", "hex": "#007bff"}, "purple": {"name": "Purple", "hex": "#6f42c1"}, "red": {"name": "Red", "hex": "#dc3545"}, "yellow": {"name": "Yellow", "hex": "#ffc107"}, "green": {"name": "Green", "hex": "#28a745"}, "cyan": {"name": "Cyan", "hex": "#17a2b8"}, "gray": {"name": "Gray", "hex": "#6c757d"}, "gray-dark": {"name": "Gray Dark", "hex": "#343a40"}, "gray-light": {"name": "Gray Light", "hex": "#f2f4f5"}, "white": {"name": "White", "hex": "#ffffff"}, "black": {"name": "Black", "hex": "#000000"}, "coral-vibrante": {"name": "Coral Vibrante", "hex": "#ff7851"}, "coral-rosado": {"name": "Coral Rosado", "hex": "#eb6864"}, "vermelho-tomate": {"name": "Vermelho Tomate", "hex": "#ff4136"}, "carmesim-classico": {"name": "Carmesim Clássico", "hex": "#dc3545"}, "vermelho-cinabrio": {"name": "Vermelho Cinábrio", "hex": "#df382c"}, "vermelho-sangue": {"name": "Vermelho Sangue", "hex": "#cc0000"}, "damasco-dourado": {"name": "Damasco Dourado", "hex": "#f0ad4e"}, "laranja-vibrante": {"name": "Laranja Vibrante", "hex": "#fd7e14"}, "laranja-chama": {"name": "Laranja Chama", "hex": "#e95420"}, "laranja-ambar": {"name": "Laranja Âmbar", "hex": "#ff9800"}, "laranja-terracota": {"name": "Laranja Terracota", "hex": "#df6919"}, "laranja-ocre": {"name": "Laranja Ocre", "hex": "#d9831f"}, "amarelo-limao": {"name": "Amarelo Limão", "hex": "#f5e625"}, "amarelo-ambar": {"name": "Amarelo Âmbar", "hex": "#ffc107"}, "amarelo-mostarda": {"name": "Amarelo Mostarda", "hex": "#b58900"}, "verde-menta-neon": {"name": "Verde Menta Neon", "hex": "#3cf281"}, "verde-pistache": {"name": "Verde Pistache", "hex": "#93c54b"}, "verde-primavera": {"name": "Verde Primavera", "hex": "#4bbf73"}, "verde-maca": {"name": "Verde Maçã", "hex": "#73a839"}, "verde-floresta-claro": {"name": "Verde Floresta Claro", "hex": "#28a745"}, "verde-lima-vivo": {"name": "Verde Lima Vivo", "hex": "#3fb618"}, "verde-musgo": {"name": "Verde Musgo", "hex": "#469408"}, "turquesa-neon": {"name": "Turquesa Neon", "hex": "#32fbe2"}, "verde-agua-classico": {"name": "Verde-água Clássico", "hex": "#20c997"}, "verde-mar": {"name": "Verde-mar", "hex": "#2aa198"}, "azul-ceu-claro": {"name": "Azul Céu Claro", "hex": "#75caeb"}, "azul-celeste": {"name": "Azul Celeste", "hex": "#29abe0"}, "ciano-petroleo-claro": {"name": "Ciano Petróleo Claro", "hex": "#17a2b8"}, "azul-ceruleo-escuro": {"name": "Azul Cerúleo Escuro", "hex": "#008cba"}, "azul-pervinca": {"name": "Azul Pervinca", "hex": "#686dc3"}, "azul-royal-vivo": {"name": "Azul Royal Vivo", "hex": "#3459e6"}, "azul-material": {"name": "Azul Material", "hex": "#2196f3"}, "azul-eletrico": {"name": "Azul Elétrico", "hex": "#007bff"}, "azul-jeans": {"name": "Azul Jeans", "hex": "#446e9b"}, "azul-cadete": {"name": "Azul Cadete", "hex": "#375a7f"}, "azul-meia-noite": {"name": "Azul Meia-noite", "hex": "#2c3e50"}, "azul-marinho-profundo": {"name": "Azul Marinho Profundo", "hex": "#033c73"}, "roxo-ametista": {"name": "Roxo Ametista", "hex": "#9954bb"}, "indigo-classico": {"name": "Índigo Clássico", "hex": "#6f42c1"}, "violeta-eletrico": {"name": "Violeta Elétrico", "hex": "#6610f2"}, "roxo-purpura": {"name": "Roxo Púrpura", "hex": "#9c27b0"}, "roxo-real": {"name": "Roxo Real", "hex": "#593196"}, "roxo-berinjela": {"name": "Roxo Berinjela", "hex": "#613d7c"}, "rosa-morango": {"name": "Rosa Morango", "hex": "#fc346f"}, "rosa-choque": {"name": "Rosa Choque", "hex": "#e83e8c"}, "magenta-neon": {"name": "Magenta Neon", "hex": "#ea39b8"}, "vinho-borgonha": {"name": "Vinho Borgonha", "hex": "#772953"}, "branco": {"name": "Branco", "hex": "#ffffff"}, "cinza-nevoa": {"name": "Cinza Névoa", "hex": "#dee2e6"}, "cinza-prata": {"name": "Cinza Prata", "hex": "#b4bcc2"}, "cinza-concreto": {"name": "Cinza Concreto", "hex": "#95a5a6"}, "cinza-chumbo-claro": {"name": "Cinza Chumbo Claro", "hex": "#7b8a8b"}, "cinza-grafite": {"name": "Cinza Grafite", "hex": "#343a40"}, "cinza-onix": {"name": "Cinza Ônix", "hex": "#212529"}, "preto": {"name": "Preto", "hex": "#000000"}};
+    const ICONS = {"info": "<svg width=\"18\" height=\"18\" fill=\"currentColor\" viewBox=\"0 0 16 16\" class=\"flex-shrink-0 mt-1\" aria-hidden=\"true\"><path d=\"M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z\"/></svg>", "check": "<svg width=\"18\" height=\"18\" fill=\"currentColor\" viewBox=\"0 0 16 16\" class=\"flex-shrink-0 mt-1\" aria-hidden=\"true\"><path d=\"M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z\"/></svg>", "warn": "<svg width=\"18\" height=\"18\" fill=\"currentColor\" viewBox=\"0 0 16 16\" class=\"flex-shrink-0 mt-1\" aria-hidden=\"true\"><path d=\"M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z\"/></svg>", "danger": "<svg width=\"18\" height=\"18\" fill=\"currentColor\" viewBox=\"0 0 16 16\" class=\"flex-shrink-0 mt-1\" aria-hidden=\"true\"><path d=\"M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293 5.354 4.646z\"/></svg>", "bulb": "<svg width=\"18\" height=\"18\" fill=\"currentColor\" viewBox=\"0 0 16 16\" class=\"flex-shrink-0 mt-1\" aria-hidden=\"true\"><path d=\"M2 6a6 6 0 1 1 10.174 4.31c-.203.196-.359.4-.453.619l-.762 1.769A.5.5 0 0 1 10.5 13h-5a.5.5 0 0 1-.46-.302l-.761-1.77a1.964 1.964 0 0 0-.453-.618A5.984 5.984 0 0 1 2 6zm3 8.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1l-.224.447a1 1 0 0 1-.894.553H6.618a1 1 0 0 1-.894-.553L5.5 15a.5.5 0 0 1-.5-.5z\"/></svg>"};
+
+    // Theme toggle
+    const htmlEl = document.documentElement;
+    const toggleThemeBtn = document.getElementById('toggleTheme');
+    toggleThemeBtn.addEventListener('click', () => {
+      const isDark = htmlEl.getAttribute('data-bs-theme') === 'dark';
+      htmlEl.setAttribute('data-bs-theme', isDark ? 'light' : 'dark');
+      toggleThemeBtn.textContent = isDark ? 'Alternar Tema Escuro' : 'Alternar Tema Claro';
+      toggleThemeBtn.className = isDark ? 'btn btn-dark btn-sm' : 'btn btn-light btn-sm';
+    });
+
+    // Copy feedback
+    const copyFeedback = document.getElementById('copyFeedback');
+    let feedbackTimer = null;
+    function showFeedback(msg) {
+      copyFeedback.textContent = msg;
+      copyFeedback.classList.add('show');
+      clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(() => copyFeedback.classList.remove('show'), 1800);
+    }
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showFeedback(label || 'HTML copiado!');
+      } catch {
+        showFeedback('Não foi possível copiar');
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function buildCalloutHtml(slug, style, iconKey, title, text, showLink, dismissible) {
+      const classes = ['callout', `callout-${slug}`];
+      if (style === 'shadow') classes.push('shadow-sm');
+      if (style === 'wide') classes.push('callout-wide');
+      if (style === 'surface') classes.push('callout-surface', 'shadow-sm');
+      if (dismissible) classes.push('pe-5');
+
+      const safeTitle = escapeHtml(title || COLORS[slug].name);
+      const safeText = escapeHtml(text || 'Conteúdo do callout.');
+      const extraInline = showLink ? ` Veja <code>.callout-${slug}</code> e <a href="#">saiba mais</a>.` : '';
+      const closeBtn = dismissible
+        ? '\n  <button type="button" class="btn-close position-absolute top-0 end-0 m-3" aria-label="Fechar"></button>'
+        : '';
+
+      if (iconKey !== 'none' && ICONS[iconKey]) {
+        return `<div class="${classes.join(' ')}">${closeBtn}\n  <div class="d-flex gap-2 align-items-start">\n    ${ICONS[iconKey]}\n    <div>\n      <h5 class="h6 fw-bold mb-1">${safeTitle}</h5>\n      <p class="small mb-0">${safeText}${extraInline}</p>\n    </div>\n  </div>\n</div>`;
+      }
+
+      return `<div class="${classes.join(' ')}">${closeBtn}\n  <h5 class="h6 fw-bold mb-1">${safeTitle}</h5>\n  <p class="small mb-0">${safeText}${extraInline}</p>\n</div>`;
+    }
+
+    // 1. Playground
+    const pgColor = document.getElementById('pgColor');
+    const pgStyle = document.getElementById('pgStyle');
+    const pgIcon = document.getElementById('pgIcon');
+    const pgTitle = document.getElementById('pgTitle');
+    const pgText = document.getElementById('pgText');
+    const pgShowLink = document.getElementById('pgShowLink');
+    const pgDismiss = document.getElementById('pgDismiss');
+    const pgPreview = document.getElementById('pgPreview');
+    const pgCode = document.getElementById('pgCode');
+
+    function renderPlayground() {
+      const snippet = buildCalloutHtml(
+        pgColor.value, pgStyle.value, pgIcon.value, pgTitle.value, pgText.value, pgShowLink.checked, pgDismiss.checked
+      );
+      pgPreview.innerHTML = snippet.replace('class="callout ', 'class="callout mb-0 ');
+      pgCode.textContent = snippet;
+
+      const previewClose = pgPreview.querySelector('.btn-close');
+      if (previewClose) {
+        previewClose.addEventListener('click', () => showFeedback('Clique de fechar testado na prévia!'));
+      }
+    }
+
+    [pgColor, pgStyle, pgIcon, pgTitle, pgText, pgShowLink, pgDismiss].forEach(el => {
+      el.addEventListener('input', renderPlayground);
+      el.addEventListener('change', renderPlayground);
+    });
+    document.getElementById('copyPgHtml').addEventListener('click', () => copyText(pgCode.textContent, 'HTML do Callout copiado!'));
+    renderPlayground();
+
+    // 2. Dismissible demo callouts
+    const restoreBtn = document.getElementById('restoreDismissedBtn');
+    document.querySelectorAll('.demo-close-co').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.closest('.demo-dismissible').classList.add('d-none');
+        restoreBtn.classList.remove('d-none');
+      });
+    });
+    restoreBtn.addEventListener('click', () => {
+      document.querySelectorAll('.demo-dismissible').forEach(el => el.classList.remove('d-none'));
+      restoreBtn.classList.add('d-none');
+    });
+
+    // 3. Gallery style switcher
+    let galleryStyle = 'default';
+    const galleryItems = Array.from(document.querySelectorAll('.co-gallery-item'));
+    const familyBlocks = Array.from(document.querySelectorAll('.co-family-block'));
+
+    function applyGalleryStyle(mode) {
+      galleryStyle = mode;
+      galleryItems.forEach(item => {
+        const slug = item.dataset.slug;
+        const box = item.querySelector('.co-gal-box');
+        const icon = item.querySelector('.co-gal-icon');
+        box.className = `callout callout-${slug} h-100 mb-0 d-flex flex-column justify-content-between gap-2 co-gal-box`;
+        icon.classList.toggle('d-none', mode !== 'icon');
+        if (mode === 'surface') box.classList.add('callout-surface', 'shadow-sm');
+      });
+    }
+
+    document.querySelectorAll('#galleryStyleBtns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#galleryStyleBtns button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyGalleryStyle(btn.dataset.style);
+      });
+    });
+
+    document.querySelectorAll('.test-co-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const slug = btn.dataset.slug;
+        pgColor.value = slug;
+        pgTitle.value = `Callout ${COLORS[slug].name}`;
+        if (galleryStyle === 'surface') pgStyle.value = 'surface';
+        else pgStyle.value = 'default';
+        pgIcon.value = galleryStyle === 'icon' ? 'info' : 'none';
+        renderPlayground();
+        pgPreview.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showFeedback(`Cor "${COLORS[slug].name}" carregada no Construtor!`);
+      });
+    });
+
+    document.querySelectorAll('.copy-co-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const slug = btn.dataset.slug;
+        const info = COLORS[slug];
+        const st = galleryStyle === 'surface' ? 'surface' : 'default';
+        const ic = galleryStyle === 'icon' ? 'info' : 'none';
+        const snippet = buildCalloutHtml(slug, st, ic, info.name, `Callout estilizado com ${info.name} (${info.hex}).`, true, false);
+        copyText(snippet, `Callout "${info.name}" copiado!`);
+      });
+    });
+
+    // Search & category filter
+    const searchInput = document.getElementById('searchInput');
+    const galleryCounter = document.getElementById('galleryCounter');
+    let activeCat = 'all';
+
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      let visibleTotal = 0;
+
+      galleryItems.forEach(item => {
+        const matchCat = activeCat === 'all' || item.dataset.cat === activeCat;
+        const matchText = !q || item.dataset.search.includes(q);
+        const show = matchCat && matchText;
+        item.classList.toggle('d-none', !show);
+        if (show) visibleTotal++;
+      });
+
+      familyBlocks.forEach(block => {
+        const visibleInBlock = block.querySelectorAll('.co-gallery-item:not(.d-none)').length;
+        block.classList.toggle('d-none', visibleInBlock === 0);
+        const badge = block.querySelector('.co-fam-count');
+        if (badge) badge.textContent = visibleInBlock;
+      });
+
+      galleryCounter.textContent = `${visibleTotal} ${visibleTotal === 1 ? 'cor visível' : 'cores visíveis'}`;
+    }
+
+    searchInput.addEventListener('input', applyFilter);
+    document.querySelectorAll('#catFilters button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#catFilters button').forEach(b => {
+          b.classList.remove('btn-primary', 'active');
+          b.classList.add('btn-outline-secondary');
+        });
+        btn.classList.remove('btn-outline-secondary');
+        btn.classList.add('btn-primary', 'active');
+        activeCat = btn.dataset.filter;
+        applyFilter();
+      });
+    });
+  </script>
+</body>
+</html>

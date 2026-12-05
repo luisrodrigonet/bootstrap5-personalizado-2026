@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplos de Badges — AdminLTE Colors Plus (83 Cores)</title>
+  <link rel="stylesheet" href="../static/bs/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/bs-5.3.8-lr/adminlte-colors-plus.css">
+  <style>
+    body {
+      padding-bottom: 4rem;
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 0.375rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      vertical-align: middle;
+    }
+    .avatar-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .avatar-dot {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--bs-body-bg);
+    }
+    .badge-close-btn {
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-weight: 700;
+      line-height: 1;
+      padding: 0 0 0 0.35rem;
+      cursor: pointer;
+      opacity: 0.8;
+    }
+    .badge-close-btn:hover {
+      opacity: 1;
+    }
+    .btn-app-icon {
+      display: block;
+      font-size: 1.15rem;
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+    .code-box {
+      background: var(--bs-tertiary-bg);
+      border: 1px solid var(--bs-border-color);
+      font-family: var(--bs-font-monospace);
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-pill {
+      background: var(--bs-tertiary-bg);
+      color: var(--bs-body-color);
+      border: 1px solid var(--bs-border-color);
+      border-radius: 0.25rem;
+      font-family: var(--bs-font-monospace);
+      font-size: 0.72rem;
+      padding: 0.15rem 0.45rem;
+      cursor: pointer;
+    }
+    .copy-pill:hover {
+      background: var(--bs-secondary-bg);
+    }
+    .copy-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1080;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="py-4 border-bottom bg-body-tertiary mb-4">
+    <div class="container-xxl">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Badges com AdminLTE Colors Plus (83 Cores)</h1>
+          <p class="mb-0 text-body-secondary small">
+            Exemplos de badges usando <code>.text-bg-*</code>, <code>.bg-gradient-*</code>, <code>.bg-*</code> + <code>.bg-opacity-*</code>, <code>.border-*</code> e <code>.btn-app</code> de <code>adminlte-colors-plus.css</code>.
+          </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" id="toggleTheme" class="btn btn-dark btn-sm">Alternar Tema Escuro</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-xxl d-flex flex-column gap-5">
+
+    <!-- =========================================================
+         1. CONSTRUTOR INTERATIVO DE BADGE
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-teal">1</span>
+        <h2 class="h4 fw-bold mb-0">Construtor Interativo de Badge</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-5">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Personalização</div>
+            <div class="card-body d-flex flex-column gap-3">
+              <div class="row g-2">
+                <div class="col-12 col-sm-7">
+                  <label for="pgColor" class="form-label small fw-bold mb-1">Cor (todas as 83 cores)</label>
+                  <select id="pgColor" class="form-select form-select-sm">
+                    <optgroup label="AdminLTE v4 (14)">
+              <option value="orange">Orange (#c84e10)</option>
+              <option value="amber">Amber (#a56710)</option>
+              <option value="olive">Olive (#5f7f0f)</option>
+              <option value="teal" selected>Teal (#12827d)</option>
+              <option value="sky">Sky (#127caf)</option>
+              <option value="indigo">Indigo (#6f60ea)</option>
+              <option value="violet">Violet (#9553db)</option>
+              <option value="fuchsia">Fuchsia (#b347be)</option>
+              <option value="pink">Pink (#cd388d)</option>
+              <option value="navy">Navy (#1d2d4c)</option>
+              <option value="steel">Steel (#3a4860)</option>
+              <option value="slate">Slate (#566577)</option>
+              <option value="graphite">Graphite (#32363c)</option>
+              <option value="midnight">Midnight (#1e1d2d)</option>
+              </optgroup>
+              <optgroup label="AdminLTE 3 Compat (14)">
+              <option value="lightblue">Lightblue (#3c8dbc)</option>
+              <option value="lime">Lime (#01ff70)</option>
+              <option value="maroon">Maroon (#d81b60)</option>
+              <option value="blue">Blue (#007bff)</option>
+              <option value="purple">Purple (#6f42c1)</option>
+              <option value="red">Red (#dc3545)</option>
+              <option value="yellow">Yellow (#ffc107)</option>
+              <option value="green">Green (#28a745)</option>
+              <option value="cyan">Cyan (#17a2b8)</option>
+              <option value="gray">Gray (#6c757d)</option>
+              <option value="gray-dark">Gray Dark (#343a40)</option>
+              <option value="gray-light">Gray Light (#f2f4f5)</option>
+              <option value="white">White (#ffffff)</option>
+              <option value="black">Black (#000000)</option>
+              </optgroup>
+              <optgroup label="Plus — Vermelhos (6)">
+              <option value="coral-vibrante">Coral Vibrante (#ff7851)</option>
+              <option value="coral-rosado">Coral Rosado (#eb6864)</option>
+              <option value="vermelho-tomate">Vermelho Tomate (#ff4136)</option>
+              <option value="carmesim-classico">Carmesim Clássico (#dc3545)</option>
+              <option value="vermelho-cinabrio">Vermelho Cinábrio (#df382c)</option>
+              <option value="vermelho-sangue">Vermelho Sangue (#cc0000)</option>
+              </optgroup>
+              <optgroup label="Plus — Laranjas (6)">
+              <option value="damasco-dourado">Damasco Dourado (#f0ad4e)</option>
+              <option value="laranja-vibrante">Laranja Vibrante (#fd7e14)</option>
+              <option value="laranja-chama">Laranja Chama (#e95420)</option>
+              <option value="laranja-ambar">Laranja Âmbar (#ff9800)</option>
+              <option value="laranja-terracota">Laranja Terracota (#df6919)</option>
+              <option value="laranja-ocre">Laranja Ocre (#d9831f)</option>
+              </optgroup>
+              <optgroup label="Plus — Amarelos (3)">
+              <option value="amarelo-limao">Amarelo Limão (#f5e625)</option>
+              <option value="amarelo-ambar">Amarelo Âmbar (#ffc107)</option>
+              <option value="amarelo-mostarda">Amarelo Mostarda (#b58900)</option>
+              </optgroup>
+              <optgroup label="Plus — Verdes (7)">
+              <option value="verde-menta-neon">Verde Menta Neon (#3cf281)</option>
+              <option value="verde-pistache">Verde Pistache (#93c54b)</option>
+              <option value="verde-primavera">Verde Primavera (#4bbf73)</option>
+              <option value="verde-maca">Verde Maçã (#73a839)</option>
+              <option value="verde-floresta-claro">Verde Floresta Claro (#28a745)</option>
+              <option value="verde-lima-vivo">Verde Lima Vivo (#3fb618)</option>
+              <option value="verde-musgo">Verde Musgo (#469408)</option>
+              </optgroup>
+              <optgroup label="Plus — Verde-água / Teal (3)">
+              <option value="turquesa-neon">Turquesa Neon (#32fbe2)</option>
+              <option value="verde-agua-classico">Verde-água Clássico (#20c997)</option>
+              <option value="verde-mar">Verde-mar (#2aa198)</option>
+              </optgroup>
+              <optgroup label="Plus — Cianos (4)">
+              <option value="azul-ceu-claro">Azul Céu Claro (#75caeb)</option>
+              <option value="azul-celeste">Azul Celeste (#29abe0)</option>
+              <option value="ciano-petroleo-claro">Ciano Petróleo Claro (#17a2b8)</option>
+              <option value="azul-ceruleo-escuro">Azul Cerúleo Escuro (#008cba)</option>
+              </optgroup>
+              <optgroup label="Plus — Azuis (8)">
+              <option value="azul-pervinca">Azul Pervinca (#686dc3)</option>
+              <option value="azul-royal-vivo">Azul Royal Vivo (#3459e6)</option>
+              <option value="azul-material">Azul Material (#2196f3)</option>
+              <option value="azul-eletrico">Azul Elétrico (#007bff)</option>
+              <option value="azul-jeans">Azul Jeans (#446e9b)</option>
+              <option value="azul-cadete">Azul Cadete (#375a7f)</option>
+              <option value="azul-meia-noite">Azul Meia-noite (#2c3e50)</option>
+              <option value="azul-marinho-profundo">Azul Marinho Profundo (#033c73)</option>
+              </optgroup>
+              <optgroup label="Plus — Índigos e Roxos (6)">
+              <option value="roxo-ametista">Roxo Ametista (#9954bb)</option>
+              <option value="indigo-classico">Índigo Clássico (#6f42c1)</option>
+              <option value="violeta-eletrico">Violeta Elétrico (#6610f2)</option>
+              <option value="roxo-purpura">Roxo Púrpura (#9c27b0)</option>
+              <option value="roxo-real">Roxo Real (#593196)</option>
+              <option value="roxo-berinjela">Roxo Berinjela (#613d7c)</option>
+              </optgroup>
+              <optgroup label="Plus — Rosas e Magentas (4)">
+              <option value="rosa-morango">Rosa Morango (#fc346f)</option>
+              <option value="rosa-choque">Rosa Choque (#e83e8c)</option>
+              <option value="magenta-neon">Magenta Neon (#ea39b8)</option>
+              <option value="vinho-borgonha">Vinho Borgonha (#772953)</option>
+              </optgroup>
+              <optgroup label="Plus — Neutros / Escala de Cinza (8)">
+              <option value="branco">Branco (#ffffff)</option>
+              <option value="cinza-nevoa">Cinza Névoa (#dee2e6)</option>
+              <option value="cinza-prata">Cinza Prata (#b4bcc2)</option>
+              <option value="cinza-concreto">Cinza Concreto (#95a5a6)</option>
+              <option value="cinza-chumbo-claro">Cinza Chumbo Claro (#7b8a8b)</option>
+              <option value="cinza-grafite">Cinza Grafite (#343a40)</option>
+              <option value="cinza-onix">Cinza Ônix (#212529)</option>
+              <option value="preto">Preto (#000000)</option>
+              </optgroup>
+                  </select>
+                </div>
+                <div class="col-12 col-sm-5">
+                  <label for="pgText" class="form-label small fw-bold mb-1">Texto</label>
+                  <input type="text" id="pgText" class="form-control form-control-sm" value="Em Produção">
+                </div>
+              </div>
+
+              <div class="row g-2">
+                <div class="col-12 col-sm-7">
+                  <label for="pgStyle" class="form-label small fw-bold mb-1">Estilo</label>
+                  <select id="pgStyle" class="form-select form-select-sm">
+                    <option value="solid" selected>Sólido (.text-bg-*)</option>
+                    <option value="gradient">Gradiente (.bg-gradient-*)</option>
+                    <option value="soft">Sutil / Soft (.bg-opacity-10 + .border-*)</option>
+                    <option value="outline">Outline (.border-* + .text-*)</option>
+                  </select>
+                </div>
+                <div class="col-12 col-sm-5">
+                  <label for="pgSize" class="form-label small fw-bold mb-1">Tamanho</label>
+                  <select id="pgSize" class="form-select form-select-sm">
+                    <option value="" selected>Padrão</option>
+                    <option value="fs-6">Médio (fs-6)</option>
+                    <option value="fs-5">Grande (fs-5)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-3 pt-1">
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="optPill" checked>
+                  <label class="form-check-label small" for="optPill"><code>.rounded-pill</code></label>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="optDot" checked>
+                  <label class="form-check-label small" for="optDot">Ponto indicador</label>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="optRemovable">
+                  <label class="form-check-label small" for="optRemovable">Botão fechar (×)</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-7 d-flex flex-column gap-3">
+          <div class="card shadow-sm">
+            <div class="card-header fw-bold">Pré-visualização ao Vivo</div>
+            <div class="card-body py-4 d-flex flex-wrap align-items-center justify-content-center gap-3" id="pgPreview"></div>
+          </div>
+
+          <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center py-2">
+              <span class="small fw-bold text-body-secondary">Código HTML gerado</span>
+              <button type="button" id="copyPgHtml" class="btn btn-sm btn-outline-secondary py-0">Copiar HTML</button>
+            </div>
+            <div class="card-body p-2">
+              <pre id="pgCode" class="code-box p-3 rounded-1 mb-0"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. 4 ESTILOS DE BADGES & ESCALA EM TÍTULOS
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-indigo">2</span>
+        <h2 class="h4 fw-bold mb-0">Estilos de Badges e Escala em Títulos</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-7">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">4 Variações Visuais</div>
+            <div class="card-body d-flex flex-column gap-3">
+              <div>
+                <div class="small fw-bold text-body-secondary mb-2">Sólidos (<code>.badge.text-bg-*</code>)</div>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge text-bg-azul-royal-vivo">Azul Royal</span>
+                  <span class="badge text-bg-teal">Teal</span>
+                  <span class="badge text-bg-indigo">Indigo</span>
+                  <span class="badge text-bg-orange">Orange</span>
+                  <span class="badge text-bg-amarelo-ambar">Amarelo Âmbar</span>
+                  <span class="badge text-bg-carmesim-classico">Carmesim</span>
+                  <span class="badge text-bg-fuchsia">Fuchsia</span>
+                  <span class="badge text-bg-navy">Navy</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="small fw-bold text-body-secondary mb-2">Gradientes Pill (<code>.badge.rounded-pill.bg-gradient-*</code>)</div>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge rounded-pill bg-gradient-azul-royal-vivo">Azul Royal</span>
+                  <span class="badge rounded-pill bg-gradient-teal">Teal</span>
+                  <span class="badge rounded-pill bg-gradient-indigo">Indigo</span>
+                  <span class="badge rounded-pill bg-gradient-orange">Orange</span>
+                  <span class="badge rounded-pill bg-gradient-verde-floresta-claro">Verde Floresta</span>
+                  <span class="badge rounded-pill bg-gradient-roxo-real">Roxo Real</span>
+                  <span class="badge rounded-pill bg-gradient-rosa-choque">Rosa Choque</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="small fw-bold text-body-secondary mb-2">Sutil / Soft com Ponto (<code>.bg-*.bg-opacity-10.text-*.border.border-*</code>)</div>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge rounded-pill bg-verde-floresta-claro bg-opacity-10 text-verde-floresta-claro border border-verde-floresta-claro"><span class="status-dot bg-verde-floresta-claro me-1"></span>Ativo</span>
+                  <span class="badge rounded-pill bg-sky bg-opacity-10 text-sky border border-sky"><span class="status-dot bg-sky me-1"></span>Em revisão</span>
+                  <span class="badge rounded-pill bg-amber bg-opacity-10 text-amber border border-amber"><span class="status-dot bg-amber me-1"></span>Pendente</span>
+                  <span class="badge rounded-pill bg-carmesim-classico bg-opacity-10 text-carmesim-classico border border-carmesim-classico"><span class="status-dot bg-carmesim-classico me-1"></span>Erro</span>
+                  <span class="badge rounded-pill bg-indigo bg-opacity-10 text-indigo border border-indigo"><span class="status-dot bg-indigo me-1"></span>Beta</span>
+                  <span class="badge rounded-pill bg-fuchsia bg-opacity-10 text-fuchsia border border-fuchsia"><span class="status-dot bg-fuchsia me-1"></span>Destaque</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="small fw-bold text-body-secondary mb-2">Outline (<code>.badge.border.border-*.text-*</code>)</div>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge border border-navy text-navy">v5.3.9</span>
+                  <span class="badge border border-teal text-teal">REST API</span>
+                  <span class="badge border border-orange text-orange">Webhook</span>
+                  <span class="badge border border-roxo-ametista text-roxo-ametista">GraphQL</span>
+                  <span class="badge border border-coral-vibrante text-coral-vibrante">Hotfix</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Escala Automática em Títulos</div>
+            <div class="card-body d-flex flex-column justify-content-center gap-2">
+              <h1 class="mb-1">Título H1 <span class="badge text-bg-indigo">Novo</span></h1>
+              <h2 class="mb-1">Título H2 <span class="badge text-bg-teal">v4.8</span></h2>
+              <h3 class="mb-1">Título H3 <span class="badge bg-gradient-orange">Destaque</span></h3>
+              <h4 class="mb-1">Título H4 <span class="badge rounded-pill text-bg-roxo-ametista">Pro</span></h4>
+              <h5 class="mb-1">Título H5 <span class="badge text-bg-sky">Info</span></h5>
+              <h6 class="mb-0">Título H6 <span class="badge text-bg-coral-vibrante">Alerta</span></h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. BOTÕES, NOTIFICAÇÕES FLUTUANTES E .btn-app (ADMINLTE)
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-orange">3</span>
+        <h2 class="h4 fw-bold mb-0">Badges em Botões, Contadores Posicionados e <code>.btn-app</code></h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Botões com Contadores e Badges Flutuantes</div>
+            <div class="card-body d-flex flex-column gap-4">
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-navy btn-sm">
+                  Notificações <span class="badge text-bg-turquesa-neon ms-1">4</span>
+                </button>
+                <button type="button" class="btn btn-teal btn-sm">
+                  Aprovados <span class="badge text-bg-white ms-1">28</span>
+                </button>
+                <button type="button" class="btn btn-outline-indigo btn-sm">
+                  Mensagens <span class="badge text-bg-indigo ms-1">12</span>
+                </button>
+                <button type="button" class="btn btn-outline-carmesim-classico btn-sm">
+                  Erros <span class="badge text-bg-carmesim-classico ms-1">3</span>
+                </button>
+              </div>
+
+              <div class="d-flex flex-wrap gap-4 pt-1">
+                <button type="button" class="btn btn-azul-royal-vivo position-relative">
+                  Caixa de Entrada
+                  <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-carmesim-classico">
+                    99+
+                    <span class="visually-hidden">mensagens não lidas</span>
+                  </span>
+                </button>
+
+                <button type="button" class="btn btn-roxo-real position-relative">
+                  Alertas
+                  <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-amarelo-ambar">
+                    7
+                  </span>
+                </button>
+
+                <button type="button" class="btn btn-slate position-relative">
+                  Perfil Online
+                  <span class="position-absolute top-0 start-100 translate-middle p-2 bg-verde-menta-neon border border-light rounded-circle">
+                    <span class="visually-hidden">online</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Botões de Aplicativo AdminLTE (<code>.btn-app &gt; .badge</code>)</div>
+            <div class="card-body d-flex flex-wrap align-items-center">
+              <a class="btn btn-app" href="#" onclick="return false;">
+                <span class="badge text-bg-teal">300</span>
+                <span class="btn-app-icon">📦</span> Produtos
+              </a>
+              <a class="btn btn-app" href="#" onclick="return false;">
+                <span class="badge text-bg-indigo">891</span>
+                <span class="btn-app-icon">👥</span> Usuários
+              </a>
+              <a class="btn btn-app" href="#" onclick="return false;">
+                <span class="badge text-bg-orange">67</span>
+                <span class="btn-app-icon">🛒</span> Pedidos
+              </a>
+              <a class="btn btn-app" href="#" onclick="return false;">
+                <span class="badge text-bg-carmesim-classico">12</span>
+                <span class="btn-app-icon">✉️</span> Inbox
+              </a>
+              <a class="btn btn-app btn-navy" href="#" onclick="return false;">
+                <span class="badge text-bg-amarelo-ambar">5</span>
+                <span class="btn-app-icon">⚙️</span> Config
+              </a>
+              <a class="btn btn-app btn-roxo-real" href="#" onclick="return false;">
+                <span class="badge text-bg-turquesa-neon">NEW</span>
+                <span class="btn-app-icon">⚡</span> Ações
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. CONTEXTO REAL: CHIPS REMOVÍVEIS, LIST GROUP E PRESENÇA
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="section-num text-bg-roxo-ametista">4</span>
+        <h2 class="h4 fw-bold mb-0">Uso Prático: Chips Removíveis, Listas e Presença</h2>
+      </div>
+
+      <div class="row g-4">
+        <!-- Removable filter chips -->
+        <div class="col-12 col-lg-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <span class="fw-bold">Filtros Ativos (Chips)</span>
+              <button type="button" id="restoreChips" class="btn btn-sm btn-outline-secondary py-0">Restaurar</button>
+            </div>
+            <div class="card-body">
+              <div id="chipContainer" class="d-flex flex-wrap gap-2">
+                <span class="badge rounded-pill text-bg-azul-royal-vivo py-2 px-3 d-inline-flex align-items-center">Status: Ativo <button type="button" class="badge-close-btn" aria-label="Remover">×</button></span>
+                <span class="badge rounded-pill text-bg-teal py-2 px-3 d-inline-flex align-items-center">Região: Sul <button type="button" class="badge-close-btn" aria-label="Remover">×</button></span>
+                <span class="badge rounded-pill text-bg-roxo-ametista py-2 px-3 d-inline-flex align-items-center">Plano: Enterprise <button type="button" class="badge-close-btn" aria-label="Remover">×</button></span>
+                <span class="badge rounded-pill text-bg-orange py-2 px-3 d-inline-flex align-items-center">SLA &lt; 2h <button type="button" class="badge-close-btn" aria-label="Remover">×</button></span>
+                <span class="badge rounded-pill bg-rosa-choque bg-opacity-10 text-rosa-choque border border-rosa-choque py-2 px-3 d-inline-flex align-items-center">Campanha Q4 <button type="button" class="badge-close-btn" aria-label="Remover">×</button></span>
+                <span class="badge rounded-pill bg-verde-floresta-claro bg-opacity-10 text-verde-floresta-claro border border-verde-floresta-claro py-2 px-3 d-inline-flex align-items-center">Verificado <button type="button" class="badge-close-btn" aria-label="Remover">×</button></span>
+              </div>
+              <div class="small text-body-secondary mt-3">Clique no <strong>×</strong> de qualquer badge para removê-lo.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- List Group with Colored Counters -->
+        <div class="col-12 col-lg-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">List Group com Contadores</div>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>Novos chamados</span>
+                <span class="badge rounded-pill text-bg-azul-eletrico">14</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>Em atendimento</span>
+                <span class="badge rounded-pill text-bg-teal">8</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>Aguardando cliente</span>
+                <span class="badge rounded-pill text-bg-amarelo-ambar">5</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>SLA crítico</span>
+                <span class="badge rounded-pill text-bg-carmesim-classico">2</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>Resolvidos hoje</span>
+                <span class="badge rounded-pill text-bg-verde-floresta-claro">41</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Presence & Team Status -->
+        <div class="col-12 col-lg-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Equipe &amp; Indicadores de Presença</div>
+            <div class="card-body d-flex flex-column gap-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="avatar-circle text-bg-indigo">AP<span class="avatar-dot bg-verde-menta-neon"></span></div>
+                <div class="flex-grow-1">
+                  <div class="fw-semibold small">Ana Paula</div>
+                  <div class="small text-body-secondary">Tech Lead</div>
+                </div>
+                <span class="badge rounded-pill bg-verde-floresta-claro bg-opacity-10 text-verde-floresta-claro border border-verde-floresta-claro">Online</span>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <div class="avatar-circle text-bg-navy">BC<span class="avatar-dot bg-amarelo-ambar"></span></div>
+                <div class="flex-grow-1">
+                  <div class="fw-semibold small">Bruno Costa</div>
+                  <div class="small text-body-secondary">Backend SRE</div>
+                </div>
+                <span class="badge rounded-pill bg-amber bg-opacity-10 text-amber border border-amber">Ausente</span>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <div class="avatar-circle text-bg-fuchsia">CD<span class="avatar-dot bg-carmesim-classico"></span></div>
+                <div class="flex-grow-1">
+                  <div class="fw-semibold small">Carla Dias</div>
+                  <div class="small text-body-secondary">Product Designer</div>
+                </div>
+                <span class="badge rounded-pill bg-carmesim-classico bg-opacity-10 text-carmesim-classico border border-carmesim-classico">Em reunião</span>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <div class="avatar-circle text-bg-slate">DS<span class="avatar-dot bg-cinza-concreto"></span></div>
+                <div class="flex-grow-1">
+                  <div class="fw-semibold small">Diego Souza</div>
+                  <div class="small text-body-secondary">QA Automation</div>
+                </div>
+                <span class="badge rounded-pill text-bg-slate">Offline</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. GALERIA COMPLETA DAS 83 CORES EM BADGES
+         ========================================================= -->
+    <section>
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="section-num text-bg-rosa-choque">5</span>
+          <h2 class="h4 fw-bold mb-0">Galeria das 83 Cores em Badges</h2>
+        </div>
+        <div class="btn-group btn-group-sm" role="group" aria-label="Estilo dos badges">
+          <button type="button" class="btn btn-dark gal-mode active" data-mode="solid">Sólido</button>
+          <button type="button" class="btn btn-outline-dark gal-mode" data-mode="pill">Pill</button>
+          <button type="button" class="btn btn-outline-dark gal-mode" data-mode="gradient">Gradiente</button>
+          <button type="button" class="btn btn-outline-dark gal-mode" data-mode="soft">Soft</button>
+          <button type="button" class="btn btn-outline-dark gal-mode" data-mode="outline">Outline</button>
+        </div>
+      </div>
+
+      <div class="row g-2 align-items-center mb-3">
+        <div class="col-12 col-md-4">
+          <input type="search" id="galSearch" class="form-control form-control-sm" placeholder="Filtrar por nome, grupo ou HEX (ex: lime, coral, #6f60ea)...">
+        </div>
+        <div class="col-12 col-md-8 d-flex flex-wrap gap-1">
+          <button type="button" class="btn btn-sm btn-dark gal-filter active" data-group="all">Todas (83)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="lte4">AdminLTE v4 (14)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="lte3">AdminLTE 3 (14)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-vermelhos">Vermelhos (6)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-laranjas">Laranjas (6)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-amarelos">Amarelos (3)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-verdes">Verdes (7)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-verde-agua">Verde-água / Teal (3)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-cianos">Cianos (4)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-azuis">Azuis (8)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-indigos-e-roxos">Índigos e Roxos (6)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-rosas-e-magentas">Rosas e Magentas (4)</button><button type="button" class="btn btn-sm btn-outline-dark gal-filter" data-group="plus-neutros">Neutros / Escala de Cinza (8)</button>
+        </div>
+      </div>
+
+      <div class="row g-2" id="galleryGrid">
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte4" data-search="Orange orange #c84e10 AdminLTE v4" data-slug="orange">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-orange gal-badge">Orange</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#c84e10 · .orange</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-orange" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte4" data-search="Amber amber #a56710 AdminLTE v4" data-slug="amber">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-amber gal-badge">Amber</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#a56710 · .amber</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-amber" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte4" data-search="Olive olive #5f7f0f AdminLTE v4" data-slug="olive">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-olive gal-badge">Olive</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#5f7f0f · .olive</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-olive" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte4" data-search="Teal teal #12827d AdminLTE v4" data-slug="teal">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-teal gal-badge">Teal</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#12827d · .teal</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-teal" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte4" data-search="Sky sky #127caf AdminLTE v4" data-slug="sky">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-sky gal-badge">Sky</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#127caf · .sky</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-sky" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte4" data-search="Indigo indigo #6f60ea AdminLTE v4" data-slug="indigo">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-indigo gal-badge">Indigo</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#6f60ea · .indigo</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-indigo" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte4" data-search="Violet violet #9553db AdminLTE v4" data-slug="violet">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-violet gal-badge">Violet</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#9553db · .violet</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-violet" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte4" data-search="Fuchsia fuchsia #b347be AdminLTE v4" data-slug="fuchsia">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-fuchsia gal-badge">Fuchsia</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#b347be · .fuchsia</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-fuchsia" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte4" data-search="Pink pink #cd388d AdminLTE v4" data-slug="pink">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-pink gal-badge">Pink</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#cd388d · .pink</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-pink" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte4" data-search="Navy navy #1d2d4c AdminLTE v4" data-slug="navy">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-navy gal-badge">Navy</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#1d2d4c · .navy</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-navy" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte4" data-search="Steel steel #3a4860 AdminLTE v4" data-slug="steel">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-steel gal-badge">Steel</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#3a4860 · .steel</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-steel" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte4" data-search="Slate slate #566577 AdminLTE v4" data-slug="slate">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-slate gal-badge">Slate</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#566577 · .slate</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-slate" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte4" data-search="Graphite graphite #32363c AdminLTE v4" data-slug="graphite">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-graphite gal-badge">Graphite</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#32363c · .graphite</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-graphite" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte4" data-search="Midnight midnight #1e1d2d AdminLTE v4" data-slug="midnight">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-midnight gal-badge">Midnight</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#1e1d2d · .midnight</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-midnight" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte3" data-search="Lightblue lightblue #3c8dbc AdminLTE 3" data-slug="lightblue">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-lightblue gal-badge">Lightblue</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#3c8dbc · .lightblue</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-lightblue" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte3" data-search="Lime lime #01ff70 AdminLTE 3" data-slug="lime">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-lime gal-badge">Lime</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#01ff70 · .lime</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-lime" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte3" data-search="Maroon maroon #d81b60 AdminLTE 3" data-slug="maroon">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-maroon gal-badge">Maroon</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#d81b60 · .maroon</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-maroon" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte3" data-search="Blue blue #007bff AdminLTE 3" data-slug="blue">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-blue gal-badge">Blue</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#007bff · .blue</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-blue" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte3" data-search="Purple purple #6f42c1 AdminLTE 3" data-slug="purple">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-purple gal-badge">Purple</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#6f42c1 · .purple</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-purple" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte3" data-search="Red red #dc3545 AdminLTE 3" data-slug="red">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-red gal-badge">Red</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#dc3545 · .red</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-red" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte3" data-search="Yellow yellow #ffc107 AdminLTE 3" data-slug="yellow">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-yellow gal-badge">Yellow</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#ffc107 · .yellow</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-yellow" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte3" data-search="Green green #28a745 AdminLTE 3" data-slug="green">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-green gal-badge">Green</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#28a745 · .green</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-green" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte3" data-search="Cyan cyan #17a2b8 AdminLTE 3" data-slug="cyan">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-cyan gal-badge">Cyan</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#17a2b8 · .cyan</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-cyan" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte3" data-search="Gray gray #6c757d AdminLTE 3" data-slug="gray">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-gray gal-badge">Gray</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#6c757d · .gray</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-gray" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte3" data-search="Gray Dark gray-dark #343a40 AdminLTE 3" data-slug="gray-dark">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-gray-dark gal-badge">Gray Dark</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#343a40 · .gray-dark</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-gray-dark" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte3" data-search="Gray Light gray-light #f2f4f5 AdminLTE 3" data-slug="gray-light">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-gray-light gal-badge">Gray Light</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#f2f4f5 · .gray-light</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-gray-light" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte3" data-search="White white #ffffff AdminLTE 3" data-slug="white">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-white border gal-badge">White</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#ffffff · .white</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-white" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="lte3" data-search="Black black #000000 AdminLTE 3" data-slug="black">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge bg-black text-white gal-badge">Black</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#000000 · .black</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge bg-black text-white" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Coral Vibrante coral-vibrante #ff7851 Vermelhos" data-slug="coral-vibrante">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-coral-vibrante gal-badge">Coral Vibrante</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#ff7851 · .coral-vibrante</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-coral-vibrante" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Coral Rosado coral-rosado #eb6864 Vermelhos" data-slug="coral-rosado">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-coral-rosado gal-badge">Coral Rosado</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#eb6864 · .coral-rosado</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-coral-rosado" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Vermelho Tomate vermelho-tomate #ff4136 Vermelhos" data-slug="vermelho-tomate">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-vermelho-tomate gal-badge">Vermelho Tomate</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#ff4136 · .vermelho-tomate</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-vermelho-tomate" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Carmesim Clássico carmesim-classico #dc3545 Vermelhos" data-slug="carmesim-classico">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-carmesim-classico gal-badge">Carmesim Clássico</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#dc3545 · .carmesim-classico</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-carmesim-classico" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Vermelho Cinábrio vermelho-cinabrio #df382c Vermelhos" data-slug="vermelho-cinabrio">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-vermelho-cinabrio gal-badge">Vermelho Cinábrio</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#df382c · .vermelho-cinabrio</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-vermelho-cinabrio" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-vermelhos" data-search="Vermelho Sangue vermelho-sangue #cc0000 Vermelhos" data-slug="vermelho-sangue">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-vermelho-sangue gal-badge">Vermelho Sangue</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#cc0000 · .vermelho-sangue</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-vermelho-sangue" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Damasco Dourado damasco-dourado #f0ad4e Laranjas" data-slug="damasco-dourado">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-damasco-dourado gal-badge">Damasco Dourado</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#f0ad4e · .damasco-dourado</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-damasco-dourado" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Vibrante laranja-vibrante #fd7e14 Laranjas" data-slug="laranja-vibrante">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-laranja-vibrante gal-badge">Laranja Vibrante</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#fd7e14 · .laranja-vibrante</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-laranja-vibrante" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Chama laranja-chama #e95420 Laranjas" data-slug="laranja-chama">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-laranja-chama gal-badge">Laranja Chama</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#e95420 · .laranja-chama</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-laranja-chama" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Âmbar laranja-ambar #ff9800 Laranjas" data-slug="laranja-ambar">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-laranja-ambar gal-badge">Laranja Âmbar</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#ff9800 · .laranja-ambar</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-laranja-ambar" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Terracota laranja-terracota #df6919 Laranjas" data-slug="laranja-terracota">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-laranja-terracota gal-badge">Laranja Terracota</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#df6919 · .laranja-terracota</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-laranja-terracota" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-laranjas" data-search="Laranja Ocre laranja-ocre #d9831f Laranjas" data-slug="laranja-ocre">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-laranja-ocre gal-badge">Laranja Ocre</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#d9831f · .laranja-ocre</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-laranja-ocre" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-amarelos" data-search="Amarelo Limão amarelo-limao #f5e625 Amarelos" data-slug="amarelo-limao">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-amarelo-limao gal-badge">Amarelo Limão</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#f5e625 · .amarelo-limao</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-amarelo-limao" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-amarelos" data-search="Amarelo Âmbar amarelo-ambar #ffc107 Amarelos" data-slug="amarelo-ambar">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-amarelo-ambar gal-badge">Amarelo Âmbar</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#ffc107 · .amarelo-ambar</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-amarelo-ambar" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-amarelos" data-search="Amarelo Mostarda amarelo-mostarda #b58900 Amarelos" data-slug="amarelo-mostarda">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-amarelo-mostarda gal-badge">Amarelo Mostarda</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#b58900 · .amarelo-mostarda</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-amarelo-mostarda" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Menta Neon verde-menta-neon #3cf281 Verdes" data-slug="verde-menta-neon">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-verde-menta-neon gal-badge">Verde Menta Neon</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#3cf281 · .verde-menta-neon</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-verde-menta-neon" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Pistache verde-pistache #93c54b Verdes" data-slug="verde-pistache">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-verde-pistache gal-badge">Verde Pistache</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#93c54b · .verde-pistache</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-verde-pistache" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Primavera verde-primavera #4bbf73 Verdes" data-slug="verde-primavera">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-verde-primavera gal-badge">Verde Primavera</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#4bbf73 · .verde-primavera</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-verde-primavera" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Maçã verde-maca #73a839 Verdes" data-slug="verde-maca">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-verde-maca gal-badge">Verde Maçã</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#73a839 · .verde-maca</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-verde-maca" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Floresta Claro verde-floresta-claro #28a745 Verdes" data-slug="verde-floresta-claro">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-verde-floresta-claro gal-badge">Verde Floresta Claro</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#28a745 · .verde-floresta-claro</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-verde-floresta-claro" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Lima Vivo verde-lima-vivo #3fb618 Verdes" data-slug="verde-lima-vivo">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-verde-lima-vivo gal-badge">Verde Lima Vivo</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#3fb618 · .verde-lima-vivo</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-verde-lima-vivo" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-verdes" data-search="Verde Musgo verde-musgo #469408 Verdes" data-slug="verde-musgo">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-verde-musgo gal-badge">Verde Musgo</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#469408 · .verde-musgo</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-verde-musgo" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-verde-agua" data-search="Turquesa Neon turquesa-neon #32fbe2 Verde-água / Teal" data-slug="turquesa-neon">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-turquesa-neon gal-badge">Turquesa Neon</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#32fbe2 · .turquesa-neon</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-turquesa-neon" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-verde-agua" data-search="Verde-água Clássico verde-agua-classico #20c997 Verde-água / Teal" data-slug="verde-agua-classico">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-verde-agua-classico gal-badge">Verde-água Clássico</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#20c997 · .verde-agua-classico</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-verde-agua-classico" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-verde-agua" data-search="Verde-mar verde-mar #2aa198 Verde-água / Teal" data-slug="verde-mar">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-verde-mar gal-badge">Verde-mar</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#2aa198 · .verde-mar</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-verde-mar" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-cianos" data-search="Azul Céu Claro azul-ceu-claro #75caeb Cianos" data-slug="azul-ceu-claro">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-azul-ceu-claro gal-badge">Azul Céu Claro</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#75caeb · .azul-ceu-claro</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-azul-ceu-claro" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-cianos" data-search="Azul Celeste azul-celeste #29abe0 Cianos" data-slug="azul-celeste">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-azul-celeste gal-badge">Azul Celeste</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#29abe0 · .azul-celeste</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-azul-celeste" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-cianos" data-search="Ciano Petróleo Claro ciano-petroleo-claro #17a2b8 Cianos" data-slug="ciano-petroleo-claro">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-ciano-petroleo-claro gal-badge">Ciano Petróleo Claro</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#17a2b8 · .ciano-petroleo-claro</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-ciano-petroleo-claro" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-cianos" data-search="Azul Cerúleo Escuro azul-ceruleo-escuro #008cba Cianos" data-slug="azul-ceruleo-escuro">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-azul-ceruleo-escuro gal-badge">Azul Cerúleo Escuro</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#008cba · .azul-ceruleo-escuro</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-azul-ceruleo-escuro" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Pervinca azul-pervinca #686dc3 Azuis" data-slug="azul-pervinca">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-azul-pervinca gal-badge">Azul Pervinca</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#686dc3 · .azul-pervinca</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-azul-pervinca" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Royal Vivo azul-royal-vivo #3459e6 Azuis" data-slug="azul-royal-vivo">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-azul-royal-vivo gal-badge">Azul Royal Vivo</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#3459e6 · .azul-royal-vivo</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-azul-royal-vivo" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Material azul-material #2196f3 Azuis" data-slug="azul-material">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-azul-material gal-badge">Azul Material</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#2196f3 · .azul-material</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-azul-material" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Elétrico azul-eletrico #007bff Azuis" data-slug="azul-eletrico">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-azul-eletrico gal-badge">Azul Elétrico</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#007bff · .azul-eletrico</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-azul-eletrico" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Jeans azul-jeans #446e9b Azuis" data-slug="azul-jeans">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-azul-jeans gal-badge">Azul Jeans</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#446e9b · .azul-jeans</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-azul-jeans" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Cadete azul-cadete #375a7f Azuis" data-slug="azul-cadete">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-azul-cadete gal-badge">Azul Cadete</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#375a7f · .azul-cadete</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-azul-cadete" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Meia-noite azul-meia-noite #2c3e50 Azuis" data-slug="azul-meia-noite">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-azul-meia-noite gal-badge">Azul Meia-noite</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#2c3e50 · .azul-meia-noite</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-azul-meia-noite" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-azuis" data-search="Azul Marinho Profundo azul-marinho-profundo #033c73 Azuis" data-slug="azul-marinho-profundo">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-azul-marinho-profundo gal-badge">Azul Marinho Profundo</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#033c73 · .azul-marinho-profundo</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-azul-marinho-profundo" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Ametista roxo-ametista #9954bb Índigos e Roxos" data-slug="roxo-ametista">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-roxo-ametista gal-badge">Roxo Ametista</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#9954bb · .roxo-ametista</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-roxo-ametista" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Índigo Clássico indigo-classico #6f42c1 Índigos e Roxos" data-slug="indigo-classico">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-indigo-classico gal-badge">Índigo Clássico</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#6f42c1 · .indigo-classico</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-indigo-classico" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Violeta Elétrico violeta-eletrico #6610f2 Índigos e Roxos" data-slug="violeta-eletrico">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-violeta-eletrico gal-badge">Violeta Elétrico</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#6610f2 · .violeta-eletrico</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-violeta-eletrico" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Púrpura roxo-purpura #9c27b0 Índigos e Roxos" data-slug="roxo-purpura">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-roxo-purpura gal-badge">Roxo Púrpura</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#9c27b0 · .roxo-purpura</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-roxo-purpura" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Real roxo-real #593196 Índigos e Roxos" data-slug="roxo-real">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-roxo-real gal-badge">Roxo Real</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#593196 · .roxo-real</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-roxo-real" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-indigos-e-roxos" data-search="Roxo Berinjela roxo-berinjela #613d7c Índigos e Roxos" data-slug="roxo-berinjela">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-roxo-berinjela gal-badge">Roxo Berinjela</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#613d7c · .roxo-berinjela</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-roxo-berinjela" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-rosas-e-magentas" data-search="Rosa Morango rosa-morango #fc346f Rosas e Magentas" data-slug="rosa-morango">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-rosa-morango gal-badge">Rosa Morango</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#fc346f · .rosa-morango</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-rosa-morango" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-rosas-e-magentas" data-search="Rosa Choque rosa-choque #e83e8c Rosas e Magentas" data-slug="rosa-choque">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-rosa-choque gal-badge">Rosa Choque</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#e83e8c · .rosa-choque</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-rosa-choque" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-rosas-e-magentas" data-search="Magenta Neon magenta-neon #ea39b8 Rosas e Magentas" data-slug="magenta-neon">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-magenta-neon gal-badge">Magenta Neon</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#ea39b8 · .magenta-neon</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-magenta-neon" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-rosas-e-magentas" data-search="Vinho Borgonha vinho-borgonha #772953 Rosas e Magentas" data-slug="vinho-borgonha">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-vinho-borgonha gal-badge">Vinho Borgonha</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#772953 · .vinho-borgonha</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-vinho-borgonha" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Branco branco #ffffff Neutros / Escala de Cinza" data-slug="branco">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-branco border gal-badge">Branco</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#ffffff · .branco</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-branco" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Névoa cinza-nevoa #dee2e6 Neutros / Escala de Cinza" data-slug="cinza-nevoa">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-cinza-nevoa gal-badge">Cinza Névoa</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#dee2e6 · .cinza-nevoa</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-cinza-nevoa" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Prata cinza-prata #b4bcc2 Neutros / Escala de Cinza" data-slug="cinza-prata">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-cinza-prata gal-badge">Cinza Prata</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#b4bcc2 · .cinza-prata</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-cinza-prata" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Concreto cinza-concreto #95a5a6 Neutros / Escala de Cinza" data-slug="cinza-concreto">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-cinza-concreto gal-badge">Cinza Concreto</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#95a5a6 · .cinza-concreto</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-cinza-concreto" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Chumbo Claro cinza-chumbo-claro #7b8a8b Neutros / Escala de Cinza" data-slug="cinza-chumbo-claro">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-cinza-chumbo-claro gal-badge">Cinza Chumbo Claro</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#7b8a8b · .cinza-chumbo-claro</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-cinza-chumbo-claro" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Grafite cinza-grafite #343a40 Neutros / Escala de Cinza" data-slug="cinza-grafite">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-cinza-grafite gal-badge">Cinza Grafite</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#343a40 · .cinza-grafite</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-cinza-grafite" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Cinza Ônix cinza-onix #212529 Neutros / Escala de Cinza" data-slug="cinza-onix">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-cinza-onix gal-badge">Cinza Ônix</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#212529 · .cinza-onix</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-cinza-onix" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-xl-3 gal-card" data-group="plus-neutros" data-search="Preto preto #000000 Neutros / Escala de Cinza" data-slug="preto">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between gap-2">
+              <div class="min-w-0 d-flex flex-column gap-1">
+                <div>
+                  <span class="badge text-bg-preto gal-badge">Preto</span>
+                </div>
+                <div class="small font-monospace text-body-secondary text-truncate">#000000 · .preto</div>
+              </div>
+              <button type="button" class="copy-pill flex-shrink-0" data-copy="badge text-bg-preto" title="Copiar classes">Copiar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="galEmpty" class="alert alert-warning mt-3 d-none">
+        Nenhuma cor corresponde ao filtro informado.
+      </div>
+    </section>
+  </main>
+
+  <div id="copyToast" class="copy-toast alert alert-dark py-2 px-3 mb-0 small fw-semibold" role="status" aria-live="polite">
+    Copiado!
+  </div>
+
+  <script src="static/bs/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      // Theme toggle
+      const toggleTheme = document.getElementById('toggleTheme');
+      toggleTheme.addEventListener('click', () => {
+        const htmlEl = document.documentElement;
+        const next = htmlEl.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-bs-theme', next);
+        toggleTheme.textContent = next === 'dark' ? 'Alternar Tema Claro' : 'Alternar Tema Escuro';
+      });
+
+      // Toast & Copy helper
+      const toast = document.getElementById('copyToast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1700);
+      }
+      function copyText(val) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(() => showToast('Copiado: ' + val));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = val;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast('Copiado: ' + val);
+        }
+      }
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-copy]');
+        if (btn) copyText(btn.dataset.copy);
+      });
+
+      // 1. Interactive Badge Playground
+      const pgColor = document.getElementById('pgColor');
+      const pgText = document.getElementById('pgText');
+      const pgStyle = document.getElementById('pgStyle');
+      const pgSize = document.getElementById('pgSize');
+      const optPill = document.getElementById('optPill');
+      const optDot = document.getElementById('optDot');
+      const optRemovable = document.getElementById('optRemovable');
+      const pgPreview = document.getElementById('pgPreview');
+      const pgCode = document.getElementById('pgCode');
+      const copyPgHtml = document.getElementById('copyPgHtml');
+
+      function escapeHtml(s) {
+        return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function buildBadgeClasses(slug, style, pill, size) {
+        const cls = ['badge'];
+        if (pill) cls.push('rounded-pill');
+        if (size) cls.push(size);
+
+        if (style === 'solid') {
+          cls.push(slug === 'black' ? 'bg-black text-white' : 'text-bg-' + slug);
+          if (slug === 'white' || slug === 'branco') cls.push('border');
+        } else if (style === 'gradient') {
+          cls.push(slug === 'black' ? 'bg-black text-white' : 'bg-gradient-' + slug);
+          if (slug === 'white' || slug === 'branco') cls.push('border');
+        } else if (style === 'soft') {
+          if (slug === 'white' || slug === 'branco') {
+            cls.push('bg-body-tertiary text-body border');
+          } else if (slug === 'black') {
+            cls.push('bg-black bg-opacity-10 text-body border border-dark');
+          } else {
+            cls.push('bg-' + slug, 'bg-opacity-10', 'text-' + slug, 'border', 'border-' + slug);
+          }
+        } else if (style === 'outline') {
+          if (slug === 'white' || slug === 'branco') {
+            cls.push('border text-body');
+          } else if (slug === 'black') {
+            cls.push('border border-dark text-body');
+          } else {
+            cls.push('border', 'border-' + slug, 'text-' + slug);
+          }
+        }
+        return cls.join(' ');
+      }
+
+      function renderPlayground() {
+        const c = pgColor.value;
+        const txt = escapeHtml(pgText.value.trim() || 'Badge');
+        const st = pgStyle.value;
+        const sz = pgSize.value;
+        const pill = optPill.checked;
+        const dot = optDot.checked;
+        const rem = optRemovable.checked;
+
+        const cls = buildBadgeClasses(c, st, pill, sz);
+        const dotBg = (st === 'solid' || st === 'gradient') ? 'bg-current' : (c === 'black' ? 'bg-black' : 'bg-' + c);
+        const dotHtml = dot
+          ? (st === 'solid' || st === 'gradient'
+              ? '<span class="status-dot me-1" style="background:currentColor;"></span>'
+              : `<span class="status-dot ${dotBg} me-1"></span>`)
+          : '';
+        const remHtml = rem ? '<button type="button" class="badge-close-btn" aria-label="Remover">×</button>' : '';
+
+        const htmlOut = `<span class="${cls}">${dotHtml}${txt}${remHtml}</span>`;
+        pgPreview.innerHTML = htmlOut;
+        pgCode.textContent = htmlOut;
+      }
+
+      [pgColor, pgStyle, pgSize, optPill, optDot, optRemovable].forEach((el) => el.addEventListener('change', renderPlayground));
+      pgText.addEventListener('input', renderPlayground);
+      copyPgHtml.addEventListener('click', () => copyText(pgCode.textContent));
+      renderPlayground();
+
+      // 4. Removable Chips
+      const chipContainer = document.getElementById('chipContainer');
+      const initialChipsHtml = chipContainer.innerHTML;
+      chipContainer.addEventListener('click', (e) => {
+        const closeBtn = e.target.closest('.badge-close-btn');
+        if (closeBtn) closeBtn.closest('.badge').remove();
+      });
+      document.getElementById('restoreChips').addEventListener('click', () => {
+        chipContainer.innerHTML = initialChipsHtml;
+      });
+
+      // 5. 83-color Gallery Filter + Mode Switcher
+      const galSearch = document.getElementById('galSearch');
+      const galBtns = document.querySelectorAll('.gal-filter');
+      const galCards = document.querySelectorAll('.gal-card');
+      const galEmpty = document.getElementById('galEmpty');
+      const galModeBtns = document.querySelectorAll('.gal-mode');
+      let activeGroup = 'all';
+
+      function normalize(s) {
+        return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function filterGallery() {
+        const q = normalize(galSearch.value.trim());
+        let visible = 0;
+        galCards.forEach((card) => {
+          const okGrp = activeGroup === 'all' || card.dataset.group === activeGroup;
+          const okQ = !q || normalize(card.dataset.search).includes(q);
+          const show = okGrp && okQ;
+          card.classList.toggle('d-none', !show);
+          if (show) visible++;
+        });
+        galEmpty.classList.toggle('d-none', visible > 0);
+      }
+
+      galBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeGroup = btn.dataset.group;
+          galBtns.forEach((b) => {
+            const isAct = b === btn;
+            b.classList.toggle('active', isAct);
+            b.classList.toggle('btn-dark', isAct);
+            b.classList.toggle('btn-outline-dark', !isAct);
+          });
+          filterGallery();
+        });
+      });
+      galSearch.addEventListener('input', filterGallery);
+
+      function applyGalleryMode(mode) {
+        galCards.forEach((card) => {
+          const s = card.dataset.slug;
+          const badgeEl = card.querySelector('.gal-badge');
+          const copyBtn = card.querySelector('[data-copy]');
+          let cls;
+          if (mode === 'pill') cls = buildBadgeClasses(s, 'solid', true, '');
+          else cls = buildBadgeClasses(s, mode, false, '');
+          badgeEl.className = cls + ' gal-badge';
+          copyBtn.dataset.copy = cls;
+        });
+      }
+
+      galModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          galModeBtns.forEach((b) => {
+            const isAct = b === btn;
+            b.classList.toggle('active', isAct);
+            b.classList.toggle('btn-dark', isAct);
+            b.classList.toggle('btn-outline-dark', !isAct);
+          });
+          applyGalleryMode(btn.dataset.mode);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
