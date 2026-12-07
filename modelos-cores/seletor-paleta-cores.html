@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seletor da Paleta de Cores</title>
+  <link rel="stylesheet" href="../static/bs-5.3.8-lr/adminlte-colors.css">
+  <link rel="stylesheet" href="../static/bs-5.3.8-lr/adminlte-colors-plus.css">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f3f5f8;
+      color: #172033;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px 18px;
+      background:
+        radial-gradient(circle at top left, rgba(52, 89, 230, .12), transparent 34rem),
+        #f3f5f8;
+    }
+
+    button, select { font: inherit; }
+
+    .palette {
+      width: min(920px, 100%);
+      overflow: hidden;
+      border: 1px solid #dfe3ea;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 24px 70px rgba(31, 40, 63, .14);
+    }
+
+    .palette__header {
+      padding: 28px 30px 22px;
+      border-bottom: 1px solid #e4e7ec;
+    }
+
+    .eyebrow {
+      margin: 0 0 6px;
+      color: #546078;
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 { margin: 0; font-size: clamp(1.45rem, 4vw, 2rem); }
+
+    .intro {
+      max-width: 650px;
+      margin: 8px 0 0;
+      color: #667085;
+      line-height: 1.55;
+    }
+
+    .palette__body {
+      display: grid;
+      grid-template-columns: minmax(260px, .82fr) minmax(300px, 1.18fr);
+      gap: 28px;
+      padding: 30px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: .85rem;
+      font-weight: 750;
+    }
+
+    select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid #cfd5df;
+      border-radius: 10px;
+      outline: none;
+      background: #fff;
+      color: #172033;
+    }
+
+    select:focus {
+      border-color: #3459e6;
+      box-shadow: 0 0 0 4px rgba(52, 89, 230, .13);
+    }
+
+    .facts {
+      display: grid;
+      gap: 9px;
+      margin-top: 20px;
+    }
+
+    .fact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 45px;
+      padding: 9px 11px;
+      border: 1px solid #e1e5eb;
+      border-radius: 9px;
+      background: #f8fafc;
+    }
+
+    .fact span:first-child { color: #667085; font-size: .8rem; }
+    .fact strong, code { overflow-wrap: anywhere; }
+    .fact strong { text-align: right; font-size: .9rem; }
+
+    .copy-button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 10px;
+      background: #172033;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .copy-button:hover { background: #2d3952; }
+
+    .preview-wrap {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 10px;
+    }
+
+    .preview-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: #667085;
+      font-size: .8rem;
+    }
+
+    .preview {
+      position: relative;
+      min-height: 315px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(0, 0, 0, .12);
+      border-radius: 16px;
+      color: #fff;
+      background: #3459e6;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2);
+      transition: background-color .22s ease, color .22s ease;
+    }
+
+    .preview::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid currentColor;
+      border-radius: 10px;
+      opacity: .3;
+    }
+
+    .preview__content {
+      position: relative;
+      max-width: 90%;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .preview__name { margin: 0; font-size: clamp(1.55rem, 5vw, 2.5rem); }
+    .preview__hex { margin: 8px 0 0; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 1rem; opacity: .86; }
+    .preview__tip { margin: 30px 0 0; font-size: .78rem; opacity: .72; }
+
+    .status {
+      min-height: 20px;
+      margin: 9px 0 0;
+      color: #18794e;
+      font-size: .8rem;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .palette__body { grid-template-columns: 1fr; }
+      .palette__header, .palette__body { padding: 22px; }
+      .preview { min-height: 260px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="palette">
+    <header class="palette__header">
+      <p class="eyebrow">Bootstrap 5.3 · AdminLTE</p>
+      <h1>Seletor da Paleta de Cores</h1>
+      <p class="intro">Selecione uma cor para consultar o nome, o valor hexadecimal, o RGB, a variável ou classe CSS e conferir a representação em um elemento HTML.</p>
+    </header>
+
+    <section class="palette__body" aria-label="Seletor de cores">
+      <div>
+        <label for="colorSelect">Nome da cor</label>
+        <select id="colorSelect" aria-describedby="selectionHelp"></select>
+        <p id="selectionHelp" hidden>O quadro ao lado é atualizado conforme a opção selecionada.</p>
+
+        <div class="facts" aria-live="polite">
+          <div class="fact"><span>Valor HEX</span><strong id="hexValue">#3459e6</strong></div>
+          <div class="fact"><span>Valor RGB</span><strong id="rgbValue">rgb(52, 89, 230)</strong></div>
+          <div class="fact"><span>Variável CSS</span><strong><code id="variableValue">--bs-azul-royal-vivo</code></strong></div>
+          <div class="fact"><span>Classe de fundo</span><strong><code id="classValue">.bg-azul-royal-vivo</code></strong></div>
+        </div>
+
+        <button class="copy-button" id="copyButton" type="button">Copiar valor HEX</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="preview-wrap">
+        <div class="preview-label"><span>Representação visual</span><span id="contrastLabel">Texto branco</span></div>
+        <div class="preview" id="preview" aria-label="Visualização da cor selecionada">
+          <div class="preview__content">
+            <h2 class="preview__name" id="previewName">Azul Royal Vivo</h2>
+            <p class="preview__hex" id="previewHex">#3459E6</p>
+            <p class="preview__tip">Elemento HTML estilizado com a cor selecionada</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const baseColors = [
+      ['orange','#c84e10'],['amber','#a56710'],['olive','#5f7f0f'],['teal','#12827d'],
+      ['sky','#127caf'],['indigo','#6f60ea'],['violet','#9553db'],['fuchsia','#b347be'],
+      ['pink','#cd388d'],['navy','#1d2d4c'],['steel','#3a4860'],['slate','#566577'],
+      ['graphite','#32363c'],['midnight','#1e1d2d']
+    ];
+
+    const plusColors = [
+      ['coral-vibrante','#ff7851'],['coral-rosado','#eb6864'],['vermelho-tomate','#ff4136'],
+      ['carmesim-classico','#dc3545'],['vermelho-cinabrio','#df382c'],['vermelho-sangue','#cc0000'],
+      ['damasco-dourado','#f0ad4e'],['laranja-vibrante','#fd7e14'],['laranja-chama','#e95420'],
+      ['laranja-ambar','#ff9800'],['laranja-terracota','#df6919'],['laranja-ocre','#d9831f'],
+      ['amarelo-limao','#f5e625'],['amarelo-ambar','#ffc107'],['amarelo-mostarda','#b58900'],
+      ['verde-menta-neon','#3cf281'],['verde-pistache','#93c54b'],['verde-primavera','#4bbf73'],
+      ['verde-maca','#73a839'],['verde-floresta-claro','#28a745'],['verde-lima-vivo','#3fb618'],
+      ['verde-musgo','#469408'],['turquesa-neon','#32fbe2'],['verde-agua-classico','#20c997'],
+      ['verde-mar','#2aa198'],['azul-ceu-claro','#75caeb'],['azul-celeste','#29abe0'],
+      ['ciano-petroleo-claro','#17a2b8'],['azul-ceruleo-escuro','#008cba'],['azul-pervinca','#686dc3'],
+      ['azul-royal-vivo','#3459e6'],['azul-material','#2196f3'],['azul-eletrico','#007bff'],
+      ['azul-jeans','#446e9b'],['azul-cadete','#375a7f'],['azul-meia-noite','#2c3e50'],
+      ['azul-marinho-profundo','#033c73'],['roxo-ametista','#9954bb'],['indigo-classico','#6f42c1'],
+      ['violeta-eletrico','#6610f2'],['roxo-purpura','#9c27b0'],['roxo-real','#593196'],
+      ['roxo-berinjela','#613d7c'],['rosa-morango','#fc346f'],['rosa-choque','#e83e8c'],
+      ['magenta-neon','#ea39b8'],['vinho-borgonha','#772953'],['branco','#ffffff'],
+      ['cinza-nevoa','#dee2e6'],['cinza-prata','#b4bcc2'],['cinza-concreto','#95a5a6'],
+      ['cinza-chumbo-claro','#7b8a8b'],['cinza-grafite','#343a40'],['cinza-onix','#212529'],
+      ['preto','#000000']
+    ];
+
+    const legacyColors = [
+      ['lightblue','#3c8dbc'],['lime','#01ff70'],['maroon','#d81b60'],['blue','#007bff'],
+      ['purple','#6f42c1'],['red','#dc3545'],['yellow','#ffc107'],['green','#28a745'],
+      ['cyan','#17a2b8'],['gray','#6c757d'],['gray-dark','#343a40'],['gray-light','#f2f4f5']
+    ];
+
+    const select = document.querySelector('#colorSelect');
+    const groups = [
+      ['AdminLTE v4', baseColors, 'variable'],
+      ['Cores Plus', plusColors, 'variable'],
+      ['Compatibilidade AdminLTE 3', legacyColors, 'class']
+    ];
+
+    for (const [label, items, type] of groups) {
+      const group = document.createElement('optgroup');
+      group.label = label;
+      for (const [name, hex] of items) {
+        const option = document.createElement('option');
+        option.value = `${type}|${name}|${hex}`;
+        option.textContent = `${humanize(name)} — ${hex}`;
+        group.appendChild(option);
+      }
+      select.appendChild(group);
+    }
+
+    function humanize(name) {
+      return name
+        .split('-')
+        .map(part => part.charAt(0).toUpperCase() + part.slice(1))
+        .join(' ');
+    }
+
+    function toRgb(hex) {
+      const value = hex.slice(1);
+      return [0, 2, 4].map(index => parseInt(value.slice(index, index + 2), 16));
+    }
+
+    function luminance(rgb) {
+      const channels = rgb.map(channel => {
+        const value = channel / 255;
+        return value <= .03928 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
+      });
+      return .2126 * channels[0] + .7152 * channels[1] + .0722 * channels[2];
+    }
+
+    function updatePreview() {
+      const [type, name, hex] = select.value.split('|');
+      const rgb = toRgb(hex);
+      const displayName = humanize(name);
+      const whiteContrast = 1.05 / (luminance(rgb) + .05);
+      const blackContrast = (luminance(rgb) + .05) / .05;
+      const useWhiteText = whiteContrast >= blackContrast;
+
+      document.querySelector('#hexValue').textContent = hex;
+      document.querySelector('#rgbValue').textContent = `rgb(${rgb.join(', ')})`;
+      document.querySelector('#variableValue').textContent = type === 'variable' ? `--bs-${name}` : 'não definida';
+      document.querySelector('#classValue').textContent = `.bg-${name}`;
+      document.querySelector('#previewName').textContent = displayName;
+      document.querySelector('#previewHex').textContent = hex.toUpperCase();
+      document.querySelector('#contrastLabel').textContent = useWhiteText ? 'Texto branco' : 'Texto preto';
+
+      const preview = document.querySelector('#preview');
+      preview.style.backgroundColor = hex;
+      preview.style.color = useWhiteText ? '#fff' : '#000';
+      document.querySelector('#copyButton').textContent = `Copiar ${hex}`;
+      document.querySelector('#status').textContent = '';
+    }
+
+    document.querySelector('#copyButton').addEventListener('click', async () => {
+      const hex = document.querySelector('#hexValue').textContent;
+      try {
+        await navigator.clipboard.writeText(hex);
+        document.querySelector('#status').textContent = `${hex} copiado para a área de transferência.`;
+      } catch {
+        const input = document.createElement('textarea');
+        input.value = hex;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        input.remove();
+        document.querySelector('#status').textContent = `${hex} copiado para a área de transferência.`;
+      }
+    });
+
+    select.addEventListener('change', updatePreview);
+    select.value = 'variable|azul-royal-vivo|#3459e6';
+    updatePreview();
+  </script>
+</body>
+</html>

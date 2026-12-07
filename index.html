@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap 5 Personalizado — Índice de Exemplos</title>
+  <link rel="stylesheet" href="static/bs/css/bootstrap.min.css">
+  <link rel="stylesheet" href="static/bs-5.3.8-lr/adminlte-colors-plus.css">
+  <style>
+    :root { color-scheme: light; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(52, 89, 230, .15), transparent 34rem),
+        radial-gradient(circle at 95% 18%, rgba(32, 201, 151, .12), transparent 30rem),
+        var(--bs-body-bg);
+    }
+    .hero { padding: 4.5rem 0 2.25rem; }
+    .hero-mark {
+      width: 52px; height: 52px; border-radius: 15px;
+      display: inline-grid; place-items: center;
+      color: #fff; background: #3459e6;
+      font-size: 1.35rem; font-weight: 800;
+      box-shadow: 0 10px 30px rgba(52, 89, 230, .25);
+    }
+    .search-shell { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bs-body-bg) 88%, transparent); border-block: 1px solid var(--bs-border-color-translucent); }
+    .example-card { height: 100%; border-radius: 14px; transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
+    .example-card:hover { transform: translateY(-3px); border-color: #3459e6; box-shadow: 0 12px 30px rgba(20, 29, 52, .11) !important; }
+    .card-icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: #3459e6; background: rgba(52, 89, 230, .1); font-weight: 800; }
+    .group-heading { scroll-margin-top: 105px; }
+    .empty-state { display: none; }
+    .file-name { font-size: .72rem; word-break: break-word; }
+    .count-badge { min-width: 2rem; }
+    @media (max-width: 575px) { .hero { padding-top: 2.5rem; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container-xl">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <div class="hero-mark" aria-hidden="true">B5</div>
+        <div>
+          <div class="small fw-bold text-primary text-uppercase letter-spacing">Bootstrap 5.3</div>
+          <h1 class="display-6 fw-bold mb-0">Exemplos personalizados</h1>
+        </div>
+      </div>
+      <p class="lead text-body-secondary col-lg-8 mb-4">Acesse o catálogo de cores e todos os exemplos de componentes, formulários, tabelas, gráficos, mapas e projetos disponíveis neste repositório.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" href="modelos-cores/seletor-paleta-cores.html">Abrir seletor de cores</a>
+        <a class="btn btn-outline-secondary" href="modelos-cores/adminlte-colors-plus.html">Ver as 83 cores</a>
+        <a class="btn btn-outline-secondary" href="README.md">Ler documentação</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="search-shell py-3 mb-4">
+    <div class="container-xl">
+      <div class="row g-2 align-items-center">
+        <div class="col-12 col-lg-7">
+          <label class="visually-hidden" for="searchInput">Pesquisar exemplos</label>
+          <input id="searchInput" class="form-control form-control-lg" type="search" placeholder="Pesquisar exemplos por título, pasta ou nome do arquivo..." autocomplete="off">
+        </div>
+        <div class="col-12 col-lg-5">
+          <div class="d-flex justify-content-lg-end align-items-center gap-2">
+            <span class="small text-body-secondary">Exemplos encontrados:</span>
+            <span id="resultCount" class="badge text-bg-primary count-badge">0</span>
+            <button id="clearSearch" class="btn btn-sm btn-outline-secondary" type="button">Limpar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container-xl pb-5" id="catalog"></main>
+
+  <section class="container-xl pb-5 empty-state" id="emptyState">
+    <div class="alert alert-warning mb-0">Nenhum exemplo corresponde à pesquisa informada.</div>
+  </section>
+
+  <footer class="border-top py-4 mt-auto">
+    <div class="container-xl d-flex flex-wrap justify-content-between gap-2 small text-body-secondary">
+      <span>Bootstrap 5 personalizado — índice de exemplos</span>
+      <span id="footerCount"></span>
+    </div>
+  </footer>
+
+  <script>
+    const groups = [{"key":"modelos-cores","title":"Paletas e cores","description":"Catálogos, seleção e exemplos de aplicação das cores."},{"key":"modelos-elementos","title":"Elementos e componentes","description":"Componentes visuais do Bootstrap e AdminLTE."},{"key":"modelos-formularios","title":"Formulários","description":"Campos, seletores, datas e componentes de entrada."},{"key":"modelos-tabelas","title":"Tabelas","description":"Tabelas responsivas e DataTables personalizadas."},{"key":"modelos-grafico","title":"Gráficos e mapas","description":"Exemplos com Chart.js, ApexCharts e jsVectorMap."},{"key":"modelo-projetos","title":"Projetos","description":"Demonstrações de calendário e quadro Kanban."}];
+    const examples = [{"group":"modelo-projetos","title":"Calendários FullCalendar (AdminLTE 4) — AdminLTE Colors Plus (83 Cores)","file":"adminlte-fullcalendar-cores.html","href":"modelo-projetos/adminlte-fullcalendar-cores.html"},{"group":"modelo-projetos","title":"Quadros Kanban (AdminLTE 4) — AdminLTE Colors Plus (83 Cores)","file":"adminlte-kanban-cores.html","href":"modelo-projetos/adminlte-kanban-cores.html"},{"group":"modelos-cores","title":"AdminLTE Colors Plus — Todas as 83 Cores","file":"adminlte-colors-plus.html","href":"modelos-cores/adminlte-colors-plus.html"},{"group":"modelos-cores","title":"Paleta de Cores — Bootstrap 5.3.8 LR","file":"cores-bride-bootstrap.html","href":"modelos-cores/cores-bride-bootstrap.html"},{"group":"modelos-cores","title":"Seletor da Paleta de Cores","file":"seletor-paleta-cores.html","href":"modelos-cores/seletor-paleta-cores.html"},{"group":"modelos-cores","title":"Uso de Cores em Tabelas — Bootstrap 5.3.8 LR","file":"tabelas-cores.html","href":"modelos-cores/tabelas-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Accordion — AdminLTE Colors Plus (83 Cores)","file":"adminlte-accordion-cores.html","href":"modelos-elementos/adminlte-accordion-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Alerts — AdminLTE Colors Plus (83 Cores)","file":"adminlte-alerts-cores.html","href":"modelos-elementos/adminlte-alerts-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Background — AdminLTE Colors Plus (83 Cores)","file":"adminlte-background-cores.html","href":"modelos-elementos/adminlte-background-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Badges — AdminLTE Colors Plus (83 Cores)","file":"adminlte-badges-cores.html","href":"modelos-elementos/adminlte-badges-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Borders — AdminLTE Colors Plus (83 Cores)","file":"adminlte-borders-cores.html","href":"modelos-elementos/adminlte-borders-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Button Group — AdminLTE Colors Plus (83 Cores)","file":"adminlte-button-group-cores.html","href":"modelos-elementos/adminlte-button-group-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Buttons — AdminLTE Colors Plus (83 Cores)","file":"adminlte-buttons-cores.html","href":"modelos-elementos/adminlte-buttons-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Callouts (AdminLTE 4) — AdminLTE Colors Plus (83 Cores)","file":"adminlte-callouts-cores.html","href":"modelos-elementos/adminlte-callouts-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Cards — AdminLTE Colors Plus (83 Cores)","file":"adminlte-cards-cores.html","href":"modelos-elementos/adminlte-cards-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Cards Estendidos (AdminLTE 4) — AdminLTE Colors Plus (83 Cores)","file":"adminlte-cards-estendidos-cores.html","href":"modelos-elementos/adminlte-cards-estendidos-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Cards (AdminLTE 4) — AdminLTE Colors Plus (83 Cores)","file":"adminlte-cards-v4-cores.html","href":"modelos-elementos/adminlte-cards-v4-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Carousel — AdminLTE Colors Plus (83 Cores)","file":"adminlte-carousel-cores.html","href":"modelos-elementos/adminlte-carousel-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Close Button — AdminLTE Colors Plus (83 Cores)","file":"adminlte-close-button-cores.html","href":"modelos-elementos/adminlte-close-button-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Collapse — AdminLTE Colors Plus (83 Cores)","file":"adminlte-collapse-cores.html","href":"modelos-elementos/adminlte-collapse-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Direct Chat (AdminLTE 4) — AdminLTE Colors Plus (83 Cores)","file":"adminlte-direct-chat-cores.html","href":"modelos-elementos/adminlte-direct-chat-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Dropdowns — AdminLTE Colors Plus (83 Cores)","file":"adminlte-dropdowns-cores.html","href":"modelos-elementos/adminlte-dropdowns-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Info Box (AdminLTE 4) — AdminLTE Colors Plus (83 Cores)","file":"adminlte-info-box-cores.html","href":"modelos-elementos/adminlte-info-box-cores.html"},{"group":"modelos-elementos","title":"Exemplos de List Group — AdminLTE Colors Plus (83 Cores)","file":"adminlte-list-group-cores.html","href":"modelos-elementos/adminlte-list-group-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Modal — AdminLTE Colors Plus (83 Cores)","file":"adminlte-modal-cores.html","href":"modelos-elementos/adminlte-modal-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Navbar — AdminLTE Colors Plus (83 Cores)","file":"adminlte-navbar-cores.html","href":"modelos-elementos/adminlte-navbar-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Navs \u0026 Tabs — AdminLTE Colors Plus (83 Cores)","file":"adminlte-navs-tabs-cores.html","href":"modelos-elementos/adminlte-navs-tabs-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Pagination — AdminLTE Colors Plus (83 Cores)","file":"adminlte-pagination-cores.html","href":"modelos-elementos/adminlte-pagination-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Popovers — AdminLTE Colors Plus (83 Cores)","file":"adminlte-popovers-cores.html","href":"modelos-elementos/adminlte-popovers-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Progress — AdminLTE Colors Plus (83 Cores)","file":"adminlte-progress-cores.html","href":"modelos-elementos/adminlte-progress-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Barras de Progresso Extras (AdminLTE 4) — AdminLTE Colors Plus (83 Cores)","file":"adminlte-progress-extras-cores.html","href":"modelos-elementos/adminlte-progress-extras-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Ribbons (AdminLTE 4) — AdminLTE Colors Plus (83 Cores)","file":"adminlte-ribbons-cores.html","href":"modelos-elementos/adminlte-ribbons-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Scrollspy — AdminLTE Colors Plus (83 Cores)","file":"adminlte-scrollspy-cores.html","href":"modelos-elementos/adminlte-scrollspy-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Small Box (AdminLTE 4) — AdminLTE Colors Plus (83 Cores)","file":"adminlte-small-box-cores.html","href":"modelos-elementos/adminlte-small-box-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Spinners — AdminLTE Colors Plus (83 Cores)","file":"adminlte-spinners-cores.html","href":"modelos-elementos/adminlte-spinners-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Timeline (AdminLTE 4) — AdminLTE Colors Plus (83 Cores)","file":"adminlte-timeline-cores.html","href":"modelos-elementos/adminlte-timeline-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Toasts — AdminLTE Colors Plus (83 Cores)","file":"adminlte-toasts-cores.html","href":"modelos-elementos/adminlte-toasts-cores.html"},{"group":"modelos-elementos","title":"Exemplos de Tooltips — AdminLTE Colors Plus (83 Cores)","file":"adminlte-tooltips-cores.html","href":"modelos-elementos/adminlte-tooltips-cores.html"},{"group":"modelos-formularios","title":"Flatpickr \u0026 Tom Select em Formulários (AdminLTE 4) — 83 Cores","file":"adminlte-flatpickr-tomselect-cores.html","href":"modelos-formularios/adminlte-flatpickr-tomselect-cores.html"},{"group":"modelos-formularios","title":"Exemplos de Formulários — AdminLTE Colors Plus (83 Cores)","file":"adminlte-formularios-cores.html","href":"modelos-formularios/adminlte-formularios-cores.html"},{"group":"modelos-grafico","title":"Gráficos ApexCharts (AdminLTE 4) — AdminLTE Colors Plus (83 Cores)","file":"adminlte-apexcharts-cores.html","href":"modelos-grafico/adminlte-apexcharts-cores.html"},{"group":"modelos-grafico","title":"Exemplos de Chart.js — AdminLTE Colors Plus (83 Cores)","file":"adminlte-chartjs-cores.html","href":"modelos-grafico/adminlte-chartjs-cores.html"},{"group":"modelos-grafico","title":"Gráficos Chart.js (AdminLTE 4) — AdminLTE Colors Plus (83 Cores)","file":"adminlte-graficos-chartjs-v4-cores.html","href":"modelos-grafico/adminlte-graficos-chartjs-v4-cores.html"},{"group":"modelos-grafico","title":"Mapas Vetoriais jsVectorMap (AdminLTE 4) — AdminLTE Colors Plus (83 Cores)","file":"adminlte-mapas-vetoriais-cores.html","href":"modelos-grafico/adminlte-mapas-vetoriais-cores.html"},{"group":"modelos-tabelas","title":"Exemplos de DataTables — AdminLTE Colors Plus (83 Cores)","file":"adminlte-datatables-cores.html","href":"modelos-tabelas/adminlte-datatables-cores.html"},{"group":"modelos-tabelas","title":"Exemplos de Tabelas — AdminLTE Colors Plus (83 Cores)","file":"adminlte-tabelas-cores.html","href":"modelos-tabelas/adminlte-tabelas-cores.html"}];
+    const catalog = document.querySelector('#catalog');
+    const searchInput = document.querySelector('#searchInput');
+    const resultCount = document.querySelector('#resultCount');
+    const emptyState = document.querySelector('#emptyState');
+
+    const iconFor = key => ({
+      'modelos-cores': '🎨',
+      'modelos-elementos': '▦',
+      'modelos-formularios': '✎',
+      'modelos-tabelas': '▤',
+      'modelos-grafico': '▥',
+      'modelo-projetos': '▣'
+    })[key] || '◇';
+
+    function createGroup(group, visibleExamples) {
+      const section = document.createElement('section');
+      section.className = 'mb-5 group-heading';
+      section.dataset.group = group.key;
+
+      const heading = document.createElement('div');
+      heading.className = 'd-flex align-items-start justify-content-between gap-3 mb-3';
+      heading.innerHTML = `<div><h2 class="h4 fw-bold mb-1">${group.title}</h2><p class="text-body-secondary mb-0">${group.description}</p></div><span class="badge rounded-pill text-bg-secondary align-self-start">${visibleExamples.length}</span>`;
+
+      const grid = document.createElement('div');
+      grid.className = 'row g-3';
+
+      visibleExamples.forEach(example => {
+        const column = document.createElement('div');
+        column.className = 'col-12 col-md-6 col-xl-4';
+
+        const link = document.createElement('a');
+        link.className = 'card example-card text-decoration-none shadow-sm';
+        link.href = example.href;
+
+        const body = document.createElement('div');
+        body.className = 'card-body p-3 d-flex gap-3 align-items-start';
+
+        const icon = document.createElement('span');
+        icon.className = 'card-icon flex-shrink-0';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = iconFor(group.key);
+
+        const text = document.createElement('div');
+        text.className = 'min-w-0';
+        const title = document.createElement('h3');
+        title.className = 'h6 text-body fw-bold mb-2 lh-sm';
+        title.textContent = example.title;
+        const file = document.createElement('code');
+        file.className = 'file-name text-body-secondary';
+        file.textContent = example.file;
+        const folder = document.createElement('span');
+        folder.className = 'd-block small text-primary mt-2';
+        folder.textContent = group.key + '/';
+        text.append(title, file, folder);
+        body.append(icon, text);
+        link.appendChild(body);
+        column.appendChild(link);
+        grid.appendChild(column);
+      });
+
+      section.append(heading, grid);
+      return section;
+    }
+
+    function render() {
+      const term = searchInput.value.trim().toLocaleLowerCase('pt-BR');
+      const filtered = examples.filter(example => {
+        const group = groups.find(item => item.key === example.group);
+        return [example.title, example.file, example.href, group?.title]
+          .join(' ')
+          .toLocaleLowerCase('pt-BR')
+          .includes(term);
+      });
+
+      catalog.replaceChildren();
+      groups.forEach(group => {
+        const groupExamples = filtered.filter(example => example.group === group.key);
+        if (groupExamples.length) catalog.appendChild(createGroup(group, groupExamples));
+      });
+
+      resultCount.textContent = filtered.length;
+      emptyState.style.display = filtered.length ? 'none' : 'block';
+    }
+
+    searchInput.addEventListener('input', render);
+    document.querySelector('#clearSearch').addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.focus();
+      render();
+    });
+
+    document.querySelector('#footerCount').textContent = `${examples.length} páginas HTML indexadas`;
+    render();
+  </script>
+</body>
+</html>
